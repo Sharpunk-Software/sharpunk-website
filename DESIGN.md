@@ -298,6 +298,8 @@ A single centred **shell** (max 1340px, 26px side gutters, 18px under 640px) hol
 - **/web/** is a page header followed by a sticky card stack: each card pins at `96px + i * 20px`, 26px apart, with a 380px tail so the deck can finish assembling.
 - **/games/** is a page header followed by a full-bleed saturated feature band (260px portrait + text, 54px gap).
 - Spacing is ad hoc rather than a strict scale; the recurring steps are 8, 14, 26, 48 and 72px. Hero and section padding clears the 62px nav (92px top on screen one, 114px on screen two, 74px on page heads).
+- **Review / work pages are full width** (Max, 2026-11-29): the shell spans the window with the body's 18px gutters, no centred column. Prose stays readable on its own (`.lead` caps at 64ch); grids of cards and screenshots use the width. `review-page-base.css` sets this.
+- **Stacked blocks never touch.** A heading, a status chip and the panel after it are separate blocks: put them in a grid wrapper with a 14px gap (heading to chip) and 26px before the next panel. A chip or pill sitting flush against a heading or a panel edge reads as a rendering bug. Review pages get this from `review-page-base.css` (`.shell > section:not(.panel)` is a 14px grid; a panel inside it gets 12px more on top).
 - Breakpoints: 960px collapses the home hero, 900px collapses the /web/ cards and the /games/ feature, 720px shrinks the game HUD, 700px tightens page heads (to 48 / 36px), 640px the shell, 560px the nav (links drop to 12px).
 
 ## Elevation & Depth
