@@ -2,8 +2,8 @@
 <!-- SOURCE of /web/offres/index.html. Do not edit the built page: edit this file, then run
        python3 tools/build-offres.py
      The build expands the hero glyphs ([[text|spark]]), strips comments and indentation, and
-     stamps the page's own weight ({{KB}}, plus {{X}} = how many copies fit on a 1 440 KB
-     floppy disk), so the "this page weighs" figures stay true. The load time is not stamped:
+     stamps the page's own weight ({{KB}}, plus {{WAFFLE}} = one 3 000 KB phone photo drawn
+     as squares the size of this page), so the "this page weighs" figures stay true. The load time is not stamped:
      the browser measures it live from paint timing. -->
 <html lang="fr">
 <head>
@@ -208,8 +208,14 @@ text.num{font:700 64px var(--d);fill:var(--fg);stroke:#fff;stroke-width:1.4px;st
   text-shadow:0 -.02em .12em rgb(255 225 238/.95),0 -.05em .28em rgb(247 105 173),0 -.1em .55em rgb(255 140 66/.9),0 -.18em 1em rgb(247 105 173/.85),0 -.26em 1.6em rgb(255 122 82/.65),0 -.3em 2.4em rgb(247 105 173/.5)}
 .inst .big small{font-size:.4em;font-weight:500;letter-spacing:0;color:var(--pale)}
 .inst .wide{grid-column:span 2}
-.ratio{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:18px 0 0}
-.ratio b{font:700 clamp(1.8rem,3vw,2.6rem)/1 var(--d);letter-spacing:-.03em;color:var(--lime)}
+/* waffle: one phone photo drawn as squares the size of this page; the lime one is the page itself */
+.wf{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:20px}
+.waffle{display:grid;grid-template-columns:repeat(8,11px);gap:3px;margin:0}
+.waffle i,.key{width:11px;height:11px;border-radius:2px;background:rgb(var(--vr)/.4)}
+.waffle .me,.key.me{background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.key{display:inline-block;vertical-align:-1px;margin-right:9px}
+.wf .mono{margin:0;line-height:2.1}
+.waffle :nth-child(8n+2){--c:1}.waffle :nth-child(8n+3){--c:2}.waffle :nth-child(8n+4){--c:3}.waffle :nth-child(8n+5){--c:4}.waffle :nth-child(8n+6){--c:5}.waffle :nth-child(8n+7){--c:6}.waffle :nth-child(8n){--c:7}
 .note{margin-top:20px}
 
 /* offers: the price is the picture */
@@ -340,6 +346,10 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   .burn .inst.hit li:nth-child(4){animation-duration:2.1s;animation-delay:2.9s}
   .burn .dialbox.hit{animation-duration:2.5s;animation-delay:2.4s}
   @keyframes peak{to{--w:1.25}}
+  /* the waffle: the page's square lands first, then the photo fills in, column by column */
+  .run .waffle i{animation:wfill .35s ease-out calc(.5s + var(--c,0)*.07s) backwards}
+  .run .waffle .me{animation:pop .4s cubic-bezier(.34,1.56,.64,1) .2s backwards}
+  @keyframes wfill{0%{opacity:0;transform:scale(.3)}}
   .burn .edge i{animation:turn 9s linear infinite}
   .burn .inst::after{animation:eturn 9s linear -4.5s infinite}
   @keyframes eturn{100%{--ea:1turn}}
@@ -464,7 +474,9 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
         <li><p class="mono"><span lang="fr">Référencement</span><span lang="en">Search</span></p><b class="big sc"><span class="v" data-v="100">100</span></b></li>
         <li class="wide"><p class="mono"><span lang="fr">Poids de cette page</span><span lang="en">Weight of this page</span></p>
           <b class="big">{{KB}} <small><span lang="fr">Ko</span><span lang="en">KB</span></small></b>
-          <p class="ratio"><b>{{X}}&times;</b><span class="mono"><span lang="fr">copies tiennent sur une disquette de 1,44&nbsp;Mo</span><span lang="en">copies fit on a 1.44 MB floppy disk</span></span></p></li>
+          <div class="wf"><p class="waffle" aria-hidden="true">{{WAFFLE}}</p>
+            <p class="mono"><span class="key me"></span><span lang="fr">cette page</span><span lang="en">this page</span><br>
+            <span class="key"></span><span lang="fr">une photo de téléphone (3&nbsp;Mo), en carrés de cette taille</span><span lang="en">one phone photo (3 MB), in squares this size</span></p></div></li>
         <li class="wide"><p class="mono"><span lang="fr">Affichée chez vous en</span><span lang="en">Shown on your screen in</span></p>
           <b class="big ms">&lt; 1 s</b>
           <p class="mono note"><i class="dot"></i><span lang="fr">Mesuré à l'instant par votre navigateur</span><span lang="en">Measured just now by your browser</span></p></li>
