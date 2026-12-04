@@ -71,7 +71,7 @@ g.classList.add('run');sweep(250);
 },{threshold:[0,.25]}).observe(g);
 function play(){cancelAnimationFrame(raf);g.classList.add('run');cur0=cur;run(down,Math.max(200,4*cur0),0,()=>sweep(80))}
 const io=!CSS.supports('animation-timeline:view()');
-q('main>section:not(.why),.hero').forEach(sec=>{sec.classList.add('replay');sec.addEventListener('click',ev=>{
+q('main>section:not(.why):not(.faq):not([aria-labelledby=h-how]),.hero').forEach(sec=>{sec.classList.add('replay');sec.addEventListener('click',ev=>{
 if(ev.target.closest('a,button,summary,input,label'))return;
 if(sec===g)return play();
 sec.querySelectorAll('.ln b,.ln .sp').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});

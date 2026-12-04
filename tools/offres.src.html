@@ -618,7 +618,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
     /* a click anywhere in a section (not on a link, button or question) replays that section's animations:
        the gauge winds back and sweeps, the hero letters flip again, the glass cards fill in again */
     const io=!CSS.supports('animation-timeline:view()');
-    q('main>section:not(.why),.hero').forEach(sec=>{sec.classList.add('replay');sec.addEventListener('click',ev=>{
+    q('main>section:not(.why):not(.faq):not([aria-labelledby=h-how]),.hero').forEach(sec=>{sec.classList.add('replay');sec.addEventListener('click',ev=>{
       if(ev.target.closest('a,button,summary,input,label'))return;
       if(sec===g)return play();
       sec.querySelectorAll('.ln b,.ln .sp').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});
