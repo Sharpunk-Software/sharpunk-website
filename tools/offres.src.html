@@ -163,7 +163,7 @@ h1{grid-area:2/1;font-size:clamp(2.6rem,14.2vw,9rem);line-height:.9;letter-spaci
 .gauge{isolation:isolate}
 .gauge::before,.gauge::after{content:"";position:absolute;pointer-events:none}
 .gauge::before{z-index:-1;inset:-12%;background:radial-gradient(38% 46% at 26% 64%,rgb(247 105 173/.2),transparent 70%),radial-gradient(34% 44% at 64% 22%,rgb(var(--vr)/.34),transparent 70%)}
-.gauge::after{z-index:-1;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cpath d='M44 38v12M38 44h12' stroke='%23fff' stroke-opacity='.16' stroke-width='1.2'/%3E%3C/svg%3E") 50% 0/88px 88px;
+.gauge::after{z-index:-1;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' shape-rendering='crispEdges'%3E%3Cpath d='M21 18h1v7h-1zM18 21h7v1h-7z' fill='%23fff' fill-opacity='.2'/%3E%3C/svg%3E") 0 0/44px 44px;
   -webkit-mask:radial-gradient(70% 90% at 50% 45%,#000,transparent);mask:radial-gradient(70% 90% at 50% 45%,#000,transparent)}
 .band .shell{display:grid;gap:40px 48px;align-items:center}
 .band h2{font-size:clamp(1.5rem,3vw,2.6rem);font-weight:500;letter-spacing:-.03em;line-height:1.1;color:var(--pale);text-wrap:wrap}
