@@ -295,7 +295,9 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   .js .dialbox{cursor:pointer}
   .run .fil{animation:sweep .45s var(--e) .25s backwards}
   .run .nd{animation:needle .66s .25s backwards}
-  .run .sc{animation:pop .24s ease-out calc(.7s + var(--n,0)*.08s) backwards;transform-origin:0 60%}
+  .run .sc{animation:land .42s cubic-bezier(.16,1,.3,1) calc(.7s + var(--n,0)*.09s) backwards}
+  /* the 100s land like the gauge figure: rise out of a blur, catch a lime glint, settle */
+  @keyframes land{0%{opacity:0;transform:translateY(.45em);filter:blur(6px)}60%{opacity:1;filter:blur(0);color:var(--lime)}100%{transform:none}}
   .inst li:nth-child(2){--n:1}.inst li:nth-child(3){--n:2}.inst li:nth-child(4){--n:3}
   .ms.new{animation:swap .22s var(--e)}
   @keyframes sweep{0%{stroke-dashoffset:100}}
