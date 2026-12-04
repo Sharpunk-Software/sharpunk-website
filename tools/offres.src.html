@@ -338,13 +338,17 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   .burn .hit .v::after,.burn .hit .ng{animation:shim 3.4s ease-in-out infinite alternate}
   .burn li:nth-child(2n) .v::after{animation-delay:-1.9s}
   @keyframes shim{0%{opacity:.62}}
+  .burn .hit .v{animation:beat 3.4s ease-in-out infinite alternate}
+  .burn li:nth-child(2n) .v{animation-delay:-1.9s}
+  @keyframes beat{0%{transform:scale(.985)}100%{transform:scale(1.02)}}
   .burn .edge i{animation:turn 9s linear infinite}
   .burn .inst::after{animation:eturn 9s linear -4.5s infinite}
   @keyframes eturn{100%{--ea:1turn}}
   @keyframes turn{100%{rotate:1turn}}
-  .burn .hd{animation:core .62s ease-in-out infinite}
-  @keyframes core{0%,100%{scale:1}22%{scale:.74;opacity:.72}46%{scale:1.12;opacity:1}68%{scale:.86;opacity:.8}84%{scale:1.05}}
-  .burn .bl{animation:core .62s ease-in-out -.08s infinite}
+  .burn .hd{animation:core 2.6s ease-in-out infinite alternate}
+  @keyframes core{0%{scale:.92;opacity:.82}100%{scale:1.04;opacity:1}}
+  .burn .bl{animation:bleed 2.6s ease-in-out -.4s infinite alternate}
+  @keyframes bleed{0%{scale:.85;opacity:.55}100%{scale:1.15;opacity:1}}
   .bl{transform-origin:50px 160px}
   .hit .fx{animation:flare 1s cubic-bezier(.2,.7,.2,1)}
   @keyframes flare{0%{opacity:.9;scale:.9}100%{opacity:0;scale:2.2}}
