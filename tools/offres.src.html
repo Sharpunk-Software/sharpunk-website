@@ -298,6 +298,13 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   .run .sc{animation:land .42s cubic-bezier(.16,1,.3,1) calc(.7s + var(--n,0)*.09s) backwards}
   /* the 100s land like the gauge figure: rise out of a blur, catch a lime glint, settle */
   @keyframes land{0%{opacity:0;transform:translateY(.45em);filter:blur(6px)}60%{opacity:1;filter:blur(0);color:var(--lime)}100%{transform:none}}
+  /* TRIAL, one effect per cell so Max can pick: 1 blur rise, 2 count-up, 3 mask wipe, 4 stamp */
+  .run .inst li:nth-child(2) .sc{animation:tint .9s ease-out .79s backwards}
+  @keyframes tint{0%,70%{color:var(--lime)}}
+  .run .inst li:nth-child(3) .sc{animation:wipe .5s cubic-bezier(.65,0,.35,1) .88s backwards}
+  @keyframes wipe{0%{clip-path:inset(100% 0 0 0);transform:translateY(.25em)}100%{clip-path:inset(0 0 0 0)}}
+  .run .inst li:nth-child(4) .sc{animation:stamp .38s cubic-bezier(.34,1.56,.64,1) .97s backwards;transform-origin:30% 60%}
+  @keyframes stamp{0%{opacity:0;transform:scale(1.9) rotate(-8deg)}55%{opacity:1;color:var(--lime)}100%{transform:none}}
   .inst li:nth-child(2){--n:1}.inst li:nth-child(3){--n:2}.inst li:nth-child(4){--n:3}
   .ms.new{animation:swap .22s var(--e)}
   @keyframes sweep{0%{stroke-dashoffset:100}}
@@ -413,7 +420,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
         <li class="wide"><p class="mono"><span lang="fr">Poids de cette page</span><span lang="en">Weight of this page</span></p>
           <b class="big">{{KB}} <small><span lang="fr">Ko</span><span lang="en">KB</span></small></b>
           <p class="bar mono"><span><span lang="fr">Cette page</span><span lang="en">This page</span></span><i style="width:{{PCT}}%"></i>
-            <span><span lang="fr">Une photo de téléphone, environ 3&nbsp;000&nbsp;Ko</span><span lang="en">One phone photo, about 3,000 KB</span></span><i></i></p></li>
+            <span><span lang="fr">Une photo de téléphone, environ 3&nbsp;Mo</span><span lang="en">One phone photo, about 3 MB</span></span><i></i></p></li>
         <li class="wide"><p class="mono"><span lang="fr">Affichée chez vous en</span><span lang="en">Shown on your screen in</span></p>
           <b class="big ms">&lt; 1 s</b>
           <p class="mono note"><i class="dot"></i><span lang="fr">Mesuré à l'instant par votre navigateur</span><span lang="en">Measured just now by your browser</span></p></li>
@@ -569,6 +576,10 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
       let t0;const f=t=>{t0=t0||t;const p=(t-t0-250)/600;
         n.textContent=p<0?0:p<1?Math.round(100*(1-2**(-10*p))):100;if(p<1)raf=requestAnimationFrame(f)};
       raf=requestAnimationFrame(f);
+      /* TRIAL: cell 2 counts up */
+      const c=g.querySelector('.inst li:nth-child(2) .sc');let t1;c.textContent=0;
+      const h=t=>{t1=t1||t;const p=(t-t1-790)/700;c.textContent=p<0?0:p<1?Math.round(100*(1-2**(-10*p))):100;if(p<1)requestAnimationFrame(h)};
+      requestAnimationFrame(h);
     }
     /* a click on the dial plays it again */
     g.querySelector('.dialbox').addEventListener('click',play);
