@@ -170,7 +170,7 @@ h1{grid-area:2/1;font-size:clamp(2.6rem,14.2vw,9rem);line-height:.9;letter-spaci
 .dial{display:block;width:100%;max-width:480px;height:auto;margin:0 auto}
 .dial text{font:300 10px var(--m);fill:var(--pale);text-anchor:middle;dominant-baseline:central}
 .dial .num{font:700 64px var(--d);fill:var(--fg);letter-spacing:-.04em;font-variant-numeric:tabular-nums;dominant-baseline:auto}
-.trk,.fil{fill:none;stroke-width:46}
+.trk,.fil{fill:none;stroke-width:46;stroke-linecap:round}
 .trk{stroke:rgba(9,6,21,.45)}
 .fil{stroke:url(#g);stroke-dasharray:100 100}
 .nd{transform-origin:160px 160px;transform:rotate(90deg)}
@@ -294,6 +294,15 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   @keyframes live{50%{box-shadow:0 0 0 7px rgba(162,213,65,0)}}
   /* gauge: driven frame by frame by script, so the needle, the arc and every 100 move together */
   .js .dialbox{cursor:pointer}
+  /* intensity above 75: a lime glow builds behind the dial (opacity from --k), and flashes on the hit */
+  .dialbox::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:var(--k,0);
+    box-shadow:0 0 70px rgba(162,213,65,.38),inset 0 0 0 1px rgba(162,213,65,.5)}
+  .dialbox.hit::after{animation:hit .9s ease-out}
+  @keyframes hit{0%{opacity:1;box-shadow:0 0 120px rgba(162,213,65,.6),inset 0 0 0 1px rgba(162,213,65,.8)}}
+  .dial .num{transform-box:fill-box;transform-origin:50% 60%}
+  .inst .sc{transform-origin:0 70%}
+  .hit .num,.inst.hit .sc{animation:thump .5s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes thump{0%{scale:1.1}}
   .ms.new{animation:swap .22s var(--e)}
   @keyframes swap{0%{transform:translateY(40%);filter:blur(4px);opacity:0}}
   /* scroll: ghost glass rises and fills in, left to right, tied to the scroll */
@@ -550,18 +559,29 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   const g=document.querySelector('.gauge'),fil=g.querySelector('.fil'),nd=g.querySelector('.nd'),
     nums=[g.querySelector('.num'),...g.querySelectorAll('.inst .sc')];
   let cur=100,raf,shown=-1;
-  const set=v=>{cur=v;const c=Math.max(0,Math.min(100,v)),r=Math.round(c);
-    fil.style.strokeDashoffset=100-c;nd.style.transform='rotate('+(-90+1.8*v)+'deg)';
+  /* colour follows the value: lavender, pink, yellow, lime. Above 75 the numbers swell and glow and the needle trembles */
+  const stops=[[0,198,180,255],[40,247,105,173],[75,224,243,105],[100,162,213,65]],
+    col=c=>{let i=1;while(c>stops[i][0])i++;const a=stops[i-1],b=stops[i],f=(c-a[0])/(b[0]-a[0]);
+      return 'rgb('+[1,2,3].map(j=>Math.round(a[j]+(b[j]-a[j])*f))+')'},
+    box=g.querySelector('.dialbox'),cells=g.querySelector('.inst');
+  const set=v=>{cur=v;const c=Math.max(0,Math.min(100,v)),r=Math.round(c),k=Math.max(0,Math.min(1,(c-75)/25)),
+      shake=k<1&&c>75?(Math.random()-.5)*3*k:0,cl=col(c);
+    fil.style.strokeDashoffset=100-c;fil.style.opacity=c>0?1:0;nd.style.transform='rotate('+(-90+1.8*v+shake)+'deg)';
+    box.style.setProperty('--k',k);
+    nums.forEach((e,i)=>{e.style.scale=1+.07*k;if(i)e.style.color=cl,e.style.textShadow='0 0 '+(28*k)+'px rgba(162,213,65,'+(.55*k)+')';else e.style.fill=cl});
     if(r!==shown){shown=r;nums.forEach(e=>e.textContent=r)}};
-  /* up: fast out, overshoot to 102 (the needle's 4 degree kick), settle on 100. down: smooth return to 0 */
-  const up=t=>t<.66?102.2*(1-2**(-10*t/.66)):102.2-2.2*(1-Math.cos(Math.PI*(t-.66)/.34))/2,
+  const hit=()=>{[box,cells].forEach(e=>{e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')});
+    nums.forEach(e=>{e.style.scale='';e.style.textShadow=''});box.style.setProperty('--k',0)};
+  /* up: a long ease out that lingers in the last quarter (the build-up), a small kick past 100, settle. down: smooth return to 0 */
+  const up=t=>t<.85?102.2*(1-(1-t/.85)**3):102.2-2.2*(1-Math.cos(Math.PI*(t-.85)/.15))/2,
     down=t=>cur0*(1-(1-Math.cos(Math.PI*t))/2);
   let cur0=0;
   const run=(fn,ms,wait,then)=>{let t0;const f=t=>{t0=t0||t;const p=(t-t0-wait)/ms;
       if(p>=0)set(fn(Math.min(1,p)));if(p<1)raf=requestAnimationFrame(f);else then&&then()};
     raf=requestAnimationFrame(f)};
-  const sweep=w=>run(up,660,w);
-  if(!still){
+  const sweep=w=>run(up,1800,w,hit);
+  if(still)set(100);
+  else{
     set(0);
     new IntersectionObserver(e=>{
       const r=e[0];
