@@ -41,7 +41,7 @@ let dn,lf=0,lw=0,f0,w0;
 const ignite=(f,gl=f)=>{f=f<.01?0:f;lf=f;lw=gl;g.style.setProperty('--f',f.toFixed(3));g.style.setProperty('--w',gl.toFixed(3));g.classList.toggle('burn',f>0)};
 const set=v=>{cur=v;const c=Math.max(0,Math.min(100,v)),r=Math.round(c),k=Math.max(0,Math.min(1,(c-75)/25)),
 shake=c>75&&c<99.5?j()*5*k:0,cl=col(c);
-fil.style.strokeDashoffset=100-c;dial.style.setProperty('--r',1.8*c+'deg');fil.style.opacity=c>0?1:0;tp.style.opacity=Math.min(1,c/14);nd.style.transform='rotate('+(-90+1.8*v+shake)+'deg)';
+fil.style.strokeDashoffset=100-c;dial.style.setProperty('--r',1.8*c+'deg');fil.style.opacity=c>0?1:0;tp.style.opacity=Math.max(0,Math.min(1,(c-90)/8));nd.style.transform='rotate('+(-90+1.8*v+shake)+'deg)';
 nums.forEach((e,i)=>{e.style.scale=1+.1*k;if(i)e.style.color=cl;else e.style.fill=cl});dial.style.color=cl;
 dn?ignite(f0*c/cur0,w0*c/cur0):ignite(k);
 if(r!==shown){shown=r;nums.forEach(e=>{e.textContent=r;e.dataset.v=r})}};
