@@ -173,43 +173,35 @@ h1{grid-area:2/1;font-size:clamp(2.6rem,14.2vw,9rem);line-height:.9;letter-spaci
 .band h2 i:first-child{background:linear-gradient(100deg,var(--lime) 20%,var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
 .band h2 i+i{color:var(--lav)}
 .dialbox{padding:26px 26px 18px;background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(9,6,21,.3))}
-.dialbox::before,.dial{z-index:1}
 .dial{position:relative}
-/* the card's background is a poster: one crisp symmetric flame silhouette used as a window, with a smaller one nested inside.
-   Bands of light (white-hot, cream, pink, violet, ink) roll up behind each window out of step, bent into a chevron outside the shape;
-   light bleeds along the edges as stacked strokes and a core swells at the hub. Only transforms and opacity ever move.
-   Still by default (no script, reduced motion); with motion it comes out of the glass with --f, grows with --s, then loops */
-.fire,.fire *{position:absolute;inset:0}
-.fire{overflow:hidden;border-radius:inherit;pointer-events:none;background:#0d0726;opacity:.8}
-.fire::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(9,6,21,.3),transparent 30%,transparent 58%,rgba(9,6,21,.78) 92%)}
-.ou{right:50%}.ou.r{left:50%;right:0}
-.bd{top:-100%;bottom:-100%;background:linear-gradient(#0d0726,#150a3c 16%,#3a20a0 34%,#7a55ee 48%,#c98cf0 58%,#f9a5c6 66%,#ffe6d2 74%,#fffbe6 80%,#f769ad 88%,#4a2bb8 94%,#0d0726) 0 0/100% 33.334%}
-.ou .bd{transform:skewY(17deg);transform-origin:100% 50%}
-.r .bd{transform:skewY(-17deg);transform-origin:0 50%}
-.b2{translate:0 -17%}.b3{translate:0 -26%}
-.sh{inset:50% auto auto 50%;height:118%;aspect-ratio:.85;translate:-50% -50%}
-.wn{clip-path:url(#fc)}
-.w2{inset:29% 25% 21%}
-.co{inset:22% -10% auto;aspect-ratio:1;background:radial-gradient(closest-side,#fff,rgb(255 246 190/.9) 28%,rgb(247 105 173/.45) 60%,transparent)}
-.fire svg{overflow:visible}
-.gw{fill:none;stroke:url(#rm);stroke-linejoin:round}
-.rm{stroke-width:.6}
-.fx{opacity:0}
+/* light on the card's rim only: a 2px masked ring with bands of the fire's colours (violet, pink, cream, white-hot) turning inside it.
+   --f is its strength; still by default (no script, reduced motion), it turns only while the gauge burns in view */
+.edge{position:absolute;inset:0;border-radius:inherit;padding:2px;overflow:hidden;pointer-events:none;opacity:min(1,var(--f,.6));
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.edge i{position:absolute;inset:50% auto auto 50%;width:160%;aspect-ratio:1;translate:-50% -50%;
+  background:repeating-conic-gradient(#0000 0 5%,#4a2bb8 12%,#f769ad 21%,#ffe6d2 26%,#fff 28.5%,#fffbe6 30%,#f769ad 35%,#7a55ee 42%,#0000 50%)}
+/* the dial figure's glow lives in its own svg under the dial (one blur, then only its opacity moves) */
+.ng{position:absolute;left:50%;top:26px;width:calc(100% - 52px);max-width:480px;translate:-50%;overflow:visible;pointer-events:none;opacity:min(1,var(--w,.6))}
+/* the arc's hot end: it rides the tip of the arc (--r), bands roll through a short tail behind it, a white-hot head and a small bleed around it */
+.tp{transform-origin:160px 160px;transform:rotate(var(--r,180deg));opacity:min(1,var(--f,.6))}
+.fx{opacity:0;fill:none;stroke:#fff;stroke-width:2;transform-origin:50px 160px}
+.hd{transform-origin:50px 160px}
 .dial{display:block;width:100%;max-width:480px;height:auto;margin:0 auto}
-.dial text{font:300 10px var(--m);fill:var(--pale);paint-order:stroke;stroke:rgba(9,6,21,.55);stroke-width:2.4px;text-anchor:middle;dominant-baseline:central}
-.dial .num{stroke:rgba(9,6,21,.3);font:700 64px var(--d);fill:var(--fg);letter-spacing:-.04em;font-variant-numeric:tabular-nums;dominant-baseline:auto}
+.dial text{font:300 10px var(--m);fill:var(--pale);text-anchor:middle;dominant-baseline:central}
+text.num{font:700 64px var(--d);fill:var(--fg);text-anchor:middle;letter-spacing:-.04em;font-variant-numeric:tabular-nums;dominant-baseline:auto}
 .trk,.fil{fill:none;stroke-width:46;stroke-linecap:round}
-.trk{stroke:rgba(9,6,21,.58)}
+.trk{stroke:rgba(9,6,21,.45)}
 .fil{stroke:url(#g);stroke-dasharray:100 100}
 .nd{transform-origin:160px 160px;transform:rotate(90deg);filter:drop-shadow(0 3px 4px rgba(9,6,21,.55))}
 .pk{color:var(--pink)}.dial{color:var(--pink)}.dial .core{fill:currentColor}
 .inst{grid-template-columns:1fr 1fr;background:linear-gradient(150deg,rgba(9,6,21,.5),rgba(9,6,21,.28))}
 .inst .big{display:block;margin-top:20px;font-size:clamp(2.6rem,5vw,4.4rem);font-variant-numeric:tabular-nums;white-space:nowrap}
-/* heat rising off the scores: a white core, yellow, pink layers climbing, violet tips; --w is its strength */
-.inst .sc .v{--a:var(--w,.6);position:relative;isolation:isolate;
-  text-shadow:0 0 calc(.04em*var(--a)) rgb(255 255 255/calc(.9*var(--a))),0 calc(-.05em*var(--a)) calc(.06em*var(--a)) rgb(236 243 120/calc(.95*var(--a))),
-  0 calc(-.11em*var(--a)) calc(.11em*var(--a)) rgb(247 105 173/calc(.9*var(--a))),0 calc(-.19em*var(--a)) calc(.17em*var(--a)) rgb(247 105 173/calc(.6*var(--a))),
-  0 calc(-.3em*var(--a)) calc(.25em*var(--a)) rgb(var(--vr)/calc(.55*var(--a)))}
+/* heat rising off the scores: a tight white and cream core on the digits, then a copy behind them carries the diffuse light
+   (pink, then violet, spreading far into the cell). --w is its strength; the copy only ever changes opacity */
+.inst .sc .v{--a:min(1.25,var(--w,.6));position:relative;isolation:isolate;
+  text-shadow:0 0 calc(.03em*var(--a)) rgb(255 255 255/calc(.6*var(--a))),0 calc(-.025em*var(--a)) calc(.08em*var(--a)) rgb(255 246 190/calc(.6*var(--a)))}
+.inst .sc .v::after{content:attr(data-v);position:absolute;inset:0;z-index:-1;color:transparent;opacity:min(1,var(--w,.6));will-change:opacity;
+  text-shadow:0 -.04em .2em rgb(247 105 173/.7),0 -.1em .5em rgb(247 105 173/.7),0 -.2em 1em rgb(247 105 173/.8),0 -.3em 1.8em rgb(247 105 173/.9),0 -.36em 3em rgb(226 120 214),0 -.36em 3em rgb(200 125 240)}
 .inst .big small{font-size:.4em;font-weight:500;letter-spacing:0;color:var(--pale)}
 .inst .wide{grid-column:span 2}
 .bar{display:grid;gap:6px;margin-top:20px}
@@ -330,31 +322,27 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   .js .dialbox{cursor:pointer}
   /* a click replays the scroll fill-in as a short timed one */
   .rv.again{animation:refill .7s var(--e) calc(var(--c,0)*90ms) backwards;animation-timeline:auto}
-  /* intensity above 75: a pink heat builds behind the dial (opacity from --k), and flares on the hit */
-  .dialbox::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:var(--k,0);
-    box-shadow:0 0 80px rgba(247,105,173,.45),inset 0 0 0 1px rgba(247,105,173,.6)}
-  .dialbox.hit::after{animation:hit 1.1s ease-out}
-  @keyframes hit{0%{opacity:1;box-shadow:0 0 140px rgba(247,105,173,.7),inset 0 0 0 1px rgba(247,105,173,.9)}}
-  .dial .num{transform-box:fill-box;transform-origin:50% 60%}
+  /* above 75 the rim lights up and a soft bleed builds outside the card (opacity from --f); both flare on the hit */
+  .dialbox::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:min(1,calc(.8*var(--f,0)));
+    box-shadow:0 0 44px rgb(247 105 173/.3),0 0 110px rgb(var(--vr)/.3)}
+  .dialbox.hit::after{animation:hit 1.3s ease-out}
+  @keyframes hit{0%{opacity:1;box-shadow:0 0 70px rgb(255 230 210/.6),0 0 150px rgb(247 105 173/.6)}}
+  .num{transform-box:fill-box;transform-origin:50% 60%}
   .inst .sc .v{display:inline-block;transform-origin:0 70%}
-  /* at rest the heat shimmers: a copy of its upper layers behind the digits breathes slowly (opacity and a small rise only) */
-  .burn .hit .v::after{content:"100";position:absolute;inset:0;z-index:-1;color:transparent;animation:shim 3.4s ease-in-out infinite alternate;
-    text-shadow:0 -.2em .16em rgb(247 105 173/.55),0 -.34em .26em rgb(var(--vr)/.5)}
+  /* at rest the light breathes slowly (opacity only), the rim's bands travel, the arc's end keeps burning: all CSS, only while it burns in view */
+  .burn .hit .v::after,.burn .hit .ng{animation:shim 3.4s ease-in-out infinite alternate}
   .burn li:nth-child(2n) .v::after{animation-delay:-1.9s}
-  @keyframes shim{0%{opacity:0}100%{opacity:1;translate:0 -.05em}}
+  @keyframes shim{0%{opacity:.62}}
+  .burn .edge i{animation:turn 9s linear infinite}
+  @keyframes turn{100%{rotate:1turn}}
+  .burn .bn{animation:roll 1.6s linear infinite}
+  @keyframes roll{100%{transform:translateY(-60px)}}
+  .burn .hd{animation:core 2.2s ease-in-out infinite}
+  @keyframes core{50%{opacity:.6;scale:.82}}
+  .hit .fx{animation:flare 1s cubic-bezier(.2,.7,.2,1)}
+  @keyframes flare{0%{opacity:.9;scale:.9}100%{opacity:0;scale:2.2}}
   .gauge.run::before{animation:drift 22s ease-in-out infinite alternate}
   @keyframes drift{100%{transform:translate(9%,-6%)}}
-  /* the poster comes out of the glass with --f and its silhouette grows with --s; the bands only roll while it burns in view */
-  .js .fire{opacity:min(1,var(--f,0))}
-  .js .sh{scale:min(1.06,calc(.6 + .4*var(--s,0)))}
-  .burn .bd{animation:roll 4s linear infinite}
-  .burn .b2{animation-delay:-2s}.burn .b3{animation-delay:-3.1s}
-  .burn .co{animation:core 4s -1s ease-in-out infinite}
-  .fx{stroke-width:1;transform-origin:42.5px 58px}
-  .hit .fx{animation:flare 1.1s cubic-bezier(.2,.7,.2,1)}
-  @keyframes roll{100%{translate:0 -33.334%}}
-  @keyframes core{0%,100%{opacity:.25;scale:.55}50%{opacity:1;scale:1.1}}
-  @keyframes flare{0%{opacity:.95;transform:scale(.85)}100%{opacity:0;transform:scale(1.7)}}
   .hit .num,.inst.hit .sc{animation:thump .5s cubic-bezier(.34,1.56,.64,1)}
   @keyframes thump{0%{scale:1.1}}
   .ms.new{animation:swap .22s var(--e)}
@@ -452,22 +440,25 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
     <div class="shell">
       <h2 id="h-proof"><span lang="fr">Cette page que vous lisez&nbsp;: <b><i>100/100,</i> <i><span class="pk">{{KB}}</span>&nbsp;Ko.</i></b></span><span lang="en">This page you're reading: <b><i>100/100,</i> <i><span class="pk">{{KB}}</span>&nbsp;KB.</i></b></span></h2>
       <div class="dialbox glass rim">
-        <div class="fire" aria-hidden="true"><i class="ou"><i class="bd"></i></i><i class="ou r"><i class="bd"></i></i><div class="sh"><i class="wn"><i class="bd b2"></i></i><i class="wn w2"><i class="bd b3"></i><i class="co"></i></i><svg viewBox="0 0 85 100"><use class="gw" href="#ft" stroke-width="12" opacity=".05"/><use class="gw" href="#ft" stroke-width="8" opacity=".07"/><use class="gw" href="#ft" stroke-width="5" opacity=".1"/><use class="gw" href="#ft" stroke-width="2.8" opacity=".14"/><use class="gw" href="#ft" stroke-width="1.4" opacity=".3"/><use class="gw rm" href="#ft"/><g transform="translate(21.25 29)scale(.5)"><use class="gw" href="#ft" stroke-width="7" opacity=".14"/><use class="gw" href="#ft" stroke-width="2.6" opacity=".3"/><use class="gw rm" href="#ft" stroke-width="1"/></g><use class="gw fx" href="#ft"/></svg></div></div>
+        <i class="edge" aria-hidden="true"><i></i></i>
+        <svg class="ng" viewBox="-10 0 340 252" aria-hidden="true"><filter id="nf" filterUnits="userSpaceOnUse" x="-90" y="10" width="500" height="340" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="-2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .75 0 0 0 .7 0" result="a"/><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="-5"/><feColorMatrix values="0 0 0 0 .97 0 0 0 0 .41 0 0 0 0 .68 0 0 0 .9 0" result="b"/><feGaussianBlur in="SourceAlpha" stdDeviation="22"/><feOffset dy="-12"/><feColorMatrix values="0 0 0 0 .97 0 0 0 0 .41 0 0 0 0 .68 0 0 0 1.7 0" result="c"/><feGaussianBlur in="SourceAlpha" stdDeviation="46"/><feOffset dy="-20"/><feColorMatrix values="0 0 0 0 .84 0 0 0 0 .48 0 0 0 0 .9 0 0 0 2.4 0"/><feMerge><feMergeNode/><feMergeNode in="c"/><feMergeNode in="b"/><feMergeNode in="a"/></feMerge></filter><use href="#nm" filter="url(#nf)"/></svg>
         <svg class="dial" viewBox="-10 0 340 252" role="img" aria-label="100 / 100">
-          <defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6d4ad6"/><stop offset=".55" stop-color="#9b7bff"/><stop offset="1" stop-color="#f1eaff"/></linearGradient><linearGradient id="rm" x2="0" y1="1" y2="0"><stop offset=".05" stop-color="#f769ad" stop-opacity=".35"/><stop offset=".5" stop-color="#ffc2de"/><stop offset="1" stop-color="#fff"/></linearGradient><path id="ft" d="M42.5 0C45 25 85 36 85 58C85 76 51 86 42.5 100C34 86 0 76 0 58C0 36 40 25 42.5 0Z"/><clipPath id="fc" clipPathUnits="objectBoundingBox"><path d="M.5 0C.532 .25 1 .36 1 .58C1 .76 .597 .86 .5 1C.403 .86 0 .76 0 .58C0 .36 .468 .25 .5 0Z"/></clipPath></defs>
+          <defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6d4ad6"/><stop offset=".55" stop-color="#9b7bff"/><stop offset="1" stop-color="#f1eaff"/></linearGradient><linearGradient id="bd" gradientUnits="userSpaceOnUse" x2="0" y2="60" spreadMethod="repeat"><stop stop-color="#f769ad" stop-opacity="0"/><stop offset=".3" stop-color="#f769ad" stop-opacity=".8"/><stop offset=".55" stop-color="#ffe6d2"/><stop offset=".68" stop-color="#fffbe6"/><stop offset=".8" stop-color="#f769ad" stop-opacity=".6"/><stop offset="1" stop-color="#f769ad" stop-opacity="0"/></linearGradient><linearGradient id="tf" gradientUnits="userSpaceOnUse" x2="0" y1="228" y2="168"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><radialGradient id="th"><stop offset=".3" stop-color="#fff"/><stop offset=".55" stop-color="#fff6be" stop-opacity=".9"/><stop offset=".8" stop-color="#f769ad" stop-opacity=".45"/><stop offset="1" stop-color="#f769ad" stop-opacity="0"/></radialGradient><radialGradient id="tb"><stop offset=".3" stop-color="#f769ad" stop-opacity=".6"/><stop offset=".65" stop-color="#9b7bff" stop-opacity=".22"/><stop offset="1" stop-color="#9b7bff" stop-opacity="0"/></radialGradient><mask id="tm" maskUnits="userSpaceOnUse" x="20" y="130" width="90" height="130"><path d="M71 224.7A110 110 0 0 1 50 160" fill="none" stroke="url(#tf)" stroke-width="46" stroke-linecap="round"/></mask></defs>
           <path class="trk" d="M50 160A110 110 0 0 1 270 160"/>
+          <circle class="tp" cx="50" cy="160" r="42" fill="url(#tb)"/>
           <path class="fil" pathLength="100" d="M50 160A110 110 0 0 1 270 160"/>
+          <g class="tp"><g mask="url(#tm)"><rect class="bn" x="20" y="130" width="90" height="190" fill="url(#bd)"/></g><circle class="hd" cx="50" cy="160" r="27" fill="url(#th)"/><circle class="fx" cx="50" cy="160" r="23"/></g>
           <g><text x="8" y="160">0</text><text x="37" y="70.6">20</text><text x="113" y="15.4">40</text><text x="207" y="15.4">60</text><text x="283" y="70.6">80</text><text x="313" y="160">100</text></g>
           <g class="nd"><path fill="#f1eaff" d="M160 76 166 160h-12z"/></g>
           <circle cx="160" cy="160" r="11" fill="#f1eaff"/>
-          <text class="num" x="160" y="244">100</text>
+          <text id="nm" class="num" x="160" y="244">100</text>
         </svg>
       </div>
       <ul class="cells inst glass rim">
-        <li><p class="mono"><span lang="fr">Vitesse</span><span lang="en">Speed</span></p><b class="big sc"><span class="v">100</span></b></li>
-        <li><p class="mono"><span lang="fr">Accessibilité</span><span lang="en">Accessibility</span></p><b class="big sc"><span class="v">100</span></b></li>
-        <li><p class="mono"><span lang="fr">Bonnes pratiques</span><span lang="en">Best practices</span></p><b class="big sc"><span class="v">100</span></b></li>
-        <li><p class="mono"><span lang="fr">Référencement</span><span lang="en">Search</span></p><b class="big sc"><span class="v">100</span></b></li>
+        <li><p class="mono"><span lang="fr">Vitesse</span><span lang="en">Speed</span></p><b class="big sc"><span class="v" data-v="100">100</span></b></li>
+        <li><p class="mono"><span lang="fr">Accessibilité</span><span lang="en">Accessibility</span></p><b class="big sc"><span class="v" data-v="100">100</span></b></li>
+        <li><p class="mono"><span lang="fr">Bonnes pratiques</span><span lang="en">Best practices</span></p><b class="big sc"><span class="v" data-v="100">100</span></b></li>
+        <li><p class="mono"><span lang="fr">Référencement</span><span lang="en">Search</span></p><b class="big sc"><span class="v" data-v="100">100</span></b></li>
         <li class="wide"><p class="mono"><span lang="fr">Poids de cette page</span><span lang="en">Weight of this page</span></p>
           <b class="big">{{KB}} <small><span lang="fr">Ko</span><span lang="en">KB</span></small></b>
           <p class="bar mono"><span><span lang="fr">Cette page</span><span lang="en">This page</span></span><i style="width:{{PCT}}%"></i>
@@ -615,23 +606,23 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   const g=document.querySelector('.gauge'),fil=g.querySelector('.fil'),nd=g.querySelector('.nd'),
     nums=[g.querySelector('.num'),...g.querySelectorAll('.inst .sc .v')];
   let cur=100,raf,shown=-1;
-  /* colour follows the value, white to pink. Above 75 the card's background catches fire (the poster comes out of the glass), heat rises
-     off the four scores, they all swell, the needle trembles; at 100 the light flares, then settles into a loop that CSS runs alone */
+  /* colour follows the value, white to pink. Above 75 the arc's end and the card's rim catch light, heat rises
+     off the figures, they all swell, the needle trembles; at 100 the light flares, then settles into a loop that CSS runs alone */
   const W=[236,232,251],P=[247,105,173],col=c=>'rgb('+W.map((w,j)=>Math.round(w+(P[j]-w)*c/100))+')',
     box=g.querySelector('.dialbox'),cells=g.querySelector('.inst'),dial=g.querySelector('.dial');
   const j=()=>Math.random()-.5;
-  /* --f carries the poster's intensity, --s its silhouette's size, --w the heat on the scores */
+  /* --f carries the light on the arc's end and the rim, --w the heat on the figures */
   let dn,lf=0,lw=0,f0,w0;
-  const ignite=(f,s=f,gl=f)=>{f=f<.01?0:f;lf=f;lw=gl;[['--f',f],['--s',s],['--w',gl]].forEach(a=>g.style.setProperty(a[0],a[1].toFixed(3)));box.style.setProperty('--k',f);g.classList.toggle('burn',f>0)};
+  const ignite=(f,gl=f)=>{f=f<.01?0:f;lf=f;lw=gl;g.style.setProperty('--f',f.toFixed(3));g.style.setProperty('--w',gl.toFixed(3));g.classList.toggle('burn',f>0)};
   const set=v=>{cur=v;const c=Math.max(0,Math.min(100,v)),r=Math.round(c),k=Math.max(0,Math.min(1,(c-75)/25)),
       shake=c>75&&c<99.5?j()*5*k:0,cl=col(c);
-    fil.style.strokeDashoffset=100-c;fil.style.opacity=c>0?1:0;nd.style.transform='rotate('+(-90+1.8*v+shake)+'deg)';
+    fil.style.strokeDashoffset=100-c;dial.style.setProperty('--r',1.8*c+'deg');fil.style.opacity=c>0?1:0;nd.style.transform='rotate('+(-90+1.8*v+shake)+'deg)';
     nums.forEach((e,i)=>{e.style.scale=1+.1*k;if(i)e.style.color=cl;else e.style.fill=cl});dial.style.color=cl;
-    dn?ignite(f0*c/cur0,1,w0*c/cur0):ignite(k);
-    if(r!==shown){shown=r;nums.forEach(e=>e.textContent=r)}};
+    dn?ignite(f0*c/cur0,w0*c/cur0):ignite(k);
+    if(r!==shown){shown=r;nums.forEach(e=>{e.textContent=r;e.dataset.v=r})}};
   /* the hit: flare and thump, then everything eases to its looping level (script stops there; the loop is pure CSS) */
   const hit=()=>{[box,cells].forEach(e=>{e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')});
-    nums.forEach(e=>e.style.scale='');let t0;const d=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/2400),q=(1-p)**3;ignite(.9+.4*q,1+.3*q,.75+.5*q);if(p<1)raf=requestAnimationFrame(d)};
+    nums.forEach(e=>e.style.scale='');let t0;const d=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/2400),q=(1-p)**3;ignite(.85+.45*q,.75+.5*q);if(p<1)raf=requestAnimationFrame(d)};
     raf=requestAnimationFrame(d)};
   /* up: a long ease out that lingers in the last quarter (the build-up), a small kick past 100, settle. down: smooth return to 0 */
   const up=t=>t<.85?102.2*(1-(1-t/.85)**3):102.2-2.2*(1-Math.cos(Math.PI*(t-.85)/.15))/2,
@@ -641,7 +632,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
       if(p>=0)set(fn(Math.min(1,p)));if(p<1)raf=requestAnimationFrame(f);else then&&then()};
     raf=requestAnimationFrame(f)};
   const calm=()=>[box,cells].forEach(e=>e.classList.remove('hit')),sweep=w=>{dn=0;calm();run(up,1800,w,hit)};
-  if(still){set(100);g.style.removeProperty('--w');nums.forEach(e=>e.style.scale='')}
+  if(still){set(100);ignite(.6);nums.forEach(e=>e.style.scale='')}
   else{
     set(0);
     new IntersectionObserver(e=>{
