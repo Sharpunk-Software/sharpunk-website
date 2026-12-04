@@ -180,9 +180,14 @@ h1{grid-area:2/1;font-size:clamp(2.6rem,14.2vw,9rem);line-height:.9;letter-spaci
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .edge i{position:absolute;inset:50% auto auto 50%;width:160%;aspect-ratio:1;translate:-50% -50%;
   background:repeating-conic-gradient(#0000 0 5%,#4a2bb8 12%,#f769ad 21%,#ffe6d2 26%,#fff 28.5%,#fffbe6 30%,#f769ad 35%,#7a55ee 42%,#0000 50%)}
+@property --ea{syntax:"<angle>";inherits:false;initial-value:0deg}
+.inst::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;opacity:min(1,var(--f,.6));
+  background:repeating-conic-gradient(from var(--ea),#0000 0 5%,#4a2bb8 12%,#f769ad 21%,#ffe6d2 26%,#fff 28.5%,#fffbe6 30%,#f769ad 35%,#7a55ee 42%,#0000 50%);
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.inst{position:relative}
 /* the dial figure's glow lives in its own svg under the dial (one blur, then only its opacity moves) */
 .ng{position:absolute;left:50%;top:26px;width:calc(100% - 52px);max-width:480px;translate:-50%;overflow:visible;pointer-events:none;opacity:min(1,var(--w,.6))}
-/* the arc's hot end: it rides the tip of the arc (--r), bands roll through a short tail behind it, a white-hot head and a small bleed around it */
+/* the arc's hot end: a white-hot ball riding the tip of the arc (--r), with a small bleed around it */
 .tp{transform-origin:160px 160px;transform:rotate(var(--r,180deg));opacity:min(1,var(--f,.6))}
 .fx{opacity:0;fill:none;stroke:#fff;stroke-width:2;transform-origin:50px 160px}
 .hd{transform-origin:50px 160px}
@@ -201,7 +206,7 @@ text.num{font:700 64px var(--d);fill:var(--fg);text-anchor:middle;letter-spacing
 .inst .sc .v{--a:min(1.25,var(--w,.6));position:relative;isolation:isolate;
   text-shadow:0 0 calc(.03em*var(--a)) rgb(255 255 255/calc(.6*var(--a))),0 calc(-.025em*var(--a)) calc(.08em*var(--a)) rgb(255 246 190/calc(.6*var(--a)))}
 .inst .sc .v::after{content:attr(data-v);position:absolute;inset:0;z-index:-1;color:transparent;opacity:min(1,var(--w,.6));will-change:opacity;
-  text-shadow:0 -.04em .2em rgb(247 105 173/.7),0 -.1em .5em rgb(247 105 173/.7),0 -.2em 1em rgb(247 105 173/.8),0 -.3em 1.8em rgb(247 105 173/.9),0 -.36em 3em rgb(226 120 214),0 -.36em 3em rgb(200 125 240)}
+  text-shadow:0 -.02em .12em rgb(255 190 225/.95),0 -.05em .28em rgb(247 105 173),0 -.1em .55em rgb(247 105 173/.95),0 -.18em 1em rgb(247 105 173/.85),0 -.26em 1.6em rgb(226 120 214/.8),0 -.3em 2.4em rgb(200 125 240/.6)}
 .inst .big small{font-size:.4em;font-weight:500;letter-spacing:0;color:var(--pale)}
 .inst .wide{grid-column:span 2}
 .bar{display:grid;gap:6px;margin-top:20px}
@@ -334,11 +339,13 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   .burn li:nth-child(2n) .v::after{animation-delay:-1.9s}
   @keyframes shim{0%{opacity:.62}}
   .burn .edge i{animation:turn 9s linear infinite}
+  .burn .inst::after{animation:eturn 9s linear -4.5s infinite}
+  @keyframes eturn{100%{--ea:1turn}}
   @keyframes turn{100%{rotate:1turn}}
-  .burn .bn{animation:roll 1.6s linear infinite}
-  @keyframes roll{100%{transform:translateY(-60px)}}
-  .burn .hd{animation:core 2.2s ease-in-out infinite}
-  @keyframes core{50%{opacity:.6;scale:.82}}
+  .burn .hd{animation:core .62s ease-in-out infinite}
+  @keyframes core{0%,100%{scale:1}22%{scale:.74;opacity:.72}46%{scale:1.12;opacity:1}68%{scale:.86;opacity:.8}84%{scale:1.05}}
+  .burn .bl{animation:core .62s ease-in-out -.08s infinite}
+  .bl{transform-origin:50px 160px}
   .hit .fx{animation:flare 1s cubic-bezier(.2,.7,.2,1)}
   @keyframes flare{0%{opacity:.9;scale:.9}100%{opacity:0;scale:2.2}}
   .gauge.run::before{animation:drift 22s ease-in-out infinite alternate}
@@ -443,11 +450,11 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
         <i class="edge" aria-hidden="true"><i></i></i>
         <svg class="ng" viewBox="-10 0 340 252" aria-hidden="true"><filter id="nf" filterUnits="userSpaceOnUse" x="-90" y="10" width="500" height="340" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="-2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .75 0 0 0 .7 0" result="a"/><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="-5"/><feColorMatrix values="0 0 0 0 .97 0 0 0 0 .41 0 0 0 0 .68 0 0 0 .9 0" result="b"/><feGaussianBlur in="SourceAlpha" stdDeviation="22"/><feOffset dy="-12"/><feColorMatrix values="0 0 0 0 .97 0 0 0 0 .41 0 0 0 0 .68 0 0 0 1.7 0" result="c"/><feGaussianBlur in="SourceAlpha" stdDeviation="46"/><feOffset dy="-20"/><feColorMatrix values="0 0 0 0 .84 0 0 0 0 .48 0 0 0 0 .9 0 0 0 2.4 0"/><feMerge><feMergeNode/><feMergeNode in="c"/><feMergeNode in="b"/><feMergeNode in="a"/></feMerge></filter><use href="#nm" filter="url(#nf)"/></svg>
         <svg class="dial" viewBox="-10 0 340 252" role="img" aria-label="100 / 100">
-          <defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6d4ad6"/><stop offset=".55" stop-color="#9b7bff"/><stop offset="1" stop-color="#f1eaff"/></linearGradient><linearGradient id="bd" gradientUnits="userSpaceOnUse" x2="0" y2="60" spreadMethod="repeat"><stop stop-color="#f769ad" stop-opacity="0"/><stop offset=".3" stop-color="#f769ad" stop-opacity=".8"/><stop offset=".55" stop-color="#ffe6d2"/><stop offset=".68" stop-color="#fffbe6"/><stop offset=".8" stop-color="#f769ad" stop-opacity=".6"/><stop offset="1" stop-color="#f769ad" stop-opacity="0"/></linearGradient><linearGradient id="tf" gradientUnits="userSpaceOnUse" x2="0" y1="228" y2="168"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><radialGradient id="th"><stop offset=".3" stop-color="#fff"/><stop offset=".55" stop-color="#fff6be" stop-opacity=".9"/><stop offset=".8" stop-color="#f769ad" stop-opacity=".45"/><stop offset="1" stop-color="#f769ad" stop-opacity="0"/></radialGradient><radialGradient id="tb"><stop offset=".3" stop-color="#f769ad" stop-opacity=".6"/><stop offset=".65" stop-color="#9b7bff" stop-opacity=".22"/><stop offset="1" stop-color="#9b7bff" stop-opacity="0"/></radialGradient><mask id="tm" maskUnits="userSpaceOnUse" x="20" y="130" width="90" height="130"><path d="M71 224.7A110 110 0 0 1 50 160" fill="none" stroke="url(#tf)" stroke-width="46" stroke-linecap="round"/></mask></defs>
+          <defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6d4ad6"/><stop offset=".55" stop-color="#9b7bff"/><stop offset="1" stop-color="#f1eaff"/></linearGradient><linearGradient id="tf" gradientUnits="userSpaceOnUse" x2="0" y1="228" y2="168"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><radialGradient id="th"><stop offset=".3" stop-color="#fff"/><stop offset=".55" stop-color="#fff6be" stop-opacity=".9"/><stop offset=".8" stop-color="#f769ad" stop-opacity=".45"/><stop offset="1" stop-color="#f769ad" stop-opacity="0"/></radialGradient><radialGradient id="tb"><stop offset=".3" stop-color="#f769ad" stop-opacity=".6"/><stop offset=".65" stop-color="#9b7bff" stop-opacity=".22"/><stop offset="1" stop-color="#9b7bff" stop-opacity="0"/></radialGradient></defs>
           <path class="trk" d="M50 160A110 110 0 0 1 270 160"/>
-          <circle class="tp" cx="50" cy="160" r="42" fill="url(#tb)"/>
+          <g class="tp"><circle class="bl" cx="50" cy="160" r="42" fill="url(#tb)"/></g>
           <path class="fil" pathLength="100" d="M50 160A110 110 0 0 1 270 160"/>
-          <g class="tp"><g mask="url(#tm)"><rect class="bn" x="20" y="130" width="90" height="190" fill="url(#bd)"/></g><circle class="hd" cx="50" cy="160" r="27" fill="url(#th)"/><circle class="fx" cx="50" cy="160" r="23"/></g>
+          <g class="tp"><circle class="hd" cx="50" cy="160" r="27" fill="url(#th)"/><circle class="fx" cx="50" cy="160" r="23"/></g>
           <g><text x="8" y="160">0</text><text x="37" y="70.6">20</text><text x="113" y="15.4">40</text><text x="207" y="15.4">60</text><text x="283" y="70.6">80</text><text x="313" y="160">100</text></g>
           <g class="nd"><path fill="#f1eaff" d="M160 76 166 160h-12z"/></g>
           <circle cx="160" cy="160" r="11" fill="#f1eaff"/>
