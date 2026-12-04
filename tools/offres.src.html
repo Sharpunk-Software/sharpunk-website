@@ -298,13 +298,18 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   .run .sc{animation:land .42s cubic-bezier(.16,1,.3,1) calc(.7s + var(--n,0)*.09s) backwards}
   /* the 100s land like the gauge figure: rise out of a blur, catch a lime glint, settle */
   @keyframes land{0%{opacity:0;transform:translateY(.45em);filter:blur(6px)}60%{opacity:1;filter:blur(0);color:var(--lime)}100%{transform:none}}
-  /* TRIAL, one effect per cell so Max can pick: 1 blur rise, 2 count-up, 3 mask wipe, 4 stamp */
-  .run .inst li:nth-child(2) .sc{animation:tint .9s ease-out .79s backwards}
-  @keyframes tint{0%,70%{color:var(--lime)}}
-  .run .inst li:nth-child(3) .sc{animation:wipe .5s cubic-bezier(.65,0,.35,1) .88s backwards}
-  @keyframes wipe{0%{clip-path:inset(100% 0 0 0);transform:translateY(.25em)}100%{clip-path:inset(0 0 0 0)}}
-  .run .inst li:nth-child(4) .sc{animation:stamp .38s cubic-bezier(.34,1.56,.64,1) .97s backwards;transform-origin:30% 60%}
-  @keyframes stamp{0%{opacity:0;transform:scale(1.9) rotate(-8deg)}55%{opacity:1;color:var(--lime)}100%{transform:none}}
+  /* TRIAL 2, one effect per cell so Max can pick: 1 odometer, 2 flip, 3 scramble, 4 ink fill */
+  .run .inst .sc{animation:none}
+  .od{display:inline-block;height:1em;line-height:1em;overflow:hidden;vertical-align:top}
+  .od>span{display:block;transition:transform .95s cubic-bezier(.16,1,.3,1)}
+  .od>span>span{display:block;height:1em}
+  .fl{display:inline-block;transform-origin:50% 100%}
+  .run .inst li:nth-child(2) .fl{animation:flipd .55s cubic-bezier(.34,1.56,.64,1) calc(.79s + var(--d)*.1s) backwards}
+  .inst li:nth-child(2) .sc{perspective:400px}
+  @keyframes flipd{0%{opacity:0;transform:rotateX(-110deg)}40%{opacity:1;color:var(--lime)}}
+  .scr{color:var(--lime)}
+  .run .inst li:nth-child(4) .sc{background:linear-gradient(var(--fg),var(--fg)) no-repeat 0 100%;-webkit-background-clip:text;background-clip:text;animation:ink .8s cubic-bezier(.65,0,.35,1) .97s backwards}
+  @keyframes ink{0%{color:transparent;-webkit-text-stroke:1.5px var(--lime);background-size:100% 0}75%{color:transparent;-webkit-text-stroke:1.5px var(--lime);background-size:100% 100%}100%{color:transparent;-webkit-text-stroke:1.5px transparent;background-size:100% 100%}}
   .inst li:nth-child(2){--n:1}.inst li:nth-child(3){--n:2}.inst li:nth-child(4){--n:3}
   .ms.new{animation:swap .22s var(--e)}
   @keyframes sweep{0%{stroke-dashoffset:100}}
@@ -576,10 +581,20 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
       let t0;const f=t=>{t0=t0||t;const p=(t-t0-250)/600;
         n.textContent=p<0?0:p<1?Math.round(100*(1-2**(-10*p))):100;if(p<1)raf=requestAnimationFrame(f)};
       raf=requestAnimationFrame(f);
-      /* TRIAL: cell 2 counts up */
-      const c=g.querySelector('.inst li:nth-child(2) .sc');let t1;c.textContent=0;
-      const h=t=>{t1=t1||t;const p=(t-t1-790)/700;c.textContent=p<0?0:p<1?Math.round(100*(1-2**(-10*p))):100;if(p<1)requestAnimationFrame(h)};
-      requestAnimationFrame(h);
+      /* TRIAL 2 */
+      const sc=g.querySelectorAll('.inst .sc'),v='100';
+      /* 1 odometer: each digit rolls a full turn and lands, right to left */
+      sc[0].innerHTML=[...v].map(d=>'<span class=od><span>'+[...'01234567890123456789'].map(x=>'<span>'+x+'</span>').join('')+'</span></span>').join('');
+      const st=sc[0].querySelectorAll('.od>span');void sc[0].offsetWidth;
+      st.forEach((e,i)=>{e.style.transitionDelay=(.7+(2-i)*.12)+'s';e.style.transform='translateY(-'+(10+ +v[i])+'em)'});
+      /* 2 flip: digits flip up one by one */
+      sc[1].innerHTML=[...v].map((d,i)=>'<span class=fl style=--d:'+i+'>'+d+'</span>').join('');
+      /* 3 scramble: random digits lock left to right */
+      const s3=sc[2];s3.classList.add('scr');let t2;
+      const k=t=>{t2=t2||t;const e=t-t2-880;if(e<0){s3.textContent=v;s3.style.opacity=0;return requestAnimationFrame(k)}s3.style.opacity='';
+        const lock=Math.floor(e/170);s3.textContent=[...v].map((d,i)=>i<lock?d:Math.floor(Math.random()*10)).join('');
+        if(lock<3)requestAnimationFrame(k);else{s3.textContent=v;s3.classList.remove('scr')}};
+      requestAnimationFrame(k);
     }
     /* a click on the dial plays it again */
     g.querySelector('.dialbox').addEventListener('click',play);
