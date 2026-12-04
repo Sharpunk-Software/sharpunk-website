@@ -549,18 +549,21 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
     };
   });
 
-  /* the gauge sweeps once, when it is on screen; the figure counts with it */
+  /* the gauge sweeps each time it scrolls into view and re-arms when it leaves; the figure counts with it */
   const g=document.querySelector('.gauge'),n=g.querySelector('.num');
   if(still)g.classList.add('run');
   else{
-    n.textContent=0;
-    new IntersectionObserver((e,o)=>{
-      if(!e[0].isIntersecting)return;
-      o.disconnect();g.classList.add('run');
+    n.textContent=0;let raf;
+    new IntersectionObserver(e=>{
+      const r=e[0];
+      /* re-arm only once fully off screen, so it never snaps back to 0 in view */
+      if(!r.isIntersecting){cancelAnimationFrame(raf);g.classList.remove('run');n.textContent=0;return}
+      if(r.intersectionRatio<.25||g.classList.contains('run'))return;
+      g.classList.add('run');
       let t0;const f=t=>{t0=t0||t;const p=(t-t0-250)/600;
-        n.textContent=p<0?0:p<1?Math.round(100*(1-2**(-10*p))):100;if(p<1)requestAnimationFrame(f)};
-      requestAnimationFrame(f);
-    },{threshold:.25}).observe(g);
+        n.textContent=p<0?0:p<1?Math.round(100*(1-2**(-10*p))):100;if(p<1)raf=requestAnimationFrame(f)};
+      raf=requestAnimationFrame(f);
+    },{threshold:[0,.25]}).observe(g);
     /* browsers without scroll-driven animations get the same fill-in once, on entry */
     if(!CSS.supports('animation-timeline:view()')){
       H.classList.add('io');
