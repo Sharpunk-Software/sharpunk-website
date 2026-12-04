@@ -159,11 +159,12 @@ h1{grid-area:2/1;font-size:clamp(2.6rem,14.2vw,9rem);line-height:.9;letter-spaci
 /* the proof band: the one saturated surface, and the page talking about itself */
 .band{position:relative;overflow:hidden;margin-top:clamp(96px,13vw,200px);padding:clamp(64px,9vw,128px) 0;border:solid var(--edge-2);border-width:1px 0;
   background:radial-gradient(60vw 620px at 86% 24%,rgb(var(--vr)/.5),transparent 70%),linear-gradient(120deg,#241a5e,#3a2472 55%,#1b1338)}
-/* film grain over the whole band (one small noise tile, rendered once) and two soft lights underneath */
+/* a grid of small plus marks behind the band (echoes the hero's line grid), and two soft lights underneath */
 .gauge{isolation:isolate}
 .gauge::before,.gauge::after{content:"";position:absolute;pointer-events:none}
 .gauge::before{z-index:-1;inset:-12%;background:radial-gradient(38% 46% at 26% 64%,rgb(247 105 173/.2),transparent 70%),radial-gradient(34% 44% at 64% 22%,rgb(var(--vr)/.34),transparent 70%)}
-.gauge::after{inset:0;opacity:.4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.5 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.gauge::after{z-index:-1;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cpath d='M44 38v12M38 44h12' stroke='%23fff' stroke-opacity='.16' stroke-width='1.2'/%3E%3C/svg%3E") 50% 0/88px 88px;
+  -webkit-mask:radial-gradient(70% 90% at 50% 45%,#000,transparent);mask:radial-gradient(70% 90% at 50% 45%,#000,transparent)}
 .band .shell{display:grid;gap:40px 48px;align-items:center}
 .band h2{font-size:clamp(1.5rem,3vw,2.6rem);font-weight:500;letter-spacing:-.03em;line-height:1.1;color:var(--pale);text-wrap:wrap}
 .band h2 b{display:block;margin:.1em 0 0 -.04em;font-size:clamp(3.9rem,11vw,9.6rem);line-height:.9;letter-spacing:-.035em;color:var(--fg)}
