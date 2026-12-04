@@ -2,7 +2,7 @@
 <!-- SOURCE of /web/offres/index.html. Do not edit the built page: edit this file, then run
        python3 tools/build-offres.py
      The build expands the hero glyphs ([[text|spark]]), strips comments and indentation, and
-     stamps the page's own weight ({{KB}}, plus {{PCT}} = that weight as a share of a 3 000 KB
+     stamps the page's own weight ({{KB}}, plus {{X}} = how many times lighter than a 3 000 KB
      phone photo), so the "this page weighs" figures stay true. The load time is not stamped:
      the browser measures it live from paint timing. -->
 <html lang="fr">
@@ -208,9 +208,8 @@ text.num{font:700 64px var(--d);fill:var(--fg);text-anchor:middle;letter-spacing
   text-shadow:0 -.02em .12em rgb(255 190 225/.95),0 -.05em .28em rgb(247 105 173),0 -.1em .55em rgb(247 105 173/.95),0 -.18em 1em rgb(247 105 173/.85),0 -.26em 1.6em rgb(226 120 214/.8),0 -.3em 2.4em rgb(200 125 240/.6)}
 .inst .big small{font-size:.4em;font-weight:500;letter-spacing:0;color:var(--pale)}
 .inst .wide{grid-column:span 2}
-.bar{display:grid;gap:6px;margin-top:20px}
-.bar i{height:8px;margin-bottom:8px;border-radius:999px;background:rgb(var(--vr)/.55)}
-.bar i[style]{min-width:5px;background:var(--lime);box-shadow:0 0 14px var(--lime)}
+.ratio{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:18px 0 0}
+.ratio b{font:700 clamp(1.8rem,3vw,2.6rem)/1 var(--d);letter-spacing:-.03em;color:var(--lime)}
 .note{margin-top:20px}
 
 /* offers: the price is the picture */
@@ -465,8 +464,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
         <li><p class="mono"><span lang="fr">Référencement</span><span lang="en">Search</span></p><b class="big sc"><span class="v" data-v="100">100</span></b></li>
         <li class="wide"><p class="mono"><span lang="fr">Poids de cette page</span><span lang="en">Weight of this page</span></p>
           <b class="big">{{KB}} <small><span lang="fr">Ko</span><span lang="en">KB</span></small></b>
-          <p class="bar mono"><span><span lang="fr">Cette page</span><span lang="en">This page</span></span><i style="width:{{PCT}}%"></i>
-            <span><span lang="fr">Une photo de téléphone, environ 3&nbsp;Mo</span><span lang="en">One phone photo, about 3 MB</span></span><i></i></p></li>
+          <p class="ratio"><b>{{X}}&times;</b><span class="mono"><span lang="fr">plus légère qu'une photo de téléphone (environ 3&nbsp;Mo)</span><span lang="en">lighter than one phone photo (about 3 MB)</span></span></p></li>
         <li class="wide"><p class="mono"><span lang="fr">Affichée chez vous en</span><span lang="en">Shown on your screen in</span></p>
           <b class="big ms">&lt; 1 s</b>
           <p class="mono note"><i class="dot"></i><span lang="fr">Mesuré à l'instant par votre navigateur</span><span lang="en">Measured just now by your browser</span></p></li>
