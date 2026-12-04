@@ -208,14 +208,14 @@ text.num{font:700 64px var(--d);fill:var(--fg);stroke:#fff;stroke-width:1.4px;st
   text-shadow:0 -.02em .12em rgb(255 225 238/.95),0 -.05em .28em rgb(247 105 173),0 -.1em .55em rgb(255 140 66/.9),0 -.18em 1em rgb(247 105 173/.85),0 -.26em 1.6em rgb(255 122 82/.65),0 -.3em 2.4em rgb(247 105 173/.5)}
 .inst .big small{font-size:.4em;font-weight:500;letter-spacing:0;color:var(--pale)}
 .inst .wide{grid-column:span 2}
-/* waffle: one phone photo drawn as squares the size of this page; the lime one is the page itself */
-.wf{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:20px}
-.waffle{display:grid;grid-template-columns:repeat(8,11px);gap:3px;margin:0}
-.waffle i,.key{width:11px;height:11px;border-radius:2px;background:rgb(var(--vr)/.4)}
+/* waffle: one phone photo drawn as squares the size of this page, across the whole cell; the lime one is the page itself */
+.wrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 24px}
+.wkey{margin:22px 0 0;text-align:right;line-height:2.1}
+.waffle{display:grid;grid-template-columns:repeat(31,1fr);gap:4px;margin:22px 0 0}
+@media (max-width:700px){.waffle{grid-template-columns:repeat(16,1fr)}}
+.waffle i{aspect-ratio:1;border-radius:2px;background:rgb(var(--vr)/.4)}
+.key{display:inline-block;width:11px;height:11px;margin-left:9px;vertical-align:-1px;border-radius:2px;background:rgb(var(--vr)/.4)}
 .waffle .me,.key.me{background:var(--lime);box-shadow:0 0 10px var(--lime)}
-.key{display:inline-block;vertical-align:-1px;margin-right:9px}
-.wf .mono{margin:0;line-height:2.1}
-.waffle :nth-child(8n+2){--c:1}.waffle :nth-child(8n+3){--c:2}.waffle :nth-child(8n+4){--c:3}.waffle :nth-child(8n+5){--c:4}.waffle :nth-child(8n+6){--c:5}.waffle :nth-child(8n+7){--c:6}.waffle :nth-child(8n){--c:7}
 .note{margin-top:20px}
 
 /* offers: the price is the picture */
@@ -347,7 +347,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   .burn .dialbox.hit{animation-duration:2.5s;animation-delay:2.4s}
   @keyframes peak{to{--w:1.25}}
   /* the waffle: the page's square lands first, then the photo fills in, column by column */
-  .run .waffle i{animation:wfill .35s ease-out calc(.5s + var(--c,0)*.07s) backwards}
+  .run .waffle i{animation:wfill .35s ease-out calc(.5s + var(--c,0)*.025s) backwards}
   .run .waffle .me{animation:pop .4s cubic-bezier(.34,1.56,.64,1) .2s backwards}
   @keyframes wfill{0%{opacity:0;transform:scale(.3)}}
   .burn .edge i{animation:turn 9s linear infinite}
@@ -473,10 +473,10 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
         <li><p class="mono"><span lang="fr">Bonnes pratiques</span><span lang="en">Best practices</span></p><b class="big sc"><span class="v" data-v="100">100</span></b></li>
         <li><p class="mono"><span lang="fr">Référencement</span><span lang="en">Search</span></p><b class="big sc"><span class="v" data-v="100">100</span></b></li>
         <li class="wide"><p class="mono"><span lang="fr">Poids de cette page</span><span lang="en">Weight of this page</span></p>
-          <b class="big">{{KB}} <small><span lang="fr">Ko</span><span lang="en">KB</span></small></b>
-          <div class="wf"><p class="waffle" aria-hidden="true">{{WAFFLE}}</p>
-            <p class="mono"><span class="key me"></span><span lang="fr">cette page</span><span lang="en">this page</span><br>
-            <span class="key"></span><span lang="fr">une photo de téléphone (3&nbsp;Mo), en carrés de cette taille</span><span lang="en">one phone photo (3 MB), in squares this size</span></p></div></li>
+          <div class="wrow"><b class="big">{{KB}} <small><span lang="fr">Ko</span><span lang="en">KB</span></small></b>
+            <p class="mono wkey"><span lang="fr">cette page</span><span lang="en">this page</span><span class="key me"></span><br>
+            <span lang="fr">une photo de téléphone (3&nbsp;Mo), en carrés de cette taille</span><span lang="en">one phone photo (3 MB), in squares this size</span><span class="key"></span></p></div>
+          <p class="waffle" aria-hidden="true">{{WAFFLE}}</p></li>
         <li class="wide"><p class="mono"><span lang="fr">Affichée chez vous en</span><span lang="en">Shown on your screen in</span></p>
           <b class="big ms">&lt; 1 s</b>
           <p class="mono note"><i class="dot"></i><span lang="fr">Mesuré à l'instant par votre navigateur</span><span lang="en">Measured just now by your browser</span></p></li>
@@ -679,6 +679,8 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   }
 
   /* how long this very page took to appear, read from the browser's own paint timing */
+  /* the waffle fills column by column */
+  q('.waffle i').forEach((e,i)=>e.style.setProperty('--c',i%31));
   addEventListener('load',()=>setTimeout(()=>{
     const p=performance.getEntriesByName('first-contentful-paint')[0];
     if(p){ms=Math.round(p.startTime)||1;sync()}
