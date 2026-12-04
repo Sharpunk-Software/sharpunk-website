@@ -292,6 +292,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   /* gauge: armed at zero by script, swept when it is on screen */
   .js .gauge:not(.run) .fil{stroke-dashoffset:100}
   .js .gauge:not(.run) .nd{transform:rotate(-90deg)}
+  .js .dialbox{cursor:pointer}
   .run .fil{animation:sweep .45s var(--e) .25s backwards}
   .run .nd{animation:needle .66s .25s backwards}
   .run .sc{animation:pop .24s ease-out calc(.7s + var(--n,0)*.08s) backwards;transform-origin:0 60%}
@@ -559,11 +560,16 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
       /* re-arm only once fully off screen, so it never snaps back to 0 in view */
       if(!r.isIntersecting){cancelAnimationFrame(raf);g.classList.remove('run');n.textContent=0;return}
       if(r.intersectionRatio<.25||g.classList.contains('run'))return;
-      g.classList.add('run');
+      play();
+    },{threshold:[0,.25]}).observe(g);
+    function play(){
+      cancelAnimationFrame(raf);g.classList.remove('run');void g.offsetWidth;g.classList.add('run');
       let t0;const f=t=>{t0=t0||t;const p=(t-t0-250)/600;
         n.textContent=p<0?0:p<1?Math.round(100*(1-2**(-10*p))):100;if(p<1)raf=requestAnimationFrame(f)};
       raf=requestAnimationFrame(f);
-    },{threshold:[0,.25]}).observe(g);
+    }
+    /* a click on the dial plays it again */
+    g.querySelector('.dialbox').addEventListener('click',play);
     /* browsers without scroll-driven animations get the same fill-in once, on entry */
     if(!CSS.supports('animation-timeline:view()')){
       H.classList.add('io');
