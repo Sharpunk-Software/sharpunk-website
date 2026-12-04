@@ -295,6 +295,8 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   @keyframes live{50%{box-shadow:0 0 0 7px rgba(162,213,65,0)}}
   /* gauge: driven frame by frame by script, so the needle, the arc and every 100 move together */
   .js .dialbox{cursor:pointer}
+  /* a click replays the scroll fill-in as a short timed one */
+  .rv.again{animation:refill .7s var(--e) calc(var(--c,0)*90ms) backwards;animation-timeline:auto}
   /* intensity above 75: a pink heat builds behind the dial (opacity from --k), and flares on the hit */
   .dialbox::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:var(--k,0);
     box-shadow:0 0 80px rgba(247,105,173,.45),inset 0 0 0 1px rgba(247,105,173,.6)}
@@ -308,6 +310,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   @keyframes swap{0%{transform:translateY(40%);filter:blur(4px);opacity:0}}
   /* scroll: ghost glass rises and fills in, left to right, tied to the scroll */
   @keyframes fill{0%{opacity:.26;transform:translateY(44px)}}
+  @keyframes refill{0%{opacity:.26;transform:translateY(44px)}}
   @supports (animation-timeline:view()){
     .rv{animation:fill linear;animation-timeline:view();animation-range:entry 0% cover calc(24% + var(--c,0)*6%)}
   }
@@ -602,8 +605,18 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
     },{threshold:[0,.25]}).observe(g);
     /* replay: everything winds back to 0 together, then sweeps up again */
     function play(){cancelAnimationFrame(raf);g.classList.add('run');cur0=cur;run(down,Math.max(200,4*cur0),0,()=>sweep(80))}
-    /* a click on the dial plays it again */
-    g.querySelector('.dialbox').addEventListener('click',play);
+    /* a click anywhere in a section (not on a link, button or question) replays that section's animations:
+       the gauge winds back and sweeps, the hero letters flip again, the glass cards fill in again */
+    const io=!CSS.supports('animation-timeline:view()');
+    q('main>section,.hero').forEach(sec=>{sec.classList.add('replay');sec.addEventListener('click',ev=>{
+      if(ev.target.closest('a,button,summary,input,label'))return;
+      if(sec===g)return play();
+      sec.querySelectorAll('.ln b,.ln .sp').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});
+      sec.querySelectorAll('.rv').forEach(e=>{
+        if(io){e.classList.remove('in');void e.offsetWidth;e.classList.add('in');return}
+        e.classList.remove('again');void e.offsetWidth;e.classList.add('again');
+        e.addEventListener('animationend',()=>e.classList.remove('again'),{once:true})});
+    })});
     /* browsers without scroll-driven animations get the same fill-in once, on entry */
     if(!CSS.supports('animation-timeline:view()')){
       H.classList.add('io');
