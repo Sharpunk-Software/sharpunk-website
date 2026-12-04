@@ -209,12 +209,12 @@ text.num{font:700 64px var(--d);fill:var(--fg);stroke:#fff;stroke-width:1.4px;st
 .inst .big small{font-size:.4em;font-weight:500;letter-spacing:0;color:var(--pale)}
 .inst .wide{grid-column:span 2}
 /* waffle: one phone photo drawn as squares the size of this page, across the whole cell; the lime one is the page itself */
-.wrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 24px}
-.wkey{margin:22px 0 0;text-align:right;line-height:2.1}
-.waffle{display:grid;grid-template-columns:repeat(31,1fr);gap:4px;margin:22px 0 0}
+.wcap{margin:22px 0 0;color:var(--pale)}
+.wkey{display:flex;flex-wrap:wrap;gap:6px 26px;margin:14px 0 0}
+.waffle{display:grid;grid-template-columns:repeat(31,1fr);gap:4px;margin:12px 0 0}
 @media (max-width:700px){.waffle{grid-template-columns:repeat(16,1fr)}}
 .waffle i{aspect-ratio:1;border-radius:2px;background:rgb(var(--vr)/.4)}
-.key{display:inline-block;width:11px;height:11px;margin-left:9px;vertical-align:-1px;border-radius:2px;background:rgb(var(--vr)/.4)}
+.key{display:inline-block;width:11px;height:11px;margin-right:9px;vertical-align:-1px;border-radius:2px;background:rgb(var(--vr)/.4)}
 .waffle .me,.key.me{background:var(--lime);box-shadow:0 0 10px var(--lime)}
 .note{margin-top:20px}
 
@@ -473,10 +473,10 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
         <li><p class="mono"><span lang="fr">Bonnes pratiques</span><span lang="en">Best practices</span></p><b class="big sc"><span class="v" data-v="100">100</span></b></li>
         <li><p class="mono"><span lang="fr">Référencement</span><span lang="en">Search</span></p><b class="big sc"><span class="v" data-v="100">100</span></b></li>
         <li class="wide"><p class="mono"><span lang="fr">Poids de cette page</span><span lang="en">Weight of this page</span></p>
-          <div class="wrow"><b class="big">{{KB}} <small><span lang="fr">Ko</span><span lang="en">KB</span></small></b>
-            <p class="mono wkey"><span lang="fr">cette page</span><span lang="en">this page</span><span class="key me"></span><br>
-            <span lang="fr">une photo de téléphone (3&nbsp;Mo), en carrés de cette taille</span><span lang="en">one phone photo (3 MB), in squares this size</span><span class="key"></span></p></div>
-          <p class="waffle" aria-hidden="true">{{WAFFLE}}</p></li>
+          <b class="big">{{KB}} <small><span lang="fr">Ko</span><span lang="en">KB</span></small></b>
+          <p class="mono wcap"><span lang="fr">Cette page comparée à une photo de téléphone (3&nbsp;Mo)</span><span lang="en">This page compared to a phone photo (3 MB)</span></p>
+          <p class="waffle" aria-hidden="true">{{WAFFLE}}</p>
+          <p class="mono wkey"><span><span class="key me"></span><span lang="fr">cette page</span><span lang="en">this page</span></span><span><span class="key"></span>{{KB}}&nbsp;<span lang="fr">Ko</span><span lang="en">KB</span></span></p></li>
         <li class="wide"><p class="mono"><span lang="fr">Affichée chez vous en</span><span lang="en">Shown on your screen in</span></p>
           <b class="big ms">&lt; 1 s</b>
           <p class="mono note"><i class="dot"></i><span lang="fr">Mesuré à l'instant par votre navigateur</span><span lang="en">Measured just now by your browser</span></p></li>
