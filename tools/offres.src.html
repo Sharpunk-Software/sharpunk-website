@@ -188,6 +188,8 @@ h1{grid-area:2/1;font-size:clamp(2.6rem,14.2vw,9rem);line-height:.9;letter-spaci
 .inst{position:relative}
 /* the dial figure's glow lives in its own svg under the dial (one blur, then only its opacity moves) */
 .ng{position:absolute;left:50%;top:26px;width:calc(100% - 52px);max-width:480px;translate:-50%;overflow:visible;pointer-events:none;opacity:min(1,var(--w,.6))}
+/* the arc's end: a hot pink tip riding the fill (--r), melting back into it */
+.tp{transform-origin:160px 160px;transform:rotate(var(--r,180deg))}
 .dial{display:block;width:100%;max-width:480px;height:auto;margin:0 auto}
 .dial text{font:300 10px var(--m);fill:var(--pale);text-anchor:middle;dominant-baseline:central}
 text.num{font:700 64px var(--d);fill:var(--fg);text-anchor:middle;letter-spacing:-.04em;font-variant-numeric:tabular-nums;dominant-baseline:auto}
@@ -333,7 +335,11 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   .inst .sc .v{display:inline-block;transform-origin:0 70%}
   /* at rest the light breathes slowly (opacity only), the rim's bands travel, all CSS, only while it burns in view */
   /* at rest the figures swing back and forth between the hit's bright white peak and their resting glow */
-  .burn .inst.hit,.burn .dialbox.hit{animation:peak 1.9s ease-in-out 2s infinite alternate}
+  .burn .inst.hit li,.burn .dialbox.hit{animation:peak 1.9s ease-in-out 2s infinite alternate}
+  .burn .inst.hit li:nth-child(2){animation-duration:2.3s;animation-delay:2.6s}
+  .burn .inst.hit li:nth-child(3){animation-duration:1.7s;animation-delay:2.25s}
+  .burn .inst.hit li:nth-child(4){animation-duration:2.1s;animation-delay:2.9s}
+  .burn .dialbox.hit{animation-duration:2.5s;animation-delay:2.4s}
   @keyframes peak{to{--w:1.25}}
   .burn .edge i{animation:turn 9s linear infinite}
   .burn .inst::after{animation:eturn 9s linear -4.5s infinite}
@@ -441,10 +447,10 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
         <i class="edge" aria-hidden="true"><i></i></i>
         <svg class="ng" viewBox="-10 0 340 252" aria-hidden="true"><filter id="nf" filterUnits="userSpaceOnUse" x="-90" y="10" width="500" height="340" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="-2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .75 0 0 0 .7 0" result="a"/><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="-5"/><feColorMatrix values="0 0 0 0 .97 0 0 0 0 .41 0 0 0 0 .68 0 0 0 .9 0" result="b"/><feGaussianBlur in="SourceAlpha" stdDeviation="22"/><feOffset dy="-12"/><feColorMatrix values="0 0 0 0 .97 0 0 0 0 .41 0 0 0 0 .68 0 0 0 1.7 0" result="c"/><feGaussianBlur in="SourceAlpha" stdDeviation="46"/><feOffset dy="-20"/><feColorMatrix values="0 0 0 0 .84 0 0 0 0 .48 0 0 0 0 .9 0 0 0 2.4 0"/><feMerge><feMergeNode/><feMergeNode in="c"/><feMergeNode in="b"/><feMergeNode in="a"/></feMerge></filter><use href="#nm" filter="url(#nf)"/></svg>
         <svg class="dial" viewBox="-10 0 340 252" role="img" aria-label="100 / 100">
-          <defs><linearGradient id="g" x2="1"><stop stop-color="#6d4ad6"/><stop offset=".5" stop-color="#9b7bff"/><stop offset=".78" stop-color="#d9a6ff"/><stop offset="1" stop-color="#f769ad"/></linearGradient><linearGradient id="tf" gradientUnits="userSpaceOnUse" x2="0" y1="228" y2="168"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+          <defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6d4ad6"/><stop offset=".55" stop-color="#9b7bff"/><stop offset="1" stop-color="#f1eaff"/></linearGradient><linearGradient id="tg" gradientUnits="userSpaceOnUse" x2="0" y1="188" y2="163"><stop stop-color="#f769ad" stop-opacity="0"/><stop offset="1" stop-color="#f769ad"/></linearGradient><linearGradient id="tf" gradientUnits="userSpaceOnUse" x2="0" y1="228" y2="168"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
           <path class="trk" d="M50 160A110 110 0 0 1 270 160"/>
           
-          <path class="fil" pathLength="100" d="M50 160A110 110 0 0 1 270 160"/>
+          <path class="fil" pathLength="100" d="M50 160A110 110 0 0 1 270 160"/><path class="tp" d="M53.3 186.6A110 110 0 0 1 50 160" stroke="url(#tg)" stroke-width="46" stroke-linecap="round" fill="none"/>
           
           <g><text x="8" y="160">0</text><text x="37" y="70.6">20</text><text x="113" y="15.4">40</text><text x="207" y="15.4">60</text><text x="283" y="70.6">80</text><text x="313" y="160">100</text></g>
           <g class="nd"><path fill="#f1eaff" d="M160 76 166 160h-12z"/></g>
@@ -601,7 +607,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
 
   /* the gauge sweeps each time it scrolls into view and re-arms when it leaves.
      One value drives the needle, the arc, the big figure and the four scores, so they all read what the needle reads. */
-  const g=document.querySelector('.gauge'),fil=g.querySelector('.fil'),nd=g.querySelector('.nd'),
+  const g=document.querySelector('.gauge'),fil=g.querySelector('.fil'),tp=g.querySelector('.tp'),nd=g.querySelector('.nd'),
     nums=[g.querySelector('.num'),...g.querySelectorAll('.inst .sc .v')];
   let cur=100,raf,shown=-1;
   /* colour follows the value, white to pink. Above 75 the arc's end and the card's rim catch light, heat rises
@@ -614,7 +620,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   const ignite=(f,gl=f)=>{f=f<.01?0:f;lf=f;lw=gl;g.style.setProperty('--f',f.toFixed(3));g.style.setProperty('--w',gl.toFixed(3));g.classList.toggle('burn',f>0)};
   const set=v=>{cur=v;const c=Math.max(0,Math.min(100,v)),r=Math.round(c),k=Math.max(0,Math.min(1,(c-75)/25)),
       shake=c>75&&c<99.5?j()*5*k:0,cl=col(c);
-    fil.style.strokeDashoffset=100-c;dial.style.setProperty('--r',1.8*c+'deg');fil.style.opacity=c>0?1:0;nd.style.transform='rotate('+(-90+1.8*v+shake)+'deg)';
+    fil.style.strokeDashoffset=100-c;dial.style.setProperty('--r',1.8*c+'deg');fil.style.opacity=c>0?1:0;tp.style.opacity=Math.min(1,c/14);nd.style.transform='rotate('+(-90+1.8*v+shake)+'deg)';
     nums.forEach((e,i)=>{e.style.scale=1+.1*k;if(i)e.style.color=cl;else e.style.fill=cl});dial.style.color=cl;
     dn?ignite(f0*c/cur0,w0*c/cur0):ignite(k);
     if(r!==shown){shown=r;nums.forEach(e=>{e.textContent=r;e.dataset.v=r})}};
