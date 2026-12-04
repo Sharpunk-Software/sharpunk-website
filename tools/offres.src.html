@@ -3,8 +3,8 @@
        python3 tools/build-offres.py
      The build expands the hero glyphs ([[text|spark]]), strips comments and indentation, and
      stamps the page's own weight ({{KB}}, plus {{WAFFLE}} = one 3 000 KB phone photo drawn
-     as squares the size of this page), so the "this page weighs" figures stay true. The load time is not stamped:
-     the browser measures it live from paint timing. -->
+     as squares the size of this page, in {{WC}} columns, {{WM}} on a phone), so the "this page weighs" figures
+     stay true. The load time is not stamped: the browser measures it live from paint timing. -->
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -18,6 +18,7 @@
 <meta property="og:url" content="https://sharpunk.com/web/offres/">
 <meta property="og:title" content="Votre site. Ultra rapide. Pour toujours.">
 <meta property="og:description" content="Un site sur mesure à prix fixe : 250 € ou 350 € TTC. Hébergement offert, sans abonnement, 100/100 aux tests de Google.">
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#090615">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
@@ -60,6 +61,8 @@ html[lang=fr] [lang=en],html[lang=en] [lang=fr],.ht,[data-tax=ht] .ttc{display:n
 a{color:inherit}
 ::selection{background:var(--violet);color:var(--bg)}
 :focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+/* without script the two switches cannot work and nothing is measured */
+html:not(.js) :is(.seg,.note,.bl){display:none}
 h1,h2,h3,p,ul,ol{margin:0}
 ul,ol{padding:0;list-style:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -77,11 +80,13 @@ section{counter-increment:s;padding-top:clamp(96px,13vw,200px)}
 h1,h2,h3,.big{font-weight:700;letter-spacing:-.045em;line-height:.95}
 h2{font-size:clamp(2.5rem,7.4vw,6.4rem);text-wrap:balance}
 /* every section is numbered in mono above its title */
-h2::before{content:"0" counter(s) " / 06";display:block;margin-bottom:1.6em;font:300 11px/1 var(--m);letter-spacing:.16em;color:var(--pale)}
+h2::before{content:"0" counter(s) " / 06";content:"0" counter(s) " / 06"/"";display:block;margin-bottom:1.6em;font:300 11px/1 var(--m);letter-spacing:.16em;color:var(--pale)}
 h3{font-size:clamp(1.6rem,3.1vw,2.7rem)}
 .head{display:flex;flex-wrap:wrap;gap:22px 26px;align-items:end;justify-content:space-between;padding-bottom:clamp(30px,4.4vw,56px)}
 .dim{color:var(--muted)}
-.dot{display:inline-block;width:7px;height:7px;margin-right:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(162,213,65,.18)}
+/* the live dot; its ring is a pseudo-element so the pulse is transform + opacity only (no repaint) */
+.dot{position:relative;display:inline-block;width:7px;height:7px;margin-right:10px;border-radius:50%;background:var(--lime)}
+.dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:rgba(162,213,65,.18)}
 .ms{display:inline-block;color:var(--lime);text-transform:none}
 
 /* nav: the site's glass pill, plus the language segment */
@@ -129,7 +134,7 @@ html[lang=en] [data-k=lang]::before,[data-tax=ht] [data-k=tax]::before{transform
   mask:radial-gradient(60vw 80% at 72% 30%,#000,transparent)}
 .ghost{right:-3%;top:-4%;width:min(58vw,700px);aspect-ratio:.8;background:linear-gradient(200deg,rgb(var(--vr)/.5),rgb(var(--vr)/.04) 78%);clip-path:var(--bolt)}
 .kick{display:flex;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--edge-2);color:var(--pale)}
-h1{grid-area:2/1;font-size:clamp(2.6rem,14.2vw,9rem);line-height:.9;letter-spacing:-.045em;padding-top:.16em;margin-left:-.04em}
+h1{grid-area:2/1;font-size:clamp(2.6rem,14.2vw,9rem);line-height:.9;padding-top:.16em;margin-left:-.04em}
 .ln{display:block;white-space:nowrap}
 .ln+.ln{color:var(--lav)}
 .ln+.ln+.ln{color:var(--fg)}
@@ -161,10 +166,10 @@ h1{grid-area:2/1;font-size:clamp(2.6rem,14.2vw,9rem);line-height:.9;letter-spaci
   background:radial-gradient(60vw 620px at 86% 24%,rgb(var(--vr)/.5),transparent 70%),linear-gradient(120deg,#241a5e,#3a2472 55%,#1b1338)}
 /* a grid of small plus marks behind the band (echoes the hero's line grid), and two soft lights underneath */
 .gauge{isolation:isolate}
-.gauge::before,.gauge::after{content:"";position:absolute;pointer-events:none}
-.gauge::before{z-index:-1;inset:-12%;background:radial-gradient(38% 46% at 26% 64%,rgb(247 105 173/.2),transparent 70%),radial-gradient(34% 44% at 64% 22%,rgb(var(--vr)/.34),transparent 70%)}
-.gauge::after{z-index:-1;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' shape-rendering='crispEdges'%3E%3Cpath d='M21 18h1v7h-1zM18 21h7v1h-7z' fill='%23fff' fill-opacity='.2'/%3E%3C/svg%3E") 0 0/44px 44px;
-  -webkit-mask:radial-gradient(70% 90% at 50% 45%,#000,transparent);mask:radial-gradient(70% 90% at 50% 45%,#000,transparent)}
+.gauge::before,.gauge::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.gauge::before{inset:-12%;background:radial-gradient(38% 46% at 26% 64%,rgb(247 105 173/.2),transparent 70%),radial-gradient(34% 44% at 64% 22%,rgb(var(--vr)/.34),transparent 70%)}
+.gauge::after{inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' shape-rendering='crispEdges'%3E%3Cpath d='M21 18h1v7h-1zM18 21h7v1h-7z' fill='%23fff' fill-opacity='.2'/%3E%3C/svg%3E") 0 0/44px 44px;
+  mask:radial-gradient(70% 90% at 50% 45%,#000,transparent)}
 .band .shell{display:grid;gap:40px 48px;align-items:center}
 .band h2{font-size:clamp(1.5rem,3vw,2.6rem);font-weight:500;letter-spacing:-.03em;line-height:1.1;color:var(--pale);text-wrap:wrap}
 .band h2 b{display:block;margin:.1em 0 0 -.04em;font-size:clamp(3.9rem,11vw,9.6rem);line-height:.9;letter-spacing:-.035em;color:var(--fg)}
@@ -172,50 +177,63 @@ h1{grid-area:2/1;font-size:clamp(2.6rem,14.2vw,9rem);line-height:.9;letter-spaci
 /* the score takes the sparks' lime-to-yellow, the weight the hero's lavender */
 .band h2 i:first-child{background:linear-gradient(100deg,var(--lime) 20%,var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
 .band h2 i+i{color:var(--lav)}
-.dialbox{padding:26px 26px 18px;background:linear-gradient(150deg,rgba(255,255,255,.06),transparent 50%),linear-gradient(150deg,#6b56a6,#4f3e86 50%,#2c2153)}
-.dial{position:relative}
-/* light on the card's rim only: a 2px masked ring with bands of the fire's colours (violet, pink, cream, white-hot) turning inside it.
+/* the gauge's card is a layer of its own under the dial: it can tremble before the hit while the dial stays still */
+.dialbox{position:relative;padding:26px 26px 18px}
+.dialbox .card{position:absolute;inset:0;background:linear-gradient(150deg,rgba(255,255,255,.06),transparent 50%),linear-gradient(150deg,#6b56a6,#4f3e86 50%,#2c2153)}
+/* light on the rim of both cards: a 2px masked ring, and inside it a square of the fire's colours (violet, pink, cream,
+   white-hot) as wide as the card's diagonal. Only that square turns, so the light costs no repaint.
    --f is its strength; still by default (no script, reduced motion), it turns only while the gauge burns in view */
-.edge{position:absolute;inset:0;border-radius:inherit;padding:2px;overflow:hidden;pointer-events:none;opacity:min(1,var(--f,.6));
+.edge{position:absolute;inset:0;border-radius:inherit;padding:2px;overflow:hidden;pointer-events:none;opacity:min(1,var(--f,.6));container-type:size;
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.edge i{position:absolute;inset:50% auto auto 50%;width:160%;aspect-ratio:1;translate:-50% -50%;
+.edge i{position:absolute;inset:50% auto auto 50%;width:300%;width:hypot(100cqw,100cqh);aspect-ratio:1;translate:-50% -50%;
   background:repeating-conic-gradient(#0000 0 5%,#4a2bb8 12%,#f769ad 21%,#ffe6d2 26%,#fff 28.5%,#fffbe6 30%,#f769ad 35%,#7a55ee 42%,#0000 50%)}
+/* the readings' card sits in a wrapper, because a list cannot hold the ring itself */
+.iw{position:relative;min-width:0;border-radius:24px}
+/* --w: the heat on the figures (see .v). Registered so CSS can animate it */
 @property --w{syntax:"<number>";inherits:true;initial-value:.6}
-@property --ea{syntax:"<angle>";inherits:false;initial-value:0deg}
-.inst::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;opacity:min(1,var(--f,.6));
-  background:repeating-conic-gradient(from var(--ea),#0000 0 5%,#4a2bb8 12%,#f769ad 21%,#ffe6d2 26%,#fff 28.5%,#fffbe6 30%,#f769ad 35%,#7a55ee 42%,#0000 50%);
-  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.inst{position:relative}
 /* the dial figure's glow lives in its own svg under the dial (one blur, then only its opacity moves) */
-.ng{position:absolute;left:50%;top:26px;width:calc(100% - 52px);max-width:480px;translate:-50%;overflow:visible;pointer-events:none;opacity:min(1,var(--w,.6))}
+.ng{position:absolute;left:50%;top:26px;width:calc(100% - 52px);max-width:480px;translate:-50%;overflow:visible;pointer-events:none;opacity:min(1,var(--w,.6));will-change:opacity}
 /* the arc's end: a hot pink tip riding the fill (--r), melting back into it */
-.tp{transform-origin:160px 160px;transform:rotate(var(--r,180deg))}
-.dial{display:block;width:100%;max-width:480px;height:auto;margin:0 auto}
+.tp{stroke:url(#tg);transform-origin:160px 160px;transform:rotate(var(--r,180deg))}
+.dial{position:relative;display:block;width:100%;max-width:480px;height:auto;margin:0 auto}
 .dial text{font:300 10px var(--m);fill:var(--pale);text-anchor:middle;dominant-baseline:central}
+/* the figure is also drawn by the glow's <use>, outside .dial: it must carry its whole style itself */
 text.num{font:700 64px var(--d);fill:var(--fg);stroke:#fff;stroke-width:1.4px;stroke-opacity:.9;paint-order:stroke;stroke-linejoin:round;text-anchor:middle;letter-spacing:-.04em;font-variant-numeric:tabular-nums;dominant-baseline:auto}
-.trk,.fil{fill:none;stroke-width:46;stroke-linecap:round}
+.trk,.fil,.tp{fill:none;stroke-width:46;stroke-linecap:round}
 .trk{stroke:rgba(9,6,21,.45)}
-.fil{stroke:url(#g);stroke-dasharray:100 100}
+/* the fill starts one cap's length before the track and is clipped to it, so near 0 it slides out from behind the
+   start instead of sitting there as a round dot (its round caps drawn on nothing). The clip is half a pixel wider
+   than the track, so the arc keeps its own smooth edges */
+.fil{stroke:url(#g);stroke-dasharray:113.33 113.33;clip-path:url(#tc)}
 .nd{transform-origin:160px 160px;transform:rotate(90deg);filter:drop-shadow(0 3px 4px rgba(9,6,21,.55))}
-.pk{color:var(--pink)}.dial{color:var(--pink)}.dial .core{fill:currentColor}
+.pk{color:var(--pink)}
 .inst{grid-template-columns:1fr 1fr;background:linear-gradient(150deg,rgba(9,6,21,.5),rgba(9,6,21,.28))}
 .inst .big{display:block;margin-top:20px;font-size:clamp(2.6rem,5vw,4.4rem);font-variant-numeric:tabular-nums;white-space:nowrap}
-/* heat rising off the scores: a tight white and cream core on the digits, then a copy behind them carries the diffuse light
-   (pink, then violet, spreading far into the cell). --w is its strength; the copy only ever changes opacity */
-.inst .sc .v{--a:min(1.25,var(--w,.6));position:relative;isolation:isolate;
+/* heat rising off the scores: a tight white and cream core on the digits, then two copies behind them carry the light.
+   ::after follows the digits with the close glow; ::before always reads 100 and carries the wide one (pink, then orange,
+   spreading far into the cell), so those big blurs are drawn once and never again while the figures count.
+   --w is the strength; the copies only ever change opacity */
+.v{--a:min(1.25,var(--w,.6));position:relative;isolation:isolate;
   text-shadow:0 0 1px #fff,0 0 1px rgb(255 255 255/.8),0 0 calc(.03em*var(--a)) rgb(255 255 255/calc(.6*var(--a))),0 calc(-.025em*var(--a)) calc(.08em*var(--a)) rgb(255 246 190/calc(.6*var(--a)))}
-.inst .sc .v::after{content:attr(data-v);position:absolute;inset:0;z-index:-1;color:transparent;opacity:min(1,var(--w,.6));will-change:opacity;
-  text-shadow:0 -.02em .12em rgb(255 225 238/.95),0 -.05em .28em rgb(247 105 173),0 -.1em .55em rgb(255 140 66/.9),0 -.18em 1em rgb(247 105 173/.85),0 -.26em 1.6em rgb(255 122 82/.65),0 -.3em 2.4em rgb(247 105 173/.5)}
+.v::before,.v::after{content:attr(data-v);position:absolute;inset:0;z-index:-1;color:transparent;opacity:min(1,var(--w,.6));will-change:opacity;
+  text-shadow:0 -.02em .12em rgb(255 225 238/.95),0 -.05em .28em rgb(247 105 173)}
+.v::before{content:"100";text-shadow:0 -.1em .55em rgb(255 140 66/.9),0 -.18em 1em rgb(247 105 173/.85),0 -.26em 1.6em rgb(255 122 82/.65),0 -.3em 2.4em rgb(247 105 173/.5)}
 .inst .big small{font-size:.4em;font-weight:500;letter-spacing:0;color:var(--pale)}
 .inst .wide{grid-column:span 2}
-/* waffle: one phone photo drawn as squares the size of this page, across the whole cell; the lime one is the page itself */
+/* waffle: one phone photo drawn as squares the size of this page, across the whole cell; the lime one is the page itself.
+   The build counts the squares and sets the columns ({{WC}}, {{WM}} on a phone) so the rows come out full: two wide, four narrow */
 .wcap{margin:22px 0 0;color:var(--pale)}
 .wkey{display:flex;flex-wrap:wrap;gap:6px 26px;margin:14px 0 0}
-.waffle{display:grid;grid-template-columns:repeat(31,1fr);gap:4px;margin:12px 0 0}
-@media (max-width:700px){.waffle{grid-template-columns:repeat(16,1fr)}}
+.waffle{display:grid;grid-template-columns:repeat({{WC}},1fr);gap:4px;margin:12px 0 0}
+@media (max-width:700px){.waffle{grid-template-columns:repeat({{WM}},1fr)}}
 .waffle i{aspect-ratio:1;border-radius:2px;background:rgb(var(--vr)/.4)}
 .key{display:inline-block;width:11px;height:11px;margin-right:9px;vertical-align:-1px;border-radius:2px;background:rgb(var(--vr)/.4)}
-.waffle .me,.key.me{background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.waffle .me,.key.me,.bars .me{background:var(--lime);box-shadow:0 0 10px var(--lime)}
+/* the blink: this page's measured time and a 150 ms blink as two bars on one scale (--s, set by script once the time is known).
+   The verdict's line is reserved, so nothing moves when it arrives */
+.bars{display:grid;gap:4px;margin:12px 0 0}
+.bars i{height:8px;border-radius:2px;background:rgb(var(--vr)/.4);transform-origin:0;transform:scaleX(var(--s,0))}
+.cmpl{margin-top:14px;color:var(--fg)}
 .note{margin-top:20px}
 
 /* offers: the price is the picture */
@@ -289,7 +307,8 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   h1{font-size:min(13.3vw,11.9rem)}
   .sub{grid-area:2/1;justify-self:end;margin-top:1.2em;max-width:34ch}
   .band .shell{grid-template-columns:1.2fr .8fr}
-  .cells.cells{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}
+  .iw{grid-column:1/-1}
+  .cells.cells{grid-template-columns:repeat(4,1fr)}
   .steps li+li{margin-top:44px}
   .steps li+li+li{margin-top:88px}
 }
@@ -325,34 +344,40 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
     1%{opacity:1}55%{transform:rotateX(180deg) scale(1);animation-timing-function:cubic-bezier(.5,0,.3,1.3)}100%{transform:none}}
   @keyframes pop{0%{transform:scale(0) rotate(-50deg)}70%{transform:scale(1.14)}}
   /* the live dot breathes */
-  .dot{animation:live 1.8s ease-in-out infinite}
-  @keyframes live{50%{box-shadow:0 0 0 7px rgba(162,213,65,0)}}
+  .dot::after{animation:live 1.8s ease-in-out infinite}
+  @keyframes live{50%{transform:scale(1.4);opacity:0}}
   /* gauge: driven frame by frame by script, so the needle, the arc and every 100 move together */
   .js .dialbox{cursor:pointer}
   /* a click replays the scroll fill-in as a short timed one */
   .rv.again{animation:refill .7s var(--e) calc(var(--c,0)*90ms) backwards;animation-timeline:auto}
   /* above 75 the rim lights up and a soft bleed builds outside the card (opacity from --f); both flare on the hit */
-  .dialbox::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:min(1,calc(.8*var(--f,0)));
+  .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:min(1,calc(.8*var(--f,0)));
     box-shadow:0 0 44px rgb(247 105 173/.3),0 0 110px rgb(var(--vr)/.3)}
-  .dialbox.hit::after{animation:hit 1.3s ease-out}
+  .hit .card::after{animation:hit 1.3s ease-out}
+  /* the tremor lets go on the hit */
+  .hit .card{transition:transform .2s var(--e)}
   @keyframes hit{0%{opacity:1;box-shadow:0 0 70px rgb(255 230 210/.6),0 0 150px rgb(247 105 173/.6)}}
   .num{transform-box:fill-box;transform-origin:50% 60%}
-  .inst .sc .v{display:inline-block;transform-origin:0 70%}
-  /* at rest the light breathes slowly (opacity only), the rim's bands travel, all CSS, only while it burns in view */
-  /* at rest the figures swing back and forth between the hit's bright white peak and their resting glow */
-  .burn .inst.hit li,.burn .dialbox.hit{animation:peak 1.9s ease-in-out 2s infinite alternate}
-  .burn .inst.hit li:nth-child(2){animation-duration:2.3s;animation-delay:2.6s}
-  .burn .inst.hit li:nth-child(3){animation-duration:1.7s;animation-delay:2.25s}
-  .burn .inst.hit li:nth-child(4){animation-duration:2.1s;animation-delay:2.9s}
-  .burn .dialbox.hit{animation-duration:2.5s;animation-delay:2.4s}
+  .v{display:inline-block;transform-origin:0 70%;will-change:scale}
+  /* at rest, all CSS and only while it burns in view: the rim's bands travel, and the figures swing between the hit's
+     white peak and their resting glow, each at its own pace. --w is animated on the very elements that read it */
+  .burn .hit .v,.burn .hit .ng{animation:peak 1.9s ease-in-out 2s infinite alternate}
+  .burn .hit li:nth-child(2) .v{animation-duration:2.3s;animation-delay:2.6s}
+  .burn .hit li:nth-child(3) .v{animation-duration:1.7s;animation-delay:2.25s}
+  .burn .hit li:nth-child(4) .v{animation-duration:2.1s;animation-delay:2.9s}
+  .burn .hit .ng{animation-duration:2.5s;animation-delay:2.4s}
   @keyframes peak{to{--w:1.25}}
   /* the waffle: the page's square lands first, then the photo fills in, column by column */
   .run .waffle i{animation:wfill .35s ease-out calc(.5s + var(--c,0)*.025s) backwards}
   .run .waffle .me{animation:pop .4s cubic-bezier(.34,1.56,.64,1) .2s backwards}
   @keyframes wfill{0%{opacity:0;transform:scale(.3)}}
+  /* the two bars grow in with the band (and glide if the time arrives while they are in view) */
+  .bars i{transition:transform .6s var(--e)}
+  .run .bars i{animation:grow .7s var(--e) .5s backwards}
+  .run .bars i+i{animation-delay:.62s}
+  @keyframes grow{0%{transform:scaleX(0)}}
   .burn .edge i{animation:turn 9s linear infinite}
-  .burn .inst::after{animation:eturn 9s linear -4.5s infinite}
-  @keyframes eturn{100%{--ea:1turn}}
+  .burn .iw .edge i{animation-delay:-4.5s}
   @keyframes turn{100%{rotate:1turn}}
   .gauge.run::before{animation:drift 22s ease-in-out infinite alternate}
   @keyframes drift{100%{transform:translate(9%,-6%)}}
@@ -389,7 +414,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   <div class="nav glass">
     <a class="brand" href="/" aria-label="Sharpunk"><img src="/logo.svg" alt="" width="30" height="27"><span>Sharpunk</span></a>
     <nav aria-label="Sharpunk">
-      <a href="/web/" aria-current="page">Web</a>
+      <a href="/web/" aria-current="true">Web</a>
       <a href="/games/"><span lang="fr">Jeux</span><span lang="en">Games</span></a>
     </nav>
     <div class="seg" role="group" aria-label="Langue / Language" data-k="lang">
@@ -452,26 +477,26 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   <section class="band gauge" id="preuve" aria-labelledby="h-proof">
     <div class="shell">
       <h2 id="h-proof"><span lang="fr">Cette page que vous lisez&nbsp;: <b><i>100/100,</i> <i><span class="pk">{{KB}}</span>&nbsp;Ko.</i></b></span><span lang="en">This page you're reading: <b><i>100/100,</i> <i><span class="pk">{{KB}}</span>&nbsp;KB.</i></b></span></h2>
-      <div class="dialbox glass rim">
-        <i class="edge" aria-hidden="true"><i></i></i>
+      <div class="dialbox">
+        <i class="card glass rim" aria-hidden="true"><i class="edge"><i></i></i></i>
         <svg class="ng" viewBox="-10 0 340 252" aria-hidden="true"><filter id="nf" filterUnits="userSpaceOnUse" x="-90" y="10" width="500" height="340" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .75 0 0 0 .7 0" result="a"/><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feColorMatrix values="0 0 0 0 .97 0 0 0 0 .41 0 0 0 0 .68 0 0 0 .9 0" result="b"/><feGaussianBlur in="SourceAlpha" stdDeviation="22"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 .55 0 0 0 0 .26 0 0 0 1.1 0" result="c"/><feGaussianBlur in="SourceAlpha" stdDeviation="46"/><feColorMatrix values="0 0 0 0 .97 0 0 0 0 .41 0 0 0 0 .68 0 0 0 1.2 0"/><feMerge><feMergeNode/><feMergeNode in="c"/><feMergeNode in="b"/><feMergeNode in="a"/></feMerge></filter><use href="#nm" filter="url(#nf)"/></svg>
         <svg class="dial" viewBox="-10 0 340 252" role="img" aria-label="100 / 100">
-          <defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6d4ad6"/><stop offset=".55" stop-color="#9b7bff"/><stop offset="1" stop-color="#f1eaff"/></linearGradient><linearGradient id="tg" gradientUnits="userSpaceOnUse" x2="0" y1="188" y2="163"><stop stop-color="#f769ad" stop-opacity="0"/><stop offset="1" stop-color="#f769ad"/></linearGradient><linearGradient id="tf" gradientUnits="userSpaceOnUse" x2="0" y1="228" y2="168"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+          <defs><clipPath id="tc"><path d="M26.5 160A133.5 133.5 0 0 1 293.5 160 23.5 23.5 0 0 1 246.5 160 86.5 86.5 0 0 0 73.5 160 23.5 23.5 0 0 1 26.5 160"/></clipPath><linearGradient id="g" gradientUnits="userSpaceOnUse" gradientTransform="matrix(220 0 0 110 50 50)" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6d4ad6"/><stop offset=".55" stop-color="#9b7bff"/><stop offset="1" stop-color="#f1eaff"/></linearGradient><linearGradient id="tg" gradientUnits="userSpaceOnUse" x2="0" y1="188" y2="163"><stop stop-color="#f769ad" stop-opacity="0"/><stop offset="1" stop-color="#f769ad"/></linearGradient></defs>
           <path class="trk" d="M50 160A110 110 0 0 1 270 160"/>
-          
-          <path class="fil" pathLength="100" d="M50 160A110 110 0 0 1 270 160"/><path class="tp" d="M53.3 186.6A110 110 0 0 1 50 160" stroke="url(#tg)" stroke-width="46" stroke-linecap="round" fill="none"/>
-          
-          <g><text x="8" y="160">0</text><text x="37" y="70.6">20</text><text x="113" y="15.4">40</text><text x="207" y="15.4">60</text><text x="283" y="70.6">80</text><text x="313" y="160">100</text></g>
-          <g class="nd"><path fill="#f1eaff" d="M160 76 166 160h-12z"/></g>
+          <path class="fil" pathLength="113.33" d="M59.5 204.7A110 110 0 1 1 270 160"/>
+          <path class="tp" d="M53.3 186.6A110 110 0 0 1 50 160"/>
+          <text x="8" y="160">0</text><text x="37" y="70.6">20</text><text x="113" y="15.4">40</text><text x="207" y="15.4">60</text><text x="283" y="70.6">80</text><text x="313" y="160">100</text>
+          <path class="nd" fill="#f1eaff" d="M160 76 166 160h-12z"/>
           <circle cx="160" cy="160" r="11" fill="#f1eaff"/>
           <text id="nm" class="num" x="160" y="244">100</text>
         </svg>
       </div>
+      <div class="iw">
       <ul class="cells inst glass rim">
-        <li><p class="mono"><span lang="fr">Vitesse</span><span lang="en">Speed</span></p><b class="big sc"><span class="v" data-v="100">100</span></b></li>
-        <li><p class="mono"><span lang="fr">Accessibilité</span><span lang="en">Accessibility</span></p><b class="big sc"><span class="v" data-v="100">100</span></b></li>
-        <li><p class="mono"><span lang="fr">Bonnes pratiques</span><span lang="en">Best practices</span></p><b class="big sc"><span class="v" data-v="100">100</span></b></li>
-        <li><p class="mono"><span lang="fr">Référencement</span><span lang="en">Search</span></p><b class="big sc"><span class="v" data-v="100">100</span></b></li>
+        <li><p class="mono"><span lang="fr">Vitesse</span><span lang="en">Speed</span></p><b class="big sc"><span class="v" data-v="100" aria-hidden="true">100</span><span class="vh">100 / 100</span></b></li>
+        <li><p class="mono"><span lang="fr">Accessibilité</span><span lang="en">Accessibility</span></p><b class="big sc"><span class="v" data-v="100" aria-hidden="true">100</span><span class="vh">100 / 100</span></b></li>
+        <li><p class="mono"><span lang="fr">Bonnes pratiques</span><span lang="en">Best practices</span></p><b class="big sc"><span class="v" data-v="100" aria-hidden="true">100</span><span class="vh">100 / 100</span></b></li>
+        <li><p class="mono"><span lang="fr">Référencement</span><span lang="en">Search</span></p><b class="big sc"><span class="v" data-v="100" aria-hidden="true">100</span><span class="vh">100 / 100</span></b></li>
         <li class="wide"><p class="mono"><span lang="fr">Poids de cette page</span><span lang="en">Weight of this page</span></p>
           <b class="big">{{KB}} <small><span lang="fr">Ko</span><span lang="en">KB</span></small></b>
           <p class="mono wcap"><span lang="fr">Cette page comparée à une photo de téléphone (3&nbsp;Mo)</span><span lang="en">This page compared to a phone photo (3 MB)</span></p>
@@ -479,8 +504,16 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
           <p class="mono wkey"><span><span class="key me"></span><span lang="fr">cette page</span><span lang="en">this page</span></span><span><span class="key"></span>{{KB}}&nbsp;<span lang="fr">Ko</span><span lang="en">KB</span></span></p></li>
         <li class="wide"><p class="mono"><span lang="fr">Affichée chez vous en</span><span lang="en">Shown on your screen in</span></p>
           <b class="big ms">&lt; 1 s</b>
+          <div class="bl">
+            <p class="mono wcap"><span lang="fr">Comparé à un clignement d'œil (150&nbsp;ms)</span><span lang="en">Compared to a blink (150 ms)</span></p>
+            <p class="bars" aria-hidden="true"><i class="me"></i><i></i></p>
+            <p class="mono wkey"><span><span class="key me"></span><span lang="fr">cette page</span><span lang="en">this page</span></span><span><span class="key"></span><span lang="fr">un clignement</span><span lang="en">a blink</span></span></p>
+            <p class="mono cmpl">&nbsp;</p>
+          </div>
           <p class="mono note"><i class="dot"></i><span lang="fr">Mesuré à l'instant par votre navigateur</span><span lang="en">Measured just now by your browser</span></p></li>
       </ul>
+      <i class="edge" aria-hidden="true"><i></i></i>
+      </div>
     </div>
   </section>
 
@@ -590,11 +623,16 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
     T={fr:[document.title,M.content],en:['Fixed-price websites: €250 or €350 - Sharpunk','Your custom website, lightning fast, at a fixed price: €250 or €350. Free hosting, no subscription, nothing to update, 100/100 on Google\'s own tests.']};
   let ms;
 
-  /* the two segments: language (remembered) and TTC / HT. Also (re)writes the measured load time. */
+  /* the two segments: language (remembered) and TTC / HT. Also (re)writes the measured load time and its comparison to a blink. */
   const sync=()=>{
     q('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==(b.parentNode.dataset.k=='lang'?H.lang:H.dataset.tax||'ttc')));
     document.title=T[H.lang][0];M.content=T[H.lang][1];
-    if(ms)q('.ms').forEach(m=>{m.textContent=ms<1000?ms+' ms':(ms/1000).toFixed(1).replace('.',H.lang=='fr'?',':'.')+' s';m.classList.add('new')});
+    if(!ms)return;
+    const fr=H.lang=='fr',dec=n=>n.toFixed(1).replace('.',fr?',':'.'),top=Math.max(ms,150);
+    q('.ms').forEach(m=>{m.textContent=ms<1000?ms+' ms':dec(ms/1000)+' s';m.classList.add('new')});
+    /* the same figure against a blink (150 ms), bars on a common scale */
+    q('.bars i').forEach((b,i)=>b.style.setProperty('--s',(i?150:ms)/top));
+    q('.cmpl')[0].textContent=ms<150?fr?'Plus rapide qu\'un clignement d\'œil.':'Faster than a blink.':'≈ '+dec(ms/150)+(fr?' clignements':' blinks');
   };
   q('.seg button').forEach(b=>b.onclick=()=>{
     if(b.parentNode.dataset.k=='lang'){H.lang=b.dataset.v;try{localStorage.setItem('lang',H.lang)}catch(e){}}
@@ -617,52 +655,68 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
 
   /* the gauge sweeps each time it scrolls into view and re-arms when it leaves.
      One value drives the needle, the arc, the big figure and the four scores, so they all read what the needle reads. */
-  const g=document.querySelector('.gauge'),fil=g.querySelector('.fil'),tp=g.querySelector('.tp'),nd=g.querySelector('.nd'),
-    nums=[g.querySelector('.num'),...g.querySelectorAll('.inst .sc .v')];
-  let cur=100,raf,shown=-1;
-  /* colour follows the value, white to pink. Above 75 the arc's end and the card's rim catch light, heat rises
-     off the figures, they all swell, the needle trembles; at 100 the light flares, then settles into a loop that CSS runs alone */
+  const g=document.querySelector('.gauge'),$=s=>g.querySelector(s),fil=$('.fil'),tp=$('.tp'),nd=$('.nd'),dial=$('.dial'),
+    box=$('.dialbox'),card=$('.card'),cells=$('.inst'),vs=[...g.querySelectorAll('.v')],nums=[$('.num'),...vs],heat=[$('.ng'),...vs];
+  /* state: the value shown, the frame clock, winding down (dn), past the hit (hot), the figures' scale, the light's level,
+     and what a wind-down starts from */
+  let cur=100,raf,now=0,shown=-1,dn=0,hot=0,sc=1,lf=0,cur0=1,f0,s0,h0;
+  /* colour follows the value, white to pink. Above 75 the arc's end and the card's rim catch light, heat rises off the
+     figures, they swell and the needle trembles; from 95 the card itself trembles. On 100 all of it lets go at once:
+     the light flares, the figures thump, then everything settles into a loop that CSS runs alone */
   const W=[236,232,251],P=[247,105,173],col=c=>'rgb('+W.map((w,j)=>Math.round(w+(P[j]-w)*c/100))+')',
-    box=g.querySelector('.dialbox'),cells=g.querySelector('.inst'),dial=g.querySelector('.dial');
-  const j=()=>Math.random()-.5;
+    lim=(v,a,b)=>Math.max(a,Math.min(b,v));
   /* --f carries the light on the arc's end and the rim, --w the heat on the figures */
-  let dn,lf=0,lw=0,f0,w0;
-  const ignite=(f,gl=f)=>{f=f<.01?0:f;lf=f;lw=gl;g.style.setProperty('--f',f.toFixed(3));g.style.setProperty('--w',gl.toFixed(3));g.classList.toggle('burn',f>0)};
-  const set=v=>{cur=v;const c=Math.max(0,Math.min(100,v)),r=Math.round(c),k=Math.max(0,Math.min(1,(c-75)/25)),
-      shake=c>75&&c<99.5?j()*5*k:0,cl=col(c);
-    fil.style.strokeDashoffset=100-c;dial.style.setProperty('--r',1.8*c+'deg');fil.style.opacity=c>0?1:0;tp.style.opacity=Math.max(0,Math.min(1,(c-90)/8));nd.style.transform='rotate('+(-90+1.8*v+shake)+'deg)';
-    nums.forEach((e,i)=>{e.style.scale=1+.1*k;if(i)e.style.color=cl;else e.style.fill=cl});dial.style.color=cl;
-    dn?ignite(f0*c/cur0,w0*c/cur0):ignite(k);
+  const ignite=(f,w=f)=>{f=f<.01?0:f;lf=f;g.style.setProperty('--f',f.toFixed(3));g.style.setProperty('--w',w.toFixed(3));g.classList.toggle('burn',f>0)};
+  const set=v=>{cur=v;const c=lim(v,0,100),r=Math.round(c),k=lim((c-75)/25,0,1),rise=!dn&&!hot,cl=col(c),
+      /* the arc's leading cap: hidden behind the start at 0, level with the needle from the middle of the dial on */
+      lead=c-13.33*(1-c/100)**4,q=rise?lim((c-95)/5,0,1)**2:0;
+    fil.style.strokeDashoffset=100-lead;fil.style.opacity=c>0?1:0;dial.style.setProperty('--r',1.8*c+'deg');tp.style.opacity=lim((c-90)/8,0,1);
+    nd.style.transform='rotate('+(-90+1.8*v+(rise&&c>75&&c<99.5?(Math.random()-.5)*5*k:0))+'deg)';
+    /* the card's tremor: three slow sines, building; transform only, on the card's own layer */
+    card.style.transform=q?'translate('+(2*q*Math.sin(now/8)).toFixed(2)+'px,'+(1.5*q*Math.sin(now/6.3+1)).toFixed(2)+'px) rotate('+(.25*q*Math.sin(now/9.7+2)).toFixed(3)+'deg)':'';
+    if(!hot)sc=dn?1+(s0-1)*c/cur0:1+.1*k;
+    nums.forEach((e,i)=>{if(!hot)e.style.scale=sc;if(i)e.style.color=cl;else e.style.fill=cl});
+    /* winding down, every light fades from exactly where the click found it (each figure was at its own point of the pulse) */
+    if(dn){ignite(f0*c/cur0,0);heat.forEach((e,i)=>e.style.setProperty('--w',(h0[i]*c/cur0).toFixed(3)))}
+    else if(rise)ignite(k);
     if(r!==shown){shown=r;nums.forEach(e=>{e.textContent=r;e.dataset.v=r})}};
-  /* the hit: flare and thump, then everything eases to its looping level (script stops there; the loop is pure CSS) */
-  const hit=()=>{[box,cells].forEach(e=>{e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')});
-    nums.forEach(e=>e.style.scale='');let t0;const d=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/2400),q=(1-p)**3;ignite(.85+.45*q,.75+.5*q);if(p<1)raf=requestAnimationFrame(d)};
-    raf=requestAnimationFrame(d)};
-  /* up: a long ease out that lingers in the last quarter (the build-up), a small kick past 100, settle. down: smooth return to 0 */
-  const up=t=>t<.85?102.2*(1-(1-t/.85)**3):102.2-2.2*(1-Math.cos(Math.PI*(t-.85)/.15))/2,
-    down=t=>cur0*(1-(1-Math.cos(Math.PI*t))/2);
-  let cur0=0;
-  const run=(fn,ms,wait,then)=>{let t0;const f=t=>{t0=t0||t;const p=(t-t0-wait)/ms;
-      if(p>=0)set(fn(Math.min(1,p)));if(p<1)raf=requestAnimationFrame(f);else then&&then()};
+  const calm=()=>[box,cells].forEach(e=>e.classList.remove('hit')),
+    flare=()=>{[box,cells].forEach(e=>{e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')});nums.forEach(e=>e.style.scale='');sc=1;card.style.transform=''},
+    rest=()=>{cancelAnimationFrame(raf);dn=hot=0;heat.forEach(e=>e.style.removeProperty('--w'))};
+  /* up: a long ease out that lingers in the last quarter (the build-up), a small kick past 100, settle */
+  const up=t=>t<.85?102.2*(1-(1-t/.85)**3):102.2-2.2*(1-Math.cos(Math.PI*(t-.85)/.15))/2;
+  /* one loop for the whole rise. The hit lands on the frame the figures first read 100: flare and thump there, while the needle
+     kicks past and comes back; the light then eases to its looping level over 2.4 s (script stops there; the loop is pure CSS,
+     and starts from that same level) */
+  const sweep=wait=>{rest();calm();let t0,th;
+    const f=t=>{now=t;t0=t0||t;const p=(t-t0-wait)/1800;
+      if(p>=0)set(up(Math.min(1,p)));
+      if(!hot&&cur>=99.5){hot=1;th=t;flare()}
+      if(hot){const e=(1-Math.min(1,(t-th)/2400))**3;ignite(.85+.45*e,.75+.5*e)}
+      if(p<1||t-th<2400)raf=requestAnimationFrame(f)};
     raf=requestAnimationFrame(f)};
-  const calm=()=>[box,cells].forEach(e=>e.classList.remove('hit')),sweep=w=>{dn=0;calm();run(up,1800,w,hit)};
-  if(still){set(100);ignite(.6);nums.forEach(e=>e.style.scale='')}
+  if(still){hot=1;set(100);ignite(.6)}
   else{
     set(0);
     new IntersectionObserver(e=>{
       const r=e[0];
       /* re-arm only once fully off screen, so it never snaps back to 0 in view */
-      if(!r.isIntersecting){cancelAnimationFrame(raf);set(0);g.classList.remove('run');return}
+      if(!r.isIntersecting){rest();calm();set(0);g.classList.remove('run');return}
       if(r.intersectionRatio<.25||g.classList.contains('run'))return;
       g.classList.add('run');sweep(250);
     },{threshold:[0,.25]}).observe(g);
-    /* replay: everything winds back to 0 together, then sweeps up again */
-    function play(){cancelAnimationFrame(raf);g.classList.add('run');calm();cur0=cur||1;f0=Math.min(1,lf);w0=lw;dn=1;run(down,Math.max(200,4*cur0),0,()=>sweep(80))}
-    /* a click anywhere in a section (not on a link, button or question) replays that section's animations:
-       the gauge winds back and sweeps, the hero letters flip again, the glass cards fill in again */
+    /* replay: everything winds back to 0 together from where it stands, then sweeps up again.
+       The lights' current levels are read before the CSS loop is switched off, and written inline in the same frame */
+    function play(){cancelAnimationFrame(raf);g.classList.add('run');
+      h0=heat.map(e=>+getComputedStyle(e).getPropertyValue('--w'));cur0=Math.min(100,cur)||1;f0=lf;s0=sc;dn=1;hot=0;set(cur0);calm();
+      let t0;const dur=Math.max(200,4*cur0),f=t=>{now=t;t0=t0||t;const p=Math.min(1,(t-t0)/dur);
+        set(cur0*(1+Math.cos(Math.PI*p))/2);p<1?raf=requestAnimationFrame(f):sweep(80)};
+      raf=requestAnimationFrame(f)}
+    /* a click anywhere in the hero, the proof band or the offers (not on a link or a button) replays that part's animations:
+       the hero letters flip again, the gauge winds back and sweeps, the offer cards fill in again */
     const io=!CSS.supports('animation-timeline:view()');
-    q('main>section:not(.why):not(.faq):not([aria-labelledby=h-how]),.hero').forEach(sec=>{sec.classList.add('replay');sec.addEventListener('click',ev=>{
-      if(ev.target.closest('a,button,summary,input,label'))return;
+    q('.hero,.gauge,#offres').forEach(sec=>{sec.addEventListener('click',ev=>{
+      if(ev.target.closest('a,button'))return;
       if(sec===g)return play();
       sec.querySelectorAll('.ln b,.ln .sp').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});
       sec.querySelectorAll('.rv').forEach(e=>{
@@ -671,16 +725,16 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
         e.addEventListener('animationend',()=>e.classList.remove('again'),{once:true})});
     })});
     /* browsers without scroll-driven animations get the same fill-in once, on entry */
-    if(!CSS.supports('animation-timeline:view()')){
+    if(io){
       H.classList.add('io');
       const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.15});
       q('.rv').forEach(e=>o.observe(e));
     }
   }
 
+  /* the waffle fills column by column (as laid out on a wide screen) */
+  q('.waffle i').forEach((e,i)=>e.style.setProperty('--c',i%{{WC}}));
   /* how long this very page took to appear, read from the browser's own paint timing */
-  /* the waffle fills column by column */
-  q('.waffle i').forEach((e,i)=>e.style.setProperty('--c',i%31));
   addEventListener('load',()=>setTimeout(()=>{
     const p=performance.getEntriesByName('first-contentful-paint')[0];
     if(p){ms=Math.round(p.startTime)||1;sync()}
