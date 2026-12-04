@@ -192,7 +192,7 @@ h1{grid-area:2/1;font-size:clamp(2.6rem,14.2vw,9rem);line-height:.9;letter-spaci
 .tp{transform-origin:160px 160px;transform:rotate(var(--r,180deg))}
 .dial{display:block;width:100%;max-width:480px;height:auto;margin:0 auto}
 .dial text{font:300 10px var(--m);fill:var(--pale);text-anchor:middle;dominant-baseline:central}
-text.num{font:700 64px var(--d);fill:var(--fg);text-anchor:middle;letter-spacing:-.04em;font-variant-numeric:tabular-nums;dominant-baseline:auto}
+text.num{font:700 64px var(--d);fill:var(--fg);stroke:#fff;stroke-width:1.4px;stroke-opacity:.9;paint-order:stroke;stroke-linejoin:round;text-anchor:middle;letter-spacing:-.04em;font-variant-numeric:tabular-nums;dominant-baseline:auto}
 .trk,.fil{fill:none;stroke-width:46;stroke-linecap:round}
 .trk{stroke:rgba(9,6,21,.45)}
 .fil{stroke:url(#g);stroke-dasharray:100 100}
@@ -203,7 +203,7 @@ text.num{font:700 64px var(--d);fill:var(--fg);text-anchor:middle;letter-spacing
 /* heat rising off the scores: a tight white and cream core on the digits, then a copy behind them carries the diffuse light
    (pink, then violet, spreading far into the cell). --w is its strength; the copy only ever changes opacity */
 .inst .sc .v{--a:min(1.25,var(--w,.6));position:relative;isolation:isolate;
-  text-shadow:0 0 calc(.03em*var(--a)) rgb(255 255 255/calc(.6*var(--a))),0 calc(-.025em*var(--a)) calc(.08em*var(--a)) rgb(255 246 190/calc(.6*var(--a)))}
+  text-shadow:0 0 1px #fff,0 0 1px rgb(255 255 255/.8),0 0 calc(.03em*var(--a)) rgb(255 255 255/calc(.6*var(--a))),0 calc(-.025em*var(--a)) calc(.08em*var(--a)) rgb(255 246 190/calc(.6*var(--a)))}
 .inst .sc .v::after{content:attr(data-v);position:absolute;inset:0;z-index:-1;color:transparent;opacity:min(1,var(--w,.6));will-change:opacity;
   text-shadow:0 -.02em .12em rgb(255 225 238/.95),0 -.05em .28em rgb(247 105 173),0 -.1em .55em rgb(255 140 66/.9),0 -.18em 1em rgb(247 105 173/.85),0 -.26em 1.6em rgb(255 122 82/.65),0 -.3em 2.4em rgb(247 105 173/.5)}
 .inst .big small{font-size:.4em;font-weight:500;letter-spacing:0;color:var(--pale)}
