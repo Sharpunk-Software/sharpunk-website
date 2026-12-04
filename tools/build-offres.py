@@ -4,8 +4,8 @@
 Run:  python3 tools/build-offres.py
 
 Expands the hero glyphs, strips comments and indentation, then writes the page's
-real weight into it ({{KB}}, and {{X}} = how many times lighter it is than a 3 000 KB
-phone photo), so the figures the page quotes about itself are true by construction.
+real weight into it ({{KB}}, and {{X}} = how many copies fit on a 1 440 KB floppy
+disk), so the figures the page quotes about itself are true by construction.
 Fails if the page reaches 50 KB.
 """
 import math, pathlib, re
@@ -32,7 +32,7 @@ s = s.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- built from tools/offres.
 
 size = len(s.replace('{{KB}}', '00').replace('{{X}}', '00').encode())
 kb = math.ceil(size / 1024)
-s = s.replace('{{KB}}', str(kb)).replace('{{X}}', str(round(3000 / kb)))
+s = s.replace('{{KB}}', str(kb)).replace('{{X}}', str(1440 // kb))
 assert '{{' not in s and len(s.encode()) < 50 * 1024, len(s.encode())
 
 out = root / 'web/offres/index.html'
