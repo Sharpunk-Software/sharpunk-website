@@ -157,6 +157,10 @@ footer { padding: 46px 0 50px; }
 .foot-base a:hover { color: var(--fg); }
 .foot-base .mk { display: flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none; }
 .foot-base .mk img { width: 30px; height: 30px; }
+/* on a phone the items stack: a rounded card, centred, instead of a stretched pill */
+@media (max-width: 560px) {
+  .foot-base { flex-direction: column; gap: 12px; padding: 20px 22px; border-radius: 24px; text-align: center; }
+}
 
 /* click-to-copy address. A button, not a link: it performs an action
    rather than navigating, and aria-live announces the confirmation. */

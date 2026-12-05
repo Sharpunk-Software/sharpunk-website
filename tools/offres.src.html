@@ -303,6 +303,8 @@ text.num{font:700 64px var(--d);fill:var(--fg);stroke:#fff;stroke-width:1.4px;st
 footer .glass{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between;padding:18px 26px;border-radius:999px;box-shadow:0 24px 60px rgba(9,6,21,.55)}
 footer{padding-bottom:50px}
 footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
+/* on a phone the two items stack: a rounded card, centred, instead of a stretched pill */
+@media (max-width:560px){footer .glass{flex-direction:column;gap:12px;padding:20px 22px;border-radius:24px}}
 .mailcopy{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--pale);background:none;border:0;padding:12px 0;cursor:pointer}
 .mailcopy:hover,.mailcopy[data-copied]{color:var(--fg)}
 
