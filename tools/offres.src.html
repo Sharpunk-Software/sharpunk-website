@@ -166,6 +166,8 @@ h1{grid-area:2/1;font-size:clamp(2.6rem,14.2vw,9rem);line-height:.9;padding-top:
 .proof{padding:12px 20px 12px 18px;border-radius:999px;text-decoration:none;color:var(--pale)}
 .proof b{font-weight:500;color:var(--fg)}
 .proof .ms{color:var(--lime)}
+@media (max-width:460px){.proof{padding:11px 14px;font-size:9.5px;letter-spacing:.06em;white-space:nowrap}}
+@media (max-width:380px){.proof{padding:10px 12px;font-size:9px;letter-spacing:.02em}}
 
 /* one glass panel cut into cells by hairlines: the eight benefits, and the proof readings */
 .cells{display:grid;overflow:hidden}
@@ -418,9 +420,9 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   .ms.new{animation:swap .22s var(--e)}
   @keyframes swap{0%{transform:translateY(40%);filter:blur(4px);opacity:0}}
   /* scroll: ghost glass rises and fills in, left to right, tied to the scroll */
-  @keyframes fill{0%{opacity:.26;transform:translateY(44px)}}
+  @keyframes fill{0%{opacity:.26;transform:translateY(24px)}}
   @supports (animation-timeline:view()){
-    .rv{animation:fill linear;animation-timeline:view();animation-range:entry 25% cover calc(34% + var(--c,0)*6%)}
+    .rv{animation:fill linear;animation-timeline:view();animation-range:entry 15% cover calc(26% + var(--c,0)*4%)}
   }
   .io .rv{opacity:.26;transform:translateY(44px);transition:opacity .7s,transform .7s var(--e);transition-delay:calc(var(--c,0)*90ms)}
   .io .rv.in{opacity:1;transform:none}
@@ -598,7 +600,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
         <li><span><span lang="fr">Rédaction des textes</span><span lang="en">Copywriting</span></span><b><span lang="en">€</span><span class="ttc">50</span><span class="ht">42</span><span lang="fr">&nbsp;€</span></b></li>
         <li><span><span lang="fr">Version dans une seconde langue</span><span lang="en">Second language version</span></span><b><span lang="en">€</span><span class="ttc">50</span><span class="ht">42</span><span lang="fr">&nbsp;€</span></b></li>
         <li><span><span lang="fr">Modifications après livraison</span><span lang="en">Changes after delivery</span></span><b><span lang="en">€</span><span class="ttc">60</span><span class="ht">50</span><span lang="fr">&nbsp;€</span> / h</b></li>
-        <li><span><span lang="fr">Remise du code source (le site et son code vous appartiennent)</span><span lang="en">Source code handover (you own the site and its code)</span></span><b><span lang="fr">sur devis</span><span lang="en">on request</span></b></li>
+        <li><span><span lang="fr">Remise du code</span><span lang="en">Code handover</span></span><b><span lang="fr">sur devis</span><span lang="en">on request</span></b></li>
       </ul>
     </div>
   </section>
