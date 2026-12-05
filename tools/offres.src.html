@@ -368,9 +368,9 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   /* the whole card trembles, contents with it: it builds from 90 to the hit, eases, then shivers for as long as the needle rests at 100,
      while rings of light ripple out from its border. Script only sets .shake (from 90, gone off screen); all transform and opacity */
   .shake{animation:build .46s linear,shiver .62s linear .46s infinite}
-  .rip{position:absolute;inset:-20px;border-radius:44px;border:44px solid rgb(247 105 173/.16);box-shadow:0 0 40px rgb(247 105 173/.22),inset 0 0 40px rgb(247 105 173/.22);opacity:0;pointer-events:none}
+  .rip{position:absolute;inset:-20px;border-radius:44px;border:44px solid rgb(247 105 173/.26);box-shadow:0 0 40px rgb(247 105 173/.34),inset 0 0 40px rgb(247 105 173/.34);opacity:0;pointer-events:none}
   .shake .rip{animation:ripple 2.4s linear infinite}
-  .shake .rip:nth-child(2){animation-delay:-.8s;border-color:rgb(255 200 230/.13)}
+  .shake .rip:nth-child(2){animation-delay:-.8s;border-color:rgb(255 200 230/.22)}
   .shake .rip:nth-child(3){animation-delay:-1.6s}
   @keyframes ripple{0%{opacity:0;transform:scale(.96)}15%{opacity:1}100%{opacity:0;transform:scale(1.2,1.32)}}
   @keyframes build{8%{transform:translate(.5px,-.4px)}16%{transform:translate(-.9px,.6px) rotate(.06deg)}24%{transform:translate(1.3px,.8px) rotate(-.1deg)}
