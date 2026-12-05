@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Games - Sharpunk</title>
-  <meta name="description" content="Games built by Sharpunk: NO-KINGS, a chess variant card game, open source on GitHub.">
+  <meta name="description" content="Games built by Sharpunk: NO-KINGS, an explosive chess roguelike, open source on GitHub.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,9 +38,9 @@
     }
 
     /* ---------------- the feature ----------------
-       One game, so it gets one big glass card rather than a card in a list:
-       a saturated stage on the left where Larry sits as the top card of a
-       small deck, the text on the right, and a strip of move diagrams. The
+       One game, so it gets one big glass panel rather than an entry in a
+       list: a saturated stage on the left where Larry stands framed, the
+       text on the right, and a strip of move diagrams. The
        saturated gradient that used to be a full-bleed band is now the stage,
        so it is still the page's one saturated surface. */
     .feature { padding-bottom: 26px; }
@@ -60,26 +60,16 @@
       -webkit-mask: radial-gradient(ellipse at 50% 55%, #000 10%, transparent 72%);
       mask: radial-gradient(ellipse at 50% 55%, #000 10%, transparent 72%);
     }
-    /* The deck. Larry is 128x228 pixel art, shown whole at exactly 2x (1.5x
+    /* Larry's frame. He is 128x228 pixel art, shown whole at exactly 2x (1.5x
        on phones) with pixelated scaling so the pixels stay square and crisp.
-       His black is baked into the art, so the black is the card face. Two
-       blank glass cards fan out behind him; the top card leans toward the
-       pointer (--rx/--ry, set by the script below, never under html.still or
-       reduced motion). */
-    .nk-deck { position: relative; width: 256px; aspect-ratio: 128 / 228; perspective: 900px; }
-    .nk-deck i, .feature-mark {
+       His black is baked into the art, so the black is the frame's ground.
+       The frame leans toward the pointer (--rx/--ry, set by the script below,
+       never under html.still or reduced motion). */
+    .nk-frame { position: relative; width: 256px; aspect-ratio: 128 / 228; perspective: 900px; }
+    .feature-mark {
       position: absolute; inset: 0; display: block; border-radius: var(--r-panel);
       transition: transform .7s cubic-bezier(.16,1,.3,1);
     }
-    .nk-deck i {
-      background: linear-gradient(150deg, var(--glass-2), var(--glass));
-      border: 1px solid var(--edge-2);
-      box-shadow: 0 18px 40px rgb(var(--bg-rgb) / .4);
-    }
-    .nk-deck i:nth-child(1) { transform: rotate(-9deg) translate(-16px, 6px); }
-    .nk-deck i:nth-child(2) { transform: rotate(6deg) translate(14px, 4px); }
-    .nk:hover .nk-deck i:nth-child(1) { transform: rotate(-13deg) translate(-26px, 8px); }
-    .nk:hover .nk-deck i:nth-child(2) { transform: rotate(9deg) translate(24px, 6px); }
     .feature-mark {
       overflow: hidden; background: #000;
       border: 1px solid var(--edge-2);
@@ -152,7 +142,7 @@
     @media (max-width: 900px) {
       .nk { grid-template-columns: 1fr; }
       .nk-stage { padding: 34px 22px; border-right: 0; border-bottom: 1px solid var(--edge); }
-      .nk-deck { width: 192px; }
+      .nk-frame { width: 192px; }
       .nk-txt { padding: 28px 22px 30px; }
       .moves { grid-template-columns: repeat(4, minmax(0, 84px)); gap: 10px; }
       .moves .more { grid-column: 1 / -1; padding: 0; margin-top: 2px; }
@@ -169,7 +159,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .reveal, .reveal.in { opacity: 1; transform: none; transition: none; }
-      .nk-deck i, .feature-mark, .moves svg, .spot::after { transition: none; }
+      .feature-mark, .moves svg, .spot::after { transition: none; }
       .moves li:hover svg { transform: none; }
     }
   </style>
@@ -194,14 +184,13 @@
   <main>
     <div class="shell page-head">
       <h1>Our <em>Games</em></h1>
-      <p>A chess variant played with cards, built in the open.</p>
+      <p>Original games, made in-house.</p>
     </div>
 
     <section class="feature shell">
       <article class="nk glass spot reveal">
         <div class="nk-stage">
-          <div class="nk-deck">
-            <i aria-hidden="true"></i><i aria-hidden="true"></i>
+          <div class="nk-frame">
             <span class="feature-mark">
               <video src="/art/larry.mp4" poster="/art/larry-anim.webp" width="128" height="228"
                      preload="none" loop muted playsinline aria-label="Larry, a NO-KINGS piece"></video>
@@ -209,12 +198,12 @@
           </div>
         </div>
         <div class="nk-txt">
-          <span class="kind">Chess variant, card game</span>
+          <span class="kind">Chess roguelike</span>
           <h2>NO-KINGS</h2>
-          <p>Every piece is a card, and none of them is a king. The Codex documents the full set, with a move diagram and Betza notation for each one.</p>
+          <p>An explosive chess riot. Lead your Army of chess pieces through endless waves, earn Gold, collect Artefacts and take on a King every 50 waves.</p>
           <ul class="facts">
             <li><b>38</b> pieces</li>
-            <li><b>0</b> kings</li>
+            <li><b>16</b> Kings</li>
             <li>Open source</li>
           </ul>
           <ul class="moves" aria-label="Move diagrams for four of the pieces">
@@ -272,9 +261,9 @@
       /* the nav toggle pauses every video itself; turning motion back on starts Larry again */
       addEventListener('stillchange', () => { if (near && !still()) clip.play().catch(() => {}); });
 
-      /* The card's light and lean. One rAF per frame at most: the spotlight
-         follows the pointer (as on /web/), and with a mouse the top card of
-         the deck tilts a few degrees toward it. No tilt when motion is off. */
+      /* The panel's light and lean. One rAF per frame at most: the spotlight
+         follows the pointer (as on /web/), and with a mouse Larry's frame
+         tilts a few degrees toward it. No tilt when motion is off. */
       const card = document.querySelector('.nk'), top = card.querySelector('.feature-mark');
       const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
       let at = null;
