@@ -119,7 +119,7 @@ header{position:sticky;top:16px;z-index:9;margin-top:16px}
   background:var(--glass);color:var(--fg);font:500 12px/1 var(--d);letter-spacing:.02em;cursor:pointer}
 .still-btn:hover,.still-btn:focus-visible{background:var(--glass-2)}
 .still-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.still-btn .i-spark{fill:var(--lime);stroke:none}.still-btn .i-trail{stroke:var(--violet)}.still-btn .i-off{display:none}
+.still-btn .i-spark{fill:var(--lime);stroke:none}.still-btn .i-trail{stroke:currentColor;opacity:.55}.still-btn .i-off{display:none}
 .still .still-btn{color:var(--muted)}.still .still-btn .i-spark{fill:none;stroke:currentColor}
 .still .still-btn .i-trail{stroke:currentColor;opacity:.5}.still .still-btn .i-off{display:block}
 @media (max-width:440px){.still-btn span{display:none}.still-btn{padding:0 9px}}
@@ -480,7 +480,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
       <a href="/web/offres/" hreflang="fr"{{ aria-current="page"||}}>FR</a>
       <a href="/web/offers/" hreflang="en"{{|| aria-current="page"}}>EN</a>
     </div>
-    <button class="still-btn" type="button" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="i-spark" d="M10 2.5l1.5 4.2 4.2 1.5-4.2 1.5L10 13.9l-1.5-4.2-4.2-1.5 4.2-1.5z"/><path class="i-trail" d="M2 12.5h2.6M3.2 15.5h4"/><path class="i-off" d="M2.5 2.5l13 13"/></svg><span>Animations</span></button>
+    <button class="still-btn" type="button" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="i-spark" d="M11 2.5l1.6 4.9 4.9 1.6-4.9 1.6-1.6 4.9-1.6-4.9L4.5 9l4.9-1.6z"/><path class="i-trail" d="M.8 6h2.4M.8 12h2.4"/><path class="i-off" d="M3 2.5l14 13"/></svg><span>Animations</span></button>
   </div>
 </header>
 

@@ -247,7 +247,7 @@ footer { padding: 46px 0 50px; }
 .still-btn:hover, .still-btn:focus-visible { background: var(--glass-2); }
 .still-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .still-btn .i-spark { fill: var(--lime); stroke: none; }
-.still-btn .i-trail { stroke: var(--violet); }
+.still-btn .i-trail { stroke: currentColor; opacity: .55; }
 .still-btn .i-off { display: none; }
 .still .still-btn { color: var(--muted); }
 .still .still-btn .i-spark { fill: none; stroke: currentColor; }

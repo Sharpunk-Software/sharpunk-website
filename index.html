@@ -9,7 +9,7 @@
   <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{localStorage.motion==="off"&&document.documentElement.classList.add("still")}catch(e){}</script>
-  <link rel="stylesheet" href="/site.css?v=3">
+  <link rel="stylesheet" href="/site.css?v=4">
   <style>
     /* ============================================================
        SHARPUNK - home
@@ -603,7 +603,7 @@
         <a href="/web/">Web</a>
         <a href="/games/">Games</a>
       </nav>
-      <button class="still-btn" type="button" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="i-spark" d="M10 2.5l1.5 4.2 4.2 1.5-4.2 1.5L10 13.9l-1.5-4.2-4.2-1.5 4.2-1.5z"/><path class="i-trail" d="M2 12.5h2.6M3.2 15.5h4"/><path class="i-off" d="M2.5 2.5l13 13"/></svg><span>Animations</span></button>
+      <button class="still-btn" type="button" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="i-spark" d="M11 2.5l1.6 4.9 4.9 1.6-4.9 1.6-1.6 4.9-1.6-4.9L4.5 9l4.9-1.6z"/><path class="i-trail" d="M.8 6h2.4M.8 12h2.4"/><path class="i-off" d="M3 2.5l14 13"/></svg><span>Animations</span></button>
     </div>
   </header>
   <script>(function(){var H=document.documentElement,b=document.querySelector(".still-btn");b.setAttribute("aria-pressed",!H.classList.contains("still"));b.onclick=function(){var s=H.classList.toggle("still");b.setAttribute("aria-pressed",!s);try{localStorage.motion=s?"off":"on"}catch(e){}document.querySelectorAll("video").forEach(function(v){s?v.pause():v.autoplay&&v.play().catch(function(){})});dispatchEvent(new Event("stillchange"))}})()</script>
