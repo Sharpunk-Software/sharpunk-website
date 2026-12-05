@@ -369,9 +369,10 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
      while rings of light ripple out from its border. Script only sets .shake (from 90, gone off screen); all transform and opacity */
   .shake{animation:build .46s linear,shiver .62s linear .46s infinite}
   .rip{position:absolute;inset:0;border-radius:24px;border:1.5px solid rgb(247 105 173/.9);box-shadow:0 0 18px rgb(247 105 173/.45);opacity:0;pointer-events:none}
-  .shake .rip{animation:ripple 1.8s cubic-bezier(.2,.6,.3,1) .3s infinite}
-  .shake .rip+.rip{animation-delay:1.2s;border-color:rgb(255 230 240/.8)}
-  @keyframes ripple{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.07,1.12)}}
+  .shake .rip{animation:ripple 2.4s linear infinite}
+  .shake .rip:nth-child(2){animation-delay:-.8s;border-color:rgb(255 230 240/.8)}
+  .shake .rip:nth-child(3){animation-delay:-1.6s}
+  @keyframes ripple{0%{opacity:0;transform:scale(1)}12%{opacity:.8}100%{opacity:0;transform:scale(1.08,1.14)}}
   @keyframes build{8%{transform:translate(.5px,-.4px)}16%{transform:translate(-.9px,.6px) rotate(.06deg)}24%{transform:translate(1.3px,.8px) rotate(-.1deg)}
     32%{transform:translate(-1.8px,-1.1px) rotate(.15deg)}40%{transform:translate(2.4px,-1.3px) rotate(-.2deg)}48%{transform:translate(-3px,1.6px) rotate(.26deg)}
     56%{transform:translate(3.6px,1.9px) rotate(-.32deg)}64%{transform:translate(-4.2px,-2.1px) rotate(.38deg)}72%{transform:translate(3.2px,-1.6px) rotate(-.26deg)}
@@ -499,7 +500,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
     <div class="shell">
       <h2 id="h-proof"><span lang="fr">Cette page que vous lisez&nbsp;: <b><i>100/100,</i> <i><span class="pk">{{KB}}</span>&nbsp;Ko.</i></b></span><span lang="en">This page you're reading: <b><i>100/100,</i> <i><span class="pk">{{KB}}</span>&nbsp;KB.</i></b></span></h2>
       <div class="dialbox">
-        <i class="rip" aria-hidden="true"></i><i class="rip" aria-hidden="true"></i><i class="card glass rim" aria-hidden="true"><i class="edge"><i></i></i></i>
+        <i class="rip" aria-hidden="true"></i><i class="rip" aria-hidden="true"></i><i class="rip" aria-hidden="true"></i><i class="card glass rim" aria-hidden="true"><i class="edge"><i></i></i></i>
         <svg class="ng" viewBox="-10 0 340 252" aria-hidden="true"><filter id="nf" filterUnits="userSpaceOnUse" x="-90" y="10" width="500" height="340" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .75 0 0 0 .7 0" result="a"/><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feColorMatrix values="0 0 0 0 .97 0 0 0 0 .41 0 0 0 0 .68 0 0 0 .9 0" result="b"/><feGaussianBlur in="SourceAlpha" stdDeviation="22"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 .55 0 0 0 0 .26 0 0 0 1.1 0" result="c"/><feGaussianBlur in="SourceAlpha" stdDeviation="46"/><feColorMatrix values="0 0 0 0 .97 0 0 0 0 .41 0 0 0 0 .68 0 0 0 1.2 0"/><feMerge><feMergeNode/><feMergeNode in="c"/><feMergeNode in="b"/><feMergeNode in="a"/></feMerge></filter><use href="#nm" filter="url(#nf)"/></svg>
         <svg class="dial" viewBox="-10 0 340 252" role="img" aria-label="100 / 100">
           <defs><clipPath id="tc"><path d="M26.5 160A133.5 133.5 0 0 1 293.5 160 23.5 23.5 0 0 1 246.5 160 86.5 86.5 0 0 0 73.5 160 23.5 23.5 0 0 1 26.5 160"/></clipPath><linearGradient id="g" gradientUnits="userSpaceOnUse" gradientTransform="matrix(220 0 0 110 50 50)" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6d4ad6"/><stop offset=".55" stop-color="#9b7bff"/><stop offset="1" stop-color="#f1eaff"/></linearGradient><linearGradient id="tg" gradientUnits="userSpaceOnUse" x2="0" y1="188" y2="163"><stop stop-color="#f769ad" stop-opacity="0"/><stop offset="1" stop-color="#f769ad"/></linearGradient></defs>
