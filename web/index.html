@@ -8,7 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/site.css?v=2">
+  <script>try{localStorage.motion==="off"&&document.documentElement.classList.add("still")}catch(e){}</script>
+  <link rel="stylesheet" href="/site.css?v=5">
   <style>
     /* ============================================================
        SHARPUNK - web
@@ -161,8 +162,10 @@
         <a href="/web/" aria-current="page">Web</a>
         <a href="/games/">Games</a>
       </nav>
+      <button class="still-btn" type="button" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="i-spark" d="M9 1.5l1.9 5.6 5.6 1.9-5.6 1.9L9 16.5l-1.9-5.6L1.5 9l5.6-1.9z"/><path class="i-off" d="M2.5 2.5l13 13"/></svg><span>Animations</span></button>
     </div>
   </header>
+  <script>(function(){var H=document.documentElement,b=document.querySelector(".still-btn");b.setAttribute("aria-pressed",!H.classList.contains("still"));b.onclick=function(){var s=H.classList.toggle("still");b.setAttribute("aria-pressed",!s);try{localStorage.motion=s?"off":"on"}catch(e){}document.querySelectorAll("video").forEach(function(v){s?v.pause():v.autoplay&&v.play().catch(function(){})});dispatchEvent(new Event("stillchange"))}})()</script>
 
   <main>
     <div class="shell page-head">
@@ -231,7 +234,7 @@
 
   <script>
     (function () {
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduce = (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still'));
 
       /* click-to-copy address, with a fallback for contexts where the async
          clipboard API is unavailable or refused */
@@ -260,7 +263,7 @@
          below are partly covered, so clicking one scrolls to the exact point
          where it has just pinned and nothing overlaps it yet. Links inside the
          card are left alone so Visit still navigates. */
-      const reduce0 = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduce0 = (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still'));
       document.querySelectorAll('.stack-item').forEach((card, i) => {
         card.addEventListener('click', e => {
           if (e.target.closest('a')) return;
@@ -298,6 +301,6 @@
       }
     })();
   </script>
-  <script src="/field.js" defer></script>
+  <script src="/field-home.js?v=2" defer></script>
 </body>
 </html>

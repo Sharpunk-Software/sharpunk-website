@@ -12,15 +12,18 @@
    - leaving the hero winds the spiral tight and pulls the marks inward
    - with no pointer (touch, or the mouse parked elsewhere) a slow light
      wanders around the mark and the logo sends out a soft pulse
-   Reduced motion: one still frame, as before.
+   Without data-centre (/web/, /games/) the canvas is fixed to the viewport
+   and the marks follow a drifting noise field instead of a spiral; the
+   pattern slides with the scroll, everything else is shared.
+   Reduced motion, or the nav's pause button (html.still): one still frame.
    ============================================================ */
 (function () {
   const cv = document.querySelector('canvas.field');
   if (!cv || !cv.getContext) return;
-  const art = document.querySelector(cv.dataset.centre || '.hero-art');
-  if (!art) return;
+  const art = cv.dataset.centre ? document.querySelector(cv.dataset.centre) : null;
+  const drifts = !art;
   const ctx = cv.getContext('2d');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still');
 
   const VIOLET = [155, 123, 255];
   const SPARKS = [[162, 213, 65], [247, 105, 173], [224, 243, 105]];   /* lime, pink, yellow: one per arm */
@@ -51,6 +54,7 @@
   let ripples = [], nextPulse = 0, gt = 0;
 
   const fx = (x, y, k) => Math.sin(x / w * 11 + k) + Math.sin(y / h * 13 - k * .7) + Math.sin((x / w + y / h) * 7 + k * .5);
+  const fy = (x, y, k) => Math.cos(x / w * 9 - k * .6) + Math.cos(y / h * 12 + k * .8) + Math.cos((x / w - y / h) * 10 - k * .4);
 
   function size() {
     const r = cv.getBoundingClientRect();
@@ -62,9 +66,11 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.lineCap = 'round';
     /* the container, not the rotating logo: its bounding box breathes as it turns */
-    const a = art.getBoundingClientRect();
-    cx = a.left - r.left + a.width / 2;
-    cy = a.top - r.top + a.height / 2;
+    if (art) {
+      const a = art.getBoundingClientRect();
+      cx = a.left - r.left + a.width / 2;
+      cy = a.top - r.top + a.height / 2;
+    } else { cx = w / 2; cy = h * .35; }
     diag = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy)) + RING * 2;
     const m = Math.ceil(w / GAP) * Math.ceil((h + GAP / 2) / GAP);
     if (m !== n) { n = m; off = new Float32Array(n); vel = new Float32Array(n); heat = new Float32Array(n); }
@@ -80,10 +86,11 @@
   function draw(now, f) {
     ctx.clearRect(0, 0, w, h);
     const LEN = GAP * .42, R2 = REACH * REACH;
-    const wind = Math.sin(t) * SWAY + ps * 1.15;          /* leaving the hero turns the rings into spokes */
-    const tight = TIGHT + ps * 4.5;                        /* and winds the arms tight */
-    const spin = t * 1.2 + ps * 2.4;
-    const lift = 1 + Math.sin(ps * Math.PI) * .7;
+    const sp0 = drifts ? 0 : ps, oy = drifts ? scrollY : 0;
+    const wind = Math.sin(t) * SWAY + sp0 * 1.15;          /* leaving the hero turns the rings into spokes */
+    const tight = TIGHT + sp0 * 4.5;                        /* and winds the arms tight */
+    const spin = t * 1.2 + sp0 * 2.4;
+    const lift = 1 + Math.sin(sp0 * Math.PI) * .7;
     const flash = Math.min(1, pv * 14);                    /* scroll speed lights the arms */
     const damp = Math.pow(DAMP, f), cool = Math.pow(COOL, f);
     const speed = Math.hypot(pvx, pvy), sp = Math.min(1, speed / 12), pa = Math.atan2(pvy, pvx);
@@ -103,19 +110,27 @@
 
     let i = 0, lw = 0, energy = 0;
     for (let y = GAP / 2; y < h + GAP / 2; y += GAP) {
-      const edge = Math.min(1, (h - y) / 150 + .12);       /* the lattice thins out toward the next screen */
+      const edge = drifts ? 1 : Math.min(1, (h - y) / 150 + .12);       /* the lattice thins out toward the next screen */
       for (let x = GAP / 2; x < w; x += GAP, i++) {
-        const ax = x - cx, ay = y - cy;
-        const r = Math.sqrt(ax * ax + ay * ay) || 1;
-        const th = Math.atan2(ay, ax);
-        const phase = ARMS * th - tight * Math.log(r) + spin;
-        const arm = Math.sin(phase) * .5 + .5;
-        const fall = 1 - .55 * Math.min(1, r / far);
-        let k = (.06 + .46 * arm * arm) * fall * lift * edge;
-        const cur0 = th + Math.PI / 2 + wind + fx(x, y, t * 4) * WOBBLE;
+        let k, cur0;
+        if (drifts) {
+          /* ribbons along a noise field sampled in document space, so the pattern scrolls with the page */
+          const dy = y + oy, s = fx(x, dy, t * 6);
+          const band = Math.sin(s * 1.15 + t * 5) * .5 + .5;
+          k = (.07 + .42 * band * band) * lift;
+          cur0 = Math.atan2(fy(x, dy, t * 6), s) + fx(x, dy, t * 24) * WOBBLE;
+        } else {
+          const ax = x - cx, ay = y - cy;
+          const r = Math.sqrt(ax * ax + ay * ay) || 1;
+          const th = Math.atan2(ay, ax);
+          const arm = Math.sin(ARMS * th - tight * Math.log(r) + spin) * .5 + .5;
+          const fall = 1 - .55 * Math.min(1, r / far);
+          k = (.06 + .46 * arm * arm) * fall * lift * edge;
+          cur0 = th + Math.PI / 2 + wind + fx(x, y, t * 4) * WOBBLE;
+        }
         let cur = cur0 + off[i];
 
-        let tq = 0, hot = flash * arm * arm * .7, dx = 0, dy = 0;
+        let tq = 0, hot = flash * k * 1.4, dx = 0, dy = 0;
 
         const px = x - ptX, py = y - ptY, pd2 = px * px + py * py;
         if (ptW > .002 && pd2 < R2 * 9) {
@@ -186,14 +201,14 @@
     t += Math.min(dt, 50) * .000048;        /* a full wind-and-unwind takes about two minutes */
 
     /* scroll: how far the hero has left, and how fast */
-    const p = Math.max(0, Math.min(1, scrollY / h));
+    const p = drifts ? scrollY / h : Math.max(0, Math.min(1, scrollY / h));
     const np = ps + (p - ps) * Math.min(1, .22 * f);
     pv += (Math.abs(np - ps) / f - pv) * .3;
     ps = np;
 
     /* pointer in canvas space. No layout read: the canvas sits at a fixed
        place in the document, measured in size(). */
-    const x = cX - docLeft + scrollX, y = cY - docTop + scrollY;
+    const x = drifts ? cX : cX - docLeft + scrollX, y = drifts ? cY : cY - docTop + scrollY;
     const real = seen && x >= 0 && y >= 0 && x <= w && y <= h;
     if (real) {
       if (toW !== 1) { toW = 1; if (ptW < .05) { ptX = x; ptY = y; } }
@@ -203,7 +218,7 @@
       gt += dt * .00042;
       toX = cx + Math.cos(gt) * Math.min(w * .44, 430) + Math.cos(gt * 2.3) * 40;
       toY = cy + Math.sin(gt * 1.3) * Math.min(h * .3, 250);
-      toW = ps > .5 ? 0 : .55;
+      toW = drifts ? .4 : ps > .5 ? 0 : .55;
     }
     const ease = Math.min(1, (real ? .2 : .05) * f);
     const ox = ptX, oy = ptY;
@@ -214,7 +229,7 @@
     /* the mark's own pulse, only when nothing else is going on */
     if (now > nextPulse) {
       nextPulse = now + 7000;
-      if (!ripples.length && ps < .2) ripple(cx, cy, .32);
+      if (!drifts && !ripples.length && ps < .2) ripple(cx, cy, .32);
     }
 
     const energy = draw(now, f);
@@ -227,14 +242,14 @@
   function boot() {
     if (!size()) return;
     cv.style.opacity = '';
-    if (reduce) { draw(0, 0); return; }     /* texture, no motion */
+    addEventListener('stillchange', () => { if (isStill()) { stop(); ripples = []; draw(0, 0); } else start(); });
+    if (isStill()) { draw(0, 0); }          /* texture, no motion */
+    else ripple(cx, cy, .9, true);          /* the lattice blooms out of the mark: a ring that reveals what it passes */
 
-    /* the lattice blooms out of the mark: a ring that reveals what it passes */
-    ripple(cx, cy, .9, true);
     nextPulse = performance.now() + 9000;
-    new IntersectionObserver(e => { visible = e[0].isIntersecting; visible ? start() : stop(); },
+    new IntersectionObserver(e => { visible = e[0].isIntersecting; visible && !isStill() ? start() : stop(); },
       { rootMargin: '-2px' }).observe(cv.parentElement);   /* -2px: parked exactly above the viewport still counts as touching */
-    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+    document.addEventListener('visibilitychange', () => document.hidden || isStill() ? stop() : start());
 
     /* On the document: the canvas is pointer-events: none so the page stays
        clickable, and events over the content bubble up here anyway. */
@@ -245,7 +260,7 @@
     document.documentElement.addEventListener('pointerleave', () => { seen = 0; });
     addEventListener('pointerdown', e => {
       if (!raf) return;
-      const x = e.clientX - docLeft + scrollX, y = e.clientY - docTop + scrollY;
+      const x = drifts ? e.clientX : e.clientX - docLeft + scrollX, y = drifts ? e.clientY : e.clientY - docTop + scrollY;
       if (x >= 0 && y >= 0 && x <= w && y <= h) ripple(x, y, 1);
     }, { passive: true });
   }
@@ -259,6 +274,6 @@
   let rz = 0;
   addEventListener('resize', () => {
     clearTimeout(rz);
-    rz = setTimeout(() => { if (size() && reduce) draw(0, 0); }, 200);
+    rz = setTimeout(() => { if (size() && isStill()) draw(0, 0); }, 200);
   });
 })();
