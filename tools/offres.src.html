@@ -396,14 +396,15 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   .shake .nw{animation:wig .62s steps(1,end) .46s infinite}
   @keyframes wig{0%{rotate:3deg}12%{rotate:-2.2deg}25%{rotate:3.6deg}37%{rotate:-1.4deg}50%{rotate:2.6deg}62%{rotate:-2.8deg}75%{rotate:3.2deg}87%{rotate:-1deg}}
   @keyframes ripple{0%{opacity:0;transform:scale(.96)}15%{opacity:1}100%{opacity:0;transform:scale(1.2,1.32)}}
-  /* on a phone the card fills the width: same three ripples, but thinner, softer and closer; the shake and the aura at half strength */
+  /* on a phone the gauge stays calm: only the needle and the figures move. No shake, no ripples, no wiggle, no flare,
+     no travelling rim; the figures keep a small steady aura */
   @media (max-width:700px){
-    .rip{inset:-10px;border-radius:34px;border-width:22px;opacity:0}
-    @keyframes ripple{0%{opacity:0;transform:scale(.98)}15%{opacity:.6}100%{opacity:0;transform:scale(1.07,1.1)}}
-    .shake{animation:buildm .46s linear,shiverm .62s linear .46s infinite}
-    @keyframes buildm{25%{transform:translate(.6px,.4px)}50%{transform:translate(-1.2px,-.6px) rotate(.08deg)}75%{transform:translate(1px,.5px) rotate(-.06deg)}}
-    @keyframes shiverm{25%{transform:translate(.5px,-.3px)}50%{transform:translate(-.5px,.4px) rotate(.03deg)}75%{transform:translate(.4px,.3px)}}
-    @keyframes lick{0%,100%{transform:none}30%{transform:scale(1.01,1.05) skewX(-1deg)}60%{transform:scale(1.01,1.07) skewX(1deg)}}
+    .shake,.shake .nw,.hit .card::after,.burn .edge i,.burn .hit .v,.burn .hit .ng{animation:none}
+    .rip{display:none}
+    .card::after{opacity:min(.35,calc(.4*var(--f,0)))}
+    .v::before{display:none}
+    .v::after{opacity:min(.5,var(--w,.6))}
+    .ng{opacity:min(.45,var(--w,.6))}
   }
   @keyframes build{8%{transform:translate(.5px,-.4px)}16%{transform:translate(-.9px,.6px) rotate(.06deg)}24%{transform:translate(1.3px,.8px) rotate(-.1deg)}
     32%{transform:translate(-1.8px,-1.1px) rotate(.15deg)}40%{transform:translate(2.4px,-1.3px) rotate(-.2deg)}48%{transform:translate(-3px,1.6px) rotate(.26deg)}
@@ -721,6 +722,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   /* state: the value shown, the frame clock, winding down (dn), past the hit (hot), the figures' scale, the light's level,
      and what a wind-down starts from */
   let cur=100,raf,shown=-1,dn=0,hot=0,sc=1,lf=0,cur0=1,f0,s0,h0;
+  const calmM=matchMedia('(max-width:700px)').matches;   /* phone: no needle tremble (see the calm gauge CSS) */
   /* colour follows the value, white to pink. Above 75 the arc's end and the card's rim catch light, heat rises off the
      figures, they swell and the needle trembles; from 90 the card's frame trembles too (.shake, see the CSS). On 100 the light
      flares and the figures thump, then everything settles into a loop that CSS runs alone, the card still shivering */
@@ -732,7 +734,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
       /* the arc's leading cap: hidden behind the start at 0, level with the needle from the middle of the dial on */
       lead=c-13.33*(1-c/100)**4;
     fil.style.strokeDashoffset=100-lead;fil.style.opacity=c>0?1:0;dial.style.setProperty('--r',1.8*c+'deg');tp.style.opacity=lim((c-90)/8,0,1);
-    nd.style.transform='rotate('+(-90+1.8*v+(rise&&c>75&&c<99.5?(Math.random()-.5)*5*k:0))+'deg)';
+    nd.style.transform='rotate('+(-90+1.8*v+(rise&&!calmM&&c>75&&c<99.5?(Math.random()-.5)*5*k:0))+'deg)';
     box.classList.toggle('shake',!dn&&c>=90);
     if(!hot)sc=dn?1+(s0-1)*c/cur0:1+.1*k;
     nums.forEach((e,i)=>{if(!hot)e.style.scale=sc;if(i)e.style.color=cl;else e.style.fill=cl});
