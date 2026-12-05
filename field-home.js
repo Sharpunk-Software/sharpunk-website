@@ -24,6 +24,8 @@
 
   const VIOLET = [155, 123, 255];
   const SPARKS = [[162, 213, 65], [247, 105, 173], [224, 243, 105]];   /* lime, pink, yellow: one per arm */
+  /* [spark, x speed, y speed, x phase, y phase] */
+  const BLOBS = [[0, .9, .7, 0, 1.3], [1, .75, 1.05, 2.1, 4.0], [2, 1.1, .8, 4.2, 2.6], [0, .65, .95, 3.4, 5.5], [1, 1.0, .6, 5.3, .4], [2, .8, 1.15, 1.2, 3.3]];
   const GAP    = 18;      /* lattice spacing: small and tight */
   const SWAY   = .38;     /* radians the spiral winds and unwinds by at rest */
   const ARMS   = 3;
@@ -87,6 +89,11 @@
     const speed = Math.hypot(pvx, pvy), sp = Math.min(1, speed / 12), pa = Math.atan2(pvy, pvx);
     const far = Math.max(w, h) * .8;
 
+    /* colour blobs: round gaussian patches drifting on slow Lissajous paths, two per spark colour; where they pass
+       each other the colours meld, but each stays a circle */
+    const T = now * .00032, BR = Math.max(170, Math.max(w, h) * .19), BI = 1 / (BR * BR);
+    const blobs = BLOBS.map(b => [w * (.5 + .46 * Math.sin(T * b[1] + b[3])), h * (.5 + .46 * Math.cos(T * b[2] + b[4])), SPARKS[b[0]]]);
+
     /* ripples: current radius and strength, dropped once spent */
     ripples = ripples.filter(r => {
       r.rad = (now - r.t0) * SPEED;
@@ -148,18 +155,16 @@
         const L = LEN * (1 + ht * .5);
         const ex = Math.cos(cur) * L, ey = Math.sin(cur) * L;
         const X = x + dx, Y = y + dy;
-        /* the sparks' colours flow across the whole lattice: each colour rides its own slow travelling wave, the three
-           blend smoothly where they overlap and fade to violet between them, all drifting continuously. Heat (pointer,
-           ripples, scroll) pushes a mark further into the colour it sits in */
-        const T = now * .00032;                              /* the colour flow keeps its own, livelier clock */
-        const c1 = Math.max(0, Math.sin(x * .0062 + T * 1.1) * Math.cos(y * .0071 - T * .8));
-        const c2 = Math.max(0, Math.sin((x + y) * .0047 - T * .95 + 2.1) * Math.sin(y * .0058 + T * .6));
-        const c3 = Math.max(0, Math.cos((x - y) * .0051 + T * .75 + 4.2) * Math.cos(x * .0044 - T * 1.05));
-        const sum = c1 + c2 + c3 || 1e-6;
-        const sr = (c1 * SPARKS[0][0] + c2 * SPARKS[1][0] + c3 * SPARKS[2][0]) / sum,
-              sg = (c1 * SPARKS[0][1] + c2 * SPARKS[1][1] + c3 * SPARKS[2][1]) / sum,
-              sb = (c1 * SPARKS[0][2] + c2 * SPARKS[1][2] + c3 * SPARKS[2][2]) / sum;
-        const patch = Math.min(1, sum * 1.7);
+        /* tint from the blobs; heat (pointer, ripples, scroll) pushes a mark further into the colour it sits in */
+        let sum = 0, sr = 0, sg = 0, sb = 0, n = .04;         /* a faint lavender floor: heat away from a blob tints light, never dark */
+        for (let j = 0; j < blobs.length; j++) {
+          const bx = X - blobs[j][0], by = Y - blobs[j][1], d2 = (bx * bx + by * by) * BI;
+          if (d2 > 6) continue;
+          const g = Math.exp(-d2), c = blobs[j][2];
+          sum += g; sr += g * c[0]; sg += g * c[1]; sb += g * c[2];
+        }
+        sr = (sr + n * 196) / (sum + n); sg = (sg + n * 176) / (sum + n); sb = (sb + n * 255) / (sum + n);
+        const patch = Math.min(1, sum * 1.5);
         const m = Math.min(1, patch * .9 + ht * 1.3), q = 1 - m;
         const a = Math.min(.95, k * (1 + ht + patch * .35) + ht * .6 * edge);
         ctx.strokeStyle = `rgba(${VIOLET[0] * q + sr * m | 0},${VIOLET[1] * q + sg * m | 0},${VIOLET[2] * q + sb * m | 0},${a})`;
