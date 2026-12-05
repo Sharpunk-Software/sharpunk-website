@@ -4,17 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Games - Sharpunk</title>
-  <meta name="description" content="Games built by Sharpunk: NO-KINGS, a chess variant card game, open source on GitHub.">
+  <meta name="description" content="Games built by Sharpunk: NO-KINGS, an explosive chess roguelike, open source on GitHub.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/art/larry-still.webp" as="image" type="image/webp" fetchpriority="high">
   <script>try{localStorage.motion==="off"&&document.documentElement.classList.add("still")}catch(e){}</script>
   <link rel="stylesheet" href="/site.css?v=5">
   <style>
     /* ============================================================
        SHARPUNK - games
        One game, so it gets a feature treatment rather than a list.
-       Layout families here: page header, full-bleed saturated feature,
+       Layout families here: page header, one glass feature card,
        footer. Deliberately none of the Web page's sticky stack.
        Shared tokens, nav, glass, footer and link pill live in /site.css.
        Dials: DESIGN_VARIANCE 8 - MOTION_INTENSITY 7 - VISUAL_DENSITY 3
@@ -37,51 +38,109 @@
     }
 
     /* ---------------- the feature ----------------
-       One game, so it gets the page's one saturated surface rather than a
-       card in a list. Still inside the dark theme. */
-    .feature {
-      padding: 68px 0 72px; position: relative; z-index: 2;
-      background: linear-gradient(115deg, #241a5e 0%, #3a2472 52%, #1b1338 100%);
-      border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge);
+       One game, so it gets one big glass panel rather than an entry in a
+       list: a saturated stage on the left where Larry stands framed, the
+       text on the right, and a strip of move diagrams. The
+       saturated gradient that used to be a full-bleed band is now the stage,
+       so it is still the page's one saturated surface. */
+    .feature { padding-bottom: 26px; }
+    .nk {
+      position: relative; overflow: hidden; padding: 0;
+      display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
     }
-    .feature-in {
-      display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
-      gap: 54px; align-items: center;
+    .nk-stage {
+      position: relative; display: grid; place-items: center; padding: 48px 40px;
+      background: linear-gradient(150deg, #241a5e 0%, #3a2472 55%, #1b1338 100%);
+      border-right: 1px solid var(--edge);
     }
-    /* Larry, framed as a portrait card. His black is baked into the art, not
-       transparent, so rather than fight it the black becomes the card, which
-       suits a card game. Cropped toward his face: the eyes sit at 40% down a
-       128x228 frame (measured off the rendered pixels), and the object-position
-       below places them just above the card's centre. */
+    /* a chessboard floor, fading out toward the edges of the stage */
+    .nk-stage::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-conic-gradient(rgba(255,255,255,.05) 0 25%, transparent 0 50%) 50% 50% / 96px 96px;
+      -webkit-mask: radial-gradient(ellipse at 50% 55%, #000 10%, transparent 72%);
+      mask: radial-gradient(ellipse at 50% 55%, #000 10%, transparent 72%);
+    }
+    /* Larry's frame. He is 128x228 pixel art, shown whole at exactly 2x (1.5x
+       on phones) with pixelated scaling so the pixels stay square and crisp.
+       His black is baked into the art, so the black is the frame's ground.
+       The frame leans toward the pointer (--rx/--ry, set by the script below,
+       never under html.still or reduced motion). */
+    .nk-frame { position: relative; width: 256px; aspect-ratio: 128 / 228; perspective: 900px; }
     .feature-mark {
-      width: 100%; max-width: 230px; justify-self: center;
-      aspect-ratio: 4 / 5; overflow: hidden; display: block;
-      border-radius: var(--r-panel);
+      position: absolute; inset: 0; display: block; border-radius: var(--r-panel);
+      transition: transform .7s cubic-bezier(.16,1,.3,1);
+    }
+    .feature-mark {
+      overflow: hidden; background: #000;
       border: 1px solid var(--edge-2);
-      box-shadow: inset 0 1px 0 var(--edge), 0 22px 50px rgb(var(--bg-rgb) / .62);
-      background: #000;
+      box-shadow: inset 0 1px 0 var(--edge), 0 22px 50px rgb(var(--bg-rgb) / .62), 0 0 70px rgb(var(--violet-rgb) / .22);
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     }
-    .feature-mark video {
-      width: 100%; height: 100%; display: block;
-      object-fit: cover; object-position: 50% 36%;
-    }
+    .feature-mark video { width: 100%; height: 100%; display: block; object-fit: cover; image-rendering: pixelated; }
+
+    .nk-txt { padding: 56px 56px 52px; align-self: center; }
     .feature h2 {
-      margin: 0 0 6px; font-weight: 500; letter-spacing: -.035em; line-height: 1;
+      margin: 0 0 14px; font-weight: 500; letter-spacing: -.035em; line-height: 1;
       font-size: clamp(2.4rem, 6vw, 4.2rem);
     }
     .feature .kind {
       display: block; margin: 0 0 18px; font-family: var(--mono);
       font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--violet-light);
     }
-    .feature p { margin: 0 0 26px; color: var(--fg); max-width: 50ch; font-size: 1rem; }
+    .nk-txt p { margin: 0 0 24px; color: var(--fg); max-width: 50ch; font-size: 1rem; }
 
-    /* facts, grouped rather than a hairline-per-row spec list */
-    .facts { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 30px; padding: 0; list-style: none; }
+    /* facts as mono chips; the figure leads, the unit follows */
+    .facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 30px; padding: 0; list-style: none; }
     .facts li {
       font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
       color: var(--fg); padding: 9px 16px; border-radius: var(--r-pill);
       background: var(--glass-2); border: 1px solid var(--edge-2);
     }
+    .facts b { font-weight: 700; color: var(--violet-light); font-variant-numeric: tabular-nums; }
+
+    /* Move diagrams for four of the pieces, taken from the NO KINGS Codex
+       (nokings.sharpunk.com/codex.html) so they match it exactly: the tile
+       rules below are its .tile / .fp / .nm rules with its dark-theme values,
+       and each SVG is the output of its board.js for that piece's entry in
+       its pieces-codex.js (generated once, static here; see the markup).
+       As there, the 9x9 board is cropped to the middle by a 1.8 scale and
+       zooms out on hover. Everything is scoped under .moves, including the
+       board tokens the SVGs read. Its radii (12px / 8px), 10px name and
+       system sans are the Codex's, kept on purpose inside the tiles only. */
+    .moves {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 88px)) minmax(0, 1fr);
+      gap: 12px; align-items: center; margin: 0 0 32px; padding: 26px 0 0; list-style: none;
+      border-top: 1px solid var(--edge);
+      --text: #efeaff; --sq-light: #4a4270; --sq-dark: #241d3e;
+      --move-color: #79a7ff; --ray-color: var(--move-color);
+    }
+    .moves .tile {
+      border: 1px solid #261a44; color: var(--text);
+      background: color-mix(in srgb, #181030 52%, transparent);
+      backdrop-filter: blur(9px) saturate(150%); -webkit-backdrop-filter: blur(9px) saturate(150%);
+      border-radius: 12px; padding: 9px 9px 8px; display: flex; flex-direction: column; gap: 7px;
+      align-items: center; width: 100%;
+      transition: border-color .2s cubic-bezier(.22,1,.36,1), transform .2s cubic-bezier(.22,1,.36,1);
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .moves .tile { background: #181030; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    }
+    .moves .tile:hover { border-color: #a070e8; transform: translateY(-2px); }
+    .moves .fp { position: relative; width: 100%; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--sq-dark); }
+    .moves .fp svg { width: 100%; height: 100%; display: block; transform: scale(1.8); transition: transform .45s cubic-bezier(.22,1,.36,1); }
+    .moves .tile:hover .fp svg { transform: scale(1); }
+    /* the name sits on the bottom of the diagram, over a scrim */
+    .moves .nm {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 3px 4px;
+      font: 700 10px/1.15 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      letter-spacing: -.01em; text-align: center;
+      background: linear-gradient(180deg, transparent, color-mix(in srgb, #0f0a1c 92%, transparent) 72%);
+    }
+    .moves .more {
+      font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+      padding-left: 10px;
+    }
+    .moves .more b { display: block; font-weight: 700; color: var(--fg); }
 
     .go-row { display: flex; flex-wrap: wrap; gap: 14px; }
     .go-solid { background: var(--fg); color: var(--bg); border-color: transparent; font-weight: 700; }
@@ -90,10 +149,23 @@
        pseudo-element altogether rather than just hiding it */
     .go-solid::before { content: none; }
 
+    /* cursor spotlight, the same light as the /web/ cards */
+    .spot { isolation: isolate; }
+    .spot::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), rgb(var(--violet-rgb) / .16), transparent 70%);
+      opacity: 0; transition: opacity .4s;
+    }
+    .spot:hover::after { opacity: 1; }
+
     @media (max-width: 900px) {
-      .feature { padding: 46px 0 50px; }
-      .feature-in { grid-template-columns: 1fr; gap: 26px; justify-items: start; }
-      .feature-mark { max-width: 170px; justify-self: start; }
+      .nk { grid-template-columns: 1fr; }
+      .nk-stage { padding: 34px 22px; border-right: 0; border-bottom: 1px solid var(--edge); }
+      .nk-frame { width: 192px; }
+      .nk-txt { padding: 28px 22px 30px; }
+      .moves { grid-template-columns: repeat(4, minmax(0, 88px)); gap: 10px; }
+      .moves .more { grid-column: 1 / -1; padding: 0; margin-top: 2px; }
+      .moves .more b { display: inline; }
     }
 
     /* ---------------- reveal ---------------- */
@@ -106,6 +178,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       .reveal, .reveal.in { opacity: 1; transform: none; transition: none; }
+      .feature-mark, .moves .tile, .moves .fp svg, .spot::after { transition: none; }
+      .moves .tile:hover { transform: none; }
     }
   </style>
 </head>
@@ -129,29 +203,43 @@
   <main>
     <div class="shell page-head">
       <h1>Our <em>Games</em></h1>
-      <p>A chess variant played with cards, built in the open.</p>
+      <p>Original games, made in-house.</p>
     </div>
 
-    <section class="feature">
-      <div class="shell feature-in">
-        <span class="feature-mark reveal">
-          <video src="/art/larry.mp4" poster="/art/larry-anim.webp"
-                 preload="none" loop muted playsinline aria-label="Larry, a NO-KINGS piece"></video>
-        </span>
-        <div class="reveal" style="--d:90ms">
-          <span class="kind">Chess variant, card game</span>
+    <section class="feature shell">
+      <article class="nk glass spot reveal">
+        <div class="nk-stage">
+          <div class="nk-frame">
+            <span class="feature-mark">
+              <video src="/art/larry.mp4" poster="/art/larry-still.webp" width="128" height="228"
+                     preload="none" loop muted playsinline aria-label="Larry, a NO-KINGS piece"></video>
+            </span>
+          </div>
+        </div>
+        <div class="nk-txt">
+          <span class="kind">Chess roguelike</span>
           <h2>NO-KINGS</h2>
-          <p>Every piece is a card, and none of them is a king. The Codex documents the full set, with a move diagram and Betza notation for each one.</p>
+          <p>An explosive chess riot. Lead your Army of chess pieces through endless waves, earn Gold, collect Artefacts and take on a King every 50 waves.</p>
           <ul class="facts">
-            <li>38 pieces</li>
+            <li><b>38</b> pieces</li>
+            <li><b>16</b> Kings</li>
             <li>Open source</li>
+          </ul>
+          <!-- Tiles as on the Codex: each SVG is its assets/board.js renderBoard() run on
+               that piece's entry in its data/pieces-codex.js, squares merged into one path. -->
+          <ul class="moves" aria-label="Move diagrams for four of the pieces">
+            <li><span class="tile"><span class="fp"><svg viewBox="0 0 324 324" class="board" role="img" aria-label="Knight movement diagram"><rect width="324" height="324" fill="var(--sq-dark)"/><path fill="var(--sq-light)" d="M0 0h36v36h-36zM72 0h36v36h-36zM144 0h36v36h-36zM216 0h36v36h-36zM288 0h36v36h-36zM36 36h36v36h-36zM108 36h36v36h-36zM180 36h36v36h-36zM252 36h36v36h-36zM0 72h36v36h-36zM72 72h36v36h-36zM144 72h36v36h-36zM216 72h36v36h-36zM288 72h36v36h-36zM36 108h36v36h-36zM108 108h36v36h-36zM180 108h36v36h-36zM252 108h36v36h-36zM0 144h36v36h-36zM72 144h36v36h-36zM144 144h36v36h-36zM216 144h36v36h-36zM288 144h36v36h-36zM36 180h36v36h-36zM108 180h36v36h-36zM180 180h36v36h-36zM252 180h36v36h-36zM0 216h36v36h-36zM72 216h36v36h-36zM144 216h36v36h-36zM216 216h36v36h-36zM288 216h36v36h-36zM36 252h36v36h-36zM108 252h36v36h-36zM180 252h36v36h-36zM252 252h36v36h-36zM0 288h36v36h-36zM72 288h36v36h-36zM144 288h36v36h-36zM216 288h36v36h-36zM288 288h36v36h-36z"/><circle cx="198" cy="90" r="7.92" fill="var(--move-color)"/><circle cx="234" cy="126" r="7.92" fill="var(--move-color)"/><circle cx="126" cy="90" r="7.92" fill="var(--move-color)"/><circle cx="90" cy="126" r="7.92" fill="var(--move-color)"/><circle cx="198" cy="234" r="7.92" fill="var(--move-color)"/><circle cx="234" cy="198" r="7.92" fill="var(--move-color)"/><circle cx="126" cy="234" r="7.92" fill="var(--move-color)"/><circle cx="90" cy="198" r="7.92" fill="var(--move-color)"/><text x="162" y="163.44" text-anchor="middle" dominant-baseline="central" font-size="30.6" fill="var(--text)" style="font-family: 'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2',serif;">♞</text></svg><span class="nm">Knight</span></span></span></li>
+            <li><span class="tile"><span class="fp"><svg viewBox="0 0 324 324" class="board" role="img" aria-label="Bishop movement diagram"><rect width="324" height="324" fill="var(--sq-dark)"/><path fill="var(--sq-light)" d="M0 0h36v36h-36zM72 0h36v36h-36zM144 0h36v36h-36zM216 0h36v36h-36zM288 0h36v36h-36zM36 36h36v36h-36zM108 36h36v36h-36zM180 36h36v36h-36zM252 36h36v36h-36zM0 72h36v36h-36zM72 72h36v36h-36zM144 72h36v36h-36zM216 72h36v36h-36zM288 72h36v36h-36zM36 108h36v36h-36zM108 108h36v36h-36zM180 108h36v36h-36zM252 108h36v36h-36zM0 144h36v36h-36zM72 144h36v36h-36zM144 144h36v36h-36zM216 144h36v36h-36zM288 144h36v36h-36zM36 180h36v36h-36zM108 180h36v36h-36zM180 180h36v36h-36zM252 180h36v36h-36zM0 216h36v36h-36zM72 216h36v36h-36zM144 216h36v36h-36zM216 216h36v36h-36zM288 216h36v36h-36zM36 252h36v36h-36zM108 252h36v36h-36zM180 252h36v36h-36zM252 252h36v36h-36zM0 288h36v36h-36zM72 288h36v36h-36zM144 288h36v36h-36zM216 288h36v36h-36zM288 288h36v36h-36z"/><line x1="172.69" y1="151.31" x2="298.36" y2="25.64" stroke="var(--ray-color)" stroke-width="3.4" stroke-linecap="round"/><polygon points="306,18 302.44,29.71 294.29,21.56" fill="var(--ray-color)"/><line x1="151.31" y1="151.31" x2="25.64" y2="25.64" stroke="var(--ray-color)" stroke-width="3.4" stroke-linecap="round"/><polygon points="18,18 29.71,21.56 21.56,29.71" fill="var(--ray-color)"/><line x1="172.69" y1="172.69" x2="298.36" y2="298.36" stroke="var(--ray-color)" stroke-width="3.4" stroke-linecap="round"/><polygon points="306,306 294.29,302.44 302.44,294.29" fill="var(--ray-color)"/><line x1="151.31" y1="172.69" x2="25.64" y2="298.36" stroke="var(--ray-color)" stroke-width="3.4" stroke-linecap="round"/><polygon points="18,306 21.56,294.29 29.71,302.44" fill="var(--ray-color)"/><text x="162" y="163.44" text-anchor="middle" dominant-baseline="central" font-size="30.6" fill="var(--text)" style="font-family: 'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2',serif;">♝</text></svg><span class="nm">Bishop</span></span></span></li>
+            <li><span class="tile"><span class="fp"><svg viewBox="0 0 324 324" class="board" role="img" aria-label="Rook movement diagram"><rect width="324" height="324" fill="var(--sq-dark)"/><path fill="var(--sq-light)" d="M0 0h36v36h-36zM72 0h36v36h-36zM144 0h36v36h-36zM216 0h36v36h-36zM288 0h36v36h-36zM36 36h36v36h-36zM108 36h36v36h-36zM180 36h36v36h-36zM252 36h36v36h-36zM0 72h36v36h-36zM72 72h36v36h-36zM144 72h36v36h-36zM216 72h36v36h-36zM288 72h36v36h-36zM36 108h36v36h-36zM108 108h36v36h-36zM180 108h36v36h-36zM252 108h36v36h-36zM0 144h36v36h-36zM72 144h36v36h-36zM144 144h36v36h-36zM216 144h36v36h-36zM288 144h36v36h-36zM36 180h36v36h-36zM108 180h36v36h-36zM180 180h36v36h-36zM252 180h36v36h-36zM0 216h36v36h-36zM72 216h36v36h-36zM144 216h36v36h-36zM216 216h36v36h-36zM288 216h36v36h-36zM36 252h36v36h-36zM108 252h36v36h-36zM180 252h36v36h-36zM252 252h36v36h-36zM0 288h36v36h-36zM72 288h36v36h-36zM144 288h36v36h-36zM216 288h36v36h-36zM288 288h36v36h-36z"/><line x1="177.12" y1="162" x2="295.2" y2="162" stroke="var(--ray-color)" stroke-width="3.4" stroke-linecap="round"/><polygon points="306,162 295.2,167.76 295.2,156.24" fill="var(--ray-color)"/><line x1="146.88" y1="162" x2="28.8" y2="162" stroke="var(--ray-color)" stroke-width="3.4" stroke-linecap="round"/><polygon points="18,162 28.8,156.24 28.8,167.76" fill="var(--ray-color)"/><line x1="162" y1="146.88" x2="162" y2="28.8" stroke="var(--ray-color)" stroke-width="3.4" stroke-linecap="round"/><polygon points="162,18 167.76,28.8 156.24,28.8" fill="var(--ray-color)"/><line x1="162" y1="177.12" x2="162" y2="295.2" stroke="var(--ray-color)" stroke-width="3.4" stroke-linecap="round"/><polygon points="162,306 156.24,295.2 167.76,295.2" fill="var(--ray-color)"/><text x="162" y="163.44" text-anchor="middle" dominant-baseline="central" font-size="30.6" fill="var(--text)" style="font-family: 'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2',serif;">♜</text></svg><span class="nm">Rook</span></span></span></li>
+            <li><span class="tile"><span class="fp"><svg viewBox="0 0 324 324" class="board" role="img" aria-label="Queen movement diagram"><rect width="324" height="324" fill="var(--sq-dark)"/><path fill="var(--sq-light)" d="M0 0h36v36h-36zM72 0h36v36h-36zM144 0h36v36h-36zM216 0h36v36h-36zM288 0h36v36h-36zM36 36h36v36h-36zM108 36h36v36h-36zM180 36h36v36h-36zM252 36h36v36h-36zM0 72h36v36h-36zM72 72h36v36h-36zM144 72h36v36h-36zM216 72h36v36h-36zM288 72h36v36h-36zM36 108h36v36h-36zM108 108h36v36h-36zM180 108h36v36h-36zM252 108h36v36h-36zM0 144h36v36h-36zM72 144h36v36h-36zM144 144h36v36h-36zM216 144h36v36h-36zM288 144h36v36h-36zM36 180h36v36h-36zM108 180h36v36h-36zM180 180h36v36h-36zM252 180h36v36h-36zM0 216h36v36h-36zM72 216h36v36h-36zM144 216h36v36h-36zM216 216h36v36h-36zM288 216h36v36h-36zM36 252h36v36h-36zM108 252h36v36h-36zM180 252h36v36h-36zM252 252h36v36h-36zM0 288h36v36h-36zM72 288h36v36h-36zM144 288h36v36h-36zM216 288h36v36h-36zM288 288h36v36h-36z"/><line x1="177.12" y1="162" x2="295.2" y2="162" stroke="var(--ray-color)" stroke-width="3.4" stroke-linecap="round"/><polygon points="306,162 295.2,167.76 295.2,156.24" fill="var(--ray-color)"/><line x1="146.88" y1="162" x2="28.8" y2="162" stroke="var(--ray-color)" stroke-width="3.4" stroke-linecap="round"/><polygon points="18,162 28.8,156.24 28.8,167.76" fill="var(--ray-color)"/><line x1="162" y1="146.88" x2="162" y2="28.8" stroke="var(--ray-color)" stroke-width="3.4" stroke-linecap="round"/><polygon points="162,18 167.76,28.8 156.24,28.8" fill="var(--ray-color)"/><line x1="162" y1="177.12" x2="162" y2="295.2" stroke="var(--ray-color)" stroke-width="3.4" stroke-linecap="round"/><polygon points="162,306 156.24,295.2 167.76,295.2" fill="var(--ray-color)"/><line x1="172.69" y1="151.31" x2="298.36" y2="25.64" stroke="var(--ray-color)" stroke-width="3.4" stroke-linecap="round"/><polygon points="306,18 302.44,29.71 294.29,21.56" fill="var(--ray-color)"/><line x1="151.31" y1="151.31" x2="25.64" y2="25.64" stroke="var(--ray-color)" stroke-width="3.4" stroke-linecap="round"/><polygon points="18,18 29.71,21.56 21.56,29.71" fill="var(--ray-color)"/><line x1="172.69" y1="172.69" x2="298.36" y2="298.36" stroke="var(--ray-color)" stroke-width="3.4" stroke-linecap="round"/><polygon points="306,306 294.29,302.44 302.44,294.29" fill="var(--ray-color)"/><line x1="151.31" y1="172.69" x2="25.64" y2="298.36" stroke="var(--ray-color)" stroke-width="3.4" stroke-linecap="round"/><polygon points="18,306 21.56,294.29 29.71,302.44" fill="var(--ray-color)"/><text x="162" y="163.44" text-anchor="middle" dominant-baseline="central" font-size="30.6" fill="var(--text)" style="font-family: 'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2',serif;">♛</text></svg><span class="nm">Queen</span></span></span></li>
+            <li class="more"><b>+34 more</b> in the Codex</li>
           </ul>
           <div class="go-row">
             <a class="go go-solid" href="https://github.com/Sharpunk-Software/NO-KINGS" target="_blank" rel="noopener">View the source <span class="arw">&rarr;</span></a>
             <a class="go" href="https://nokings.sharpunk.com/codex.html" target="_blank" rel="noopener">Read the Codex <span class="arw">&rarr;</span></a>
           </div>
         </div>
-      </div>
+      </article>
     </section>
   </main>
 
@@ -172,13 +260,36 @@
          other, so under reduced motion it simply never starts and the poster
          is what you get. */
       const clip = document.querySelector('.feature-mark video');
-      if (clip && !(matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still'))) {
-        new IntersectionObserver((es, obs) => {
-          if (!es[0].isIntersecting) return;
-          obs.disconnect();
-          clip.play().catch(() => {});   // a refused autoplay just leaves the poster
-        }, { rootMargin: '300px' }).observe(clip);
-      }
+      const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still');
+      let near = false;
+      new IntersectionObserver((es, obs) => {
+        if (!es[0].isIntersecting) return;
+        obs.disconnect(); near = true;
+        if (!still()) clip.play().catch(() => {});   // a refused autoplay just leaves the poster
+      }, { rootMargin: '300px' }).observe(clip);
+      /* the nav toggle pauses every video itself; turning motion back on starts Larry again */
+      addEventListener('stillchange', () => { if (near && !still()) clip.play().catch(() => {}); });
+
+      /* The panel's light and lean. One rAF per frame at most: the spotlight
+         follows the pointer (as on /web/), and with a mouse Larry's frame
+         tilts a few degrees toward it. No tilt when motion is off. */
+      const card = document.querySelector('.nk'), top = card.querySelector('.feature-mark');
+      const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+      let at = null;
+      const paint = () => {
+        const r = card.getBoundingClientRect(), x = at.x - r.left, y = at.y - r.top;
+        at = null;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+        const lean = fine && !still();
+        top.style.setProperty('--ry', lean ? ((x / r.width - .5) * 14).toFixed(2) + 'deg' : '0deg');
+        top.style.setProperty('--rx', lean ? ((.5 - y / r.height) * 10).toFixed(2) + 'deg' : '0deg');
+      };
+      card.addEventListener('pointermove', e => {
+        const queued = at; at = { x: e.clientX, y: e.clientY };
+        if (!queued) requestAnimationFrame(paint);
+      });
+      card.addEventListener('pointerleave', () => { top.style.removeProperty('--rx'); top.style.removeProperty('--ry'); });
       /* click-to-copy address, with a fallback for contexts where the async
          clipboard API is unavailable or refused */
       document.querySelectorAll('.mailcopy').forEach(btn => {
