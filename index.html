@@ -603,7 +603,7 @@
         <a href="/web/">Web</a>
         <a href="/games/">Games</a>
       </nav>
-      <button class="still-btn" type="button" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="i-spark" d="M9 1.5l1.9 5.6 5.6 1.9-5.6 1.9L9 16.5l-1.9-5.6L1.5 9l5.6-1.9z"/><path class="i-off" d="M2.5 2.5l13 13"/></svg><span>Animations</span></button>
+      <button class="still-btn" type="button" aria-pressed="true" aria-label="Animations"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="i-spark" d="M9 1.5l1.9 5.6 5.6 1.9-5.6 1.9L9 16.5l-1.9-5.6L1.5 9l5.6-1.9z"/><path class="i-off" d="M2.5 2.5l13 13"/></svg><span>Animations</span></button>
     </div>
   </header>
   <script>(function(){var H=document.documentElement,b=document.querySelector(".still-btn");b.setAttribute("aria-pressed",!H.classList.contains("still"));b.onclick=function(){var s=H.classList.toggle("still");b.setAttribute("aria-pressed",!s);try{localStorage.motion=s?"off":"on"}catch(e){}document.querySelectorAll("video").forEach(function(v){s?v.pause():v.autoplay&&v.play().catch(function(){})});dispatchEvent(new Event("stillchange"))}})()</script>
