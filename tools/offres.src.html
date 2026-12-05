@@ -170,6 +170,8 @@ h1{grid-area:2/1;font-size:clamp(2.6rem,14.2vw,9rem);line-height:.9;padding-top:
 /* one glass panel cut into cells by hairlines: the eight benefits, and the proof readings */
 .cells{display:grid;overflow:hidden}
 .cells li{padding:28px 26px 32px;border:solid var(--edge);border-width:0 1px 1px 0;margin:0 -1px -1px 0}
+.inst li{display:flex;flex-direction:column}.inst li .big.sc{margin-top:auto}
+h1,h2,h3{text-wrap:balance}p,li,.mono{text-wrap:pretty}.nw{white-space:nowrap}
 .cells .mono{color:var(--pale)}
 .cells .mono:first-child{display:flex;align-items:center;gap:10px}
 .cells .mono:first-child::before{content:"";flex:none;width:11px;height:11px;background:var(--lime);clip-path:var(--bolt)}
@@ -469,7 +471,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
         <a class="btn btn-p" href="#offres"><span lang="fr"><b>Voir</b> <b>les formules</b></span><span lang="en"><b>See</b> <b>the offers</b></span><i class="ic ic-d"></i></a>
         <a class="btn" href="#contact"><span lang="fr"><b>Écrivez</b><b>-nous</b></span><span lang="en"><b>Get</b> <b>in touch</b></span><i class="ic"></i></a>
       </div>
-      <a class="mono proof glass" href="#preuve"><i class="dot"></i><span lang="fr">Cette page&nbsp;: <b>100/100, {{KB}}&nbsp;Ko</b>, affichée en</span><span lang="en">This page: <b>100/100, {{KB}}&nbsp;KB</b>, shown in</span> <b class="ms">&lt; 1 s</b></a>
+      <a class="mono proof glass" href="#preuve"><i class="dot"></i><span lang="fr">Cette page&nbsp;: <b>100/100, {{KB}}&nbsp;Ko</b>, </span><span lang="en">This page: <b>100/100, {{KB}}&nbsp;KB</b>, </span><span class="nw"><span lang="fr">affichée en</span><span lang="en">shown in</span> <b class="ms">&lt; 1 s</b></span></a>
     </div>
   </div>
 
@@ -528,18 +530,18 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
         <li><p class="mono"><span lang="fr">Référencement</span><span lang="en">Search</span></p><b class="big sc"><span class="v" data-v="100" aria-hidden="true">100</span><span class="vh">100 / 100</span></b></li>
         <li class="wide"><p class="mono"><span lang="fr">Poids de cette page</span><span lang="en">Weight of this page</span></p>
           <b class="big">{{KB}} <small><span lang="fr">Ko</span><span lang="en">KB</span></small></b>
-          <p class="mono wcap"><span lang="fr">Cette page comparée à une photo de téléphone (3&nbsp;Mo)</span><span lang="en">This page compared to a phone photo (3 MB)</span></p>
+          <p class="mono wcap"><span lang="fr">Cette page comparée à une photo de téléphone&nbsp;(3&nbsp;Mo)</span><span lang="en">This page compared to a phone&nbsp;photo&nbsp;(3&nbsp;MB)</span></p>
           <p class="waffle" aria-hidden="true">{{WAFFLE}}</p>
           <p class="mono wkey"><span><span class="key me"></span><span lang="fr">cette page</span><span lang="en">this page</span></span><span><span class="key"></span>{{KB}}&nbsp;<span lang="fr">Ko</span><span lang="en">KB</span></span></p></li>
         <li class="wide"><p class="mono"><span lang="fr">Affichée chez vous en</span><span lang="en">Shown on your screen in</span></p>
           <b class="big ms">&lt; 1 s</b>
           <div class="bl">
-            <p class="mono wcap"><span lang="fr">Comparé à un clignement d'œil (150&nbsp;ms)</span><span lang="en">Compared to a blink (150 ms)</span></p>
+            <p class="mono wcap"><span lang="fr">Comparé à un clignement d'œil&nbsp;(150&nbsp;ms)</span><span lang="en">Compared to a&nbsp;blink&nbsp;(150 ms)</span></p>
             <p class="bars" aria-hidden="true"><i class="me"></i><i></i></p>
             <p class="mono wkey"><span><span class="key me"></span><span lang="fr">cette page</span><span lang="en">this page</span></span><span><span class="key"></span><span lang="fr">un clignement</span><span lang="en">a blink</span></span></p>
             <p class="mono cmpl">&nbsp;</p>
           </div>
-          <p class="mono note"><i class="dot"></i><span lang="fr">Mesuré à l'instant par votre navigateur</span><span lang="en">Measured just now by your browser</span></p></li>
+          <p class="mono note"><i class="dot"></i><span lang="fr">Mesuré à l'instant par votre&nbsp;navigateur</span><span lang="en">Measured just now by your&nbsp;browser</span></p></li>
       </ul>
       <i class="edge" aria-hidden="true"><i></i></i>
       </div>
@@ -623,13 +625,13 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
         <p class="dim"><span lang="fr">Une page légère ne coûte presque rien à servir&nbsp;: on la place chez un hébergeur gratuit et fiable, sans abonnement.</span><span lang="en">A light page costs almost nothing to serve, so it goes on a free, reliable host. No subscription.</span></p></div>
       <div class="rv"><h3><span lang="fr">Et si je veux une boutique en ligne&nbsp;?</span><span lang="en">What if I want an online shop?</span></h3>
         <p class="dim"><span lang="fr">Ces formules sont faites pour des sites vitrines. Pour vendre en ligne, parlons-en.</span><span lang="en">These offers are for showcase sites. For selling online, let's talk.</span></p></div>
-      <div class="rv"><h3><span lang="fr">Je peux modifier mon site moi-même&nbsp;?</span><span lang="en">Can I edit my site myself?</span></h3>
+      <div class="rv"><h3><span lang="fr">Je peux modifier mon site <span class="nw">moi-même</span>&nbsp;?</span><span lang="en">Can I edit my site myself?</span></h3>
         <p class="dim"><span lang="fr">Les petites retouches se font en quelques minutes, à 60&nbsp;€ de l'heure. Pas besoin d'apprendre un outil.</span><span lang="en">Small changes take minutes, at €60 an hour. No tool to learn.</span></p></div>
     </div>
   </section>
 
   <section class="shell end" id="contact" aria-labelledby="h-end">
-    <h2 id="h-end"><span lang="fr">Un projet en tête&nbsp;? <i>Parlons-en.</i></span><span lang="en">Got a project in mind? <i>Let's talk.</i></span></h2>
+    <h2 id="h-end"><span lang="fr">Un projet en tête&nbsp;? <i>Parlons-en.</i></span><span lang="en">Got a project in&nbsp;mind? <i>Let's talk.</i></span></h2>
     <div class="low">
       <button class="btn btn-p" data-mail="sharpunk.soft@gmail.com"><span lang="fr"><b>Écrivez</b><b>-nous</b></span><span lang="en"><b>Get</b> <b>in touch</b></span><i class="ic"></i></button>
       <p class="mono addr" aria-live="polite">sharpunk.soft@gmail.com<b><span lang="fr">Adresse copiée, collez-la dans votre messagerie</span><span lang="en">Address copied, paste it into your mail app</span></b></p>
@@ -656,7 +658,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
     if(!ms)return;
     const dec=n=>n.toFixed(1).replace('.','{{,||.}}'),top=Math.max(ms,150);
     q('.ms').forEach(m=>{m.textContent=ms<1000?ms+' ms':dec(ms/1000)+' s';m.classList.add('new')});
-    /* the same figure against a blink (150 ms), bars on a common scale */
+    /* the same figure against a&nbsp;blink&nbsp;(150 ms), bars on a common scale */
     q('.bars i').forEach((b,i)=>b.style.setProperty('--s',(i?150:ms)/top));
     q('.cmpl')[0].textContent=ms<150?'{{Plus rapide qu\'un clignement d\'œil.||Faster than a blink.}}':'≈ '+dec(ms/150)+'{{ clignements|| blinks}}';
   };
