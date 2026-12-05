@@ -1,43 +1,57 @@
 <!DOCTYPE html>
-<!-- SOURCE of /web/offres/index.html. Do not edit the built page: edit this file, then run
+<!-- SOURCE of /web/offres/index.html (French) and /web/offers/index.html (English).
+     Do not edit the built pages: edit this file, then run
        python3 tools/build-offres.py
-     The build expands the hero glyphs ([[text|spark]]), strips comments and indentation, and
-     stamps the page's own weight ({{KB}}, plus {{WAFFLE}} = one 3 000 KB phone photo drawn
-     as squares the size of this page, in {{WC}} columns, {{WM}} on a phone), so the "this page weighs" figures
-     stay true. The load time is not stamped: the browser measures it live from paint timing. -->
-<html lang="fr">
+     Both languages live here. An element with lang="fr" or lang="en" is kept only in that language's page
+     (a bare <span lang> is unwrapped), and {{French||English}} picks one side anywhere, code included.
+     The build also expands the hero glyphs ([[text|spark]]), strips comments and indentation, cuts the two
+     fonts down to the characters the pages use ({{FO}}, {{FM}} = their hashes) and stamps each page's own
+     weight, everything it loads counted ({{KB}}, plus {{WAFFLE}} = one 3 000 KB phone photo drawn as squares
+     of that weight, in {{WC}} columns, {{WM}} on a phone), so the "this page weighs" figures stay true.
+     The load time is not stamped: the browser measures it live from paint timing. -->
+<html lang="{{fr||en}}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Création de site web à prix fixe : 250 € ou 350 € TTC - Sharpunk</title>
-<meta name="description" content="Votre site sur mesure, ultra rapide, à prix fixe : 250 € ou 350 € TTC. Hébergement offert, sans abonnement, rien à mettre à jour, 100/100 aux tests de Google.">
-<link rel="canonical" href="https://sharpunk.com/web/offres/">
+<title>{{Création de site web à prix fixe : 250 € ou 350 € TTC - Sharpunk||Fixed-price websites: €250 or €350 - Sharpunk}}</title>
+<meta name="description" content="{{Votre site sur mesure, ultra rapide, à prix fixe : 250 € ou 350 € TTC. Hébergement offert, sans abonnement, rien à mettre à jour, 100/100 aux tests de Google.||Your custom website, lightning fast, at a fixed price: €250 or €350. Free hosting, no subscription, nothing to update, 100/100 on Google's own tests.}}">
+<link rel="canonical" href="https://sharpunk.com/web/{{offres||offers}}/">
+<link rel="alternate" hreflang="fr" href="https://sharpunk.com/web/offres/">
+<link rel="alternate" hreflang="en" href="https://sharpunk.com/web/offers/">
+<link rel="alternate" hreflang="x-default" href="https://sharpunk.com/web/offres/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sharpunk">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:url" content="https://sharpunk.com/web/offres/">
-<meta property="og:title" content="Votre site. Ultra rapide. Pour toujours.">
-<meta property="og:description" content="Un site sur mesure à prix fixe : 250 € ou 350 € TTC. Hébergement offert, sans abonnement, 100/100 aux tests de Google.">
-<meta name="twitter:card" content="summary">
+<meta property="og:locale" content="{{fr_FR||en_GB}}">
+<meta property="og:locale:alternate" content="{{en_GB||fr_FR}}">
+<meta property="og:url" content="https://sharpunk.com/web/{{offres||offers}}/">
+<meta property="og:title" content="{{Votre site. Ultra rapide. Pour toujours.||Your site. Lightning fast. Forever.}}">
+<meta property="og:description" content="{{Un site sur mesure à prix fixe : 250 € ou 350 € TTC. Hébergement offert, sans abonnement, 100/100 aux tests de Google.||A custom website at a fixed price: €250 or €350. Free hosting, no subscription, 100/100 on Google's own tests.}}">
+<meta property="og:image" content="https://sharpunk.com/img/og-{{offres||offers}}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{Sharpunk. Votre site. Ultra rapide. Pour toujours. 250 € / 350 €.||Sharpunk. Your site. Lightning fast. Forever. €250 / €350.}}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#090615">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sharpunk.com/#org","name":"Sharpunk","url":"https://sharpunk.com/","logo":"https://sharpunk.com/logo.svg","email":"sharpunk.soft@gmail.com"},{"@type":"OfferCatalog","name":"Sites web à prix fixe","url":"https://sharpunk.com/web/offres/","itemListElement":[{"@type":"Offer","name":"Mini","description":"Site sur mesure : design, tous les écrans, SEO / GEO, formulaire de contact, mentions légales, mise en ligne. Hébergement offert, sans abonnement.","price":"250","priceCurrency":"EUR","seller":{"@id":"https://sharpunk.com/#org"}},{"@type":"Offer","name":"Standard","description":"Tout le Mini, plus : animations, connexion à vos données, transformation de données, réseaux sociaux intégrés, modules sur mesure.","price":"350","priceCurrency":"EUR","seller":{"@id":"https://sharpunk.com/#org"}}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="/img/favicon-offres.svg">
+<link rel="preload" href="/fonts/outfit-offres.woff2?{{FO}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jbm-offres.woff2?{{FM}}" as="font" type="font/woff2" crossorigin>
+<script lang="fr" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sharpunk.com/#org","name":"Sharpunk","url":"https://sharpunk.com/","logo":"https://sharpunk.com/logo.svg","email":"sharpunk.soft@gmail.com"},{"@type":"OfferCatalog","name":"Sites web à prix fixe","url":"https://sharpunk.com/web/offres/","itemListElement":[{"@type":"Offer","name":"Mini","description":"Site sur mesure : design, tous les écrans, SEO / GEO, formulaire de contact, mentions légales, mise en ligne. Hébergement offert, sans abonnement.","price":"250","priceCurrency":"EUR","seller":{"@id":"https://sharpunk.com/#org"}},{"@type":"Offer","name":"Standard","description":"Tout le Mini, plus : animations, connexion à vos données, transformation de données, réseaux sociaux intégrés, modules sur mesure.","price":"350","priceCurrency":"EUR","seller":{"@id":"https://sharpunk.com/#org"}}]}]}</script>
+<script lang="en" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sharpunk.com/#org","name":"Sharpunk","url":"https://sharpunk.com/","logo":"https://sharpunk.com/logo.svg","email":"sharpunk.soft@gmail.com"},{"@type":"OfferCatalog","name":"Fixed-price websites","url":"https://sharpunk.com/web/offers/","itemListElement":[{"@type":"Offer","name":"Mini","description":"Custom website: design, every screen, SEO / GEO, contact form, legal notice, publishing. Free hosting, no subscription.","price":"250","priceCurrency":"EUR","seller":{"@id":"https://sharpunk.com/#org"}},{"@type":"Offer","name":"Standard","description":"Everything in Mini, plus: animations, data connections, data transformation, social media integrations, custom modules.","price":"350","priceCurrency":"EUR","seller":{"@id":"https://sharpunk.com/#org"}}]}]}</script>
 <script>
-/* language before first paint: saved choice, else the browser's first language */
-(function(h){var l;try{l=localStorage.getItem('lang')}catch(e){}
-if(l!='fr'&&l!='en')l=/^fr/i.test((navigator.languages||[])[0]||navigator.language||'fr')?'fr':'en';
-h.lang=l;h.className='js'})(document.documentElement)
+/* A first visit (nothing remembered) to the page in the wrong language for this browser goes once to the other page.
+   Never for a crawler or a test tool: each URL must stay readable as it is. The choice is remembered first, so it cannot repeat */
+(function(n){document.documentElement.className='js';
+try{if(!localStorage.lang&&!n.webdriver&&!/bot|crawl|spider|slurp|lighthouse|headless/i.test(n.userAgent)&&/^fr/i.test((n.languages||[])[0]||n.language||'{{fr||en}}')=={{false||true}}){
+localStorage.lang='{{en||fr}}';location.replace('/web/{{offers||offres}}/'+location.hash)}}catch(e){}})(navigator)
 </script>
 <style>
-/* SHARPUNK - /web/offres/ - "editorial bold".
+/* SHARPUNK - /web/offres/ and /web/offers/ - "editorial bold".
    Type is the hero: one full-width headline, hairlines, prices as giant numerals, sparks as
    punctuation (and, oversized, as the ghost shapes behind the big moments).
-   Self-contained on purpose (no /site.css): one request, and the weight on the page is the
-   weight of the page. Tokens match /site.css (DESIGN.md). */
-@font-face{font-family:Outfit;src:url(/fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url(/fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+   Self-contained on purpose (no /site.css): the page, two fonts cut to its own characters, the logo and the
+   icon are all it loads, and that total is the weight it states. Tokens match /site.css (DESIGN.md). */
+@font-face{font-family:Outfit;src:url(/fonts/outfit-offres.woff2?{{FO}}) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(/fonts/jbm-offres.woff2?{{FM}}) format("woff2");font-weight:100 800;font-display:swap}
 @font-face{font-family:"Outfit fb";src:local("Arial");size-adjust:97%}
 :root{
   --bg:#090615;--solid:#14102a;--violet:#9b7bff;--vr:155 123 255;--lav:#c6b4ff;--pale:#d9c9ff;
@@ -56,13 +70,13 @@ body{margin:0;color:var(--fg);font:300 16px/1.65 var(--d);-webkit-font-smoothing
   background:radial-gradient(90vw 900px at 100% 0,rgba(91,46,166,.55),transparent 70%) no-repeat,
     radial-gradient(70vw 900px at 0 56%,rgba(58,42,143,.4),transparent 70%) no-repeat,
     radial-gradient(90vw 800px at 60% 100%,rgba(122,63,158,.42),transparent 70%) no-repeat var(--bg)}
-html[lang=fr] [lang=en],html[lang=en] [lang=fr],.ht,[data-tax=ht] .ttc{display:none!important}
+.ht,[data-tax=ht] .ttc{display:none!important}
 [data-tax=ht] .ht{display:inline!important}
 a{color:inherit}
 ::selection{background:var(--violet);color:var(--bg)}
 :focus-visible{outline:2px solid var(--violet);outline-offset:3px}
-/* without script the two switches cannot work and nothing is measured */
-html:not(.js) :is(.seg,.note,.bl){display:none}
+/* without script the TTC / HT switch cannot work and nothing is measured */
+html:not(.js) :is([data-k=tax],.note,.bl){display:none}
 h1,h2,h3,p,ul,ol{margin:0}
 ul,ol{padding:0;list-style:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -99,13 +113,16 @@ header{position:sticky;top:16px;z-index:9;margin-top:16px}
 .nav nav a{text-decoration:none;font-size:13px;font-weight:500;color:var(--muted);padding:8px 14px;border-radius:999px}
 .nav nav a:hover,.nav nav a[aria-current]{color:var(--fg);background:var(--glass-2)}
 
-/* segment (FR|EN, TTC|HT): the pill is the one moving part */
+/* segment (FR|EN are links to the other page, TTC|HT buttons): the pill is the one moving part */
 .seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:999px;background:var(--glass);border:1px solid var(--edge)}
 .seg::before{content:"";position:absolute;inset:3px 50% 3px 3px;border-radius:999px;background:var(--fg)}
-html[lang=en] [data-k=lang]::before,[data-tax=ht] [data-k=tax]::before{transform:translateX(100%)}
-.seg button{position:relative;min-width:44px;height:38px;padding:0 14px;border:0;border-radius:999px;background:none;cursor:pointer;
+{{||[data-k=lang]::before,}}[data-tax=ht] [data-k=tax]::before{transform:translateX(100%)}
+/* leaving for the other language: the pill is already on its way when the page changes */
+.seg.go::before{transform:translateX({{100%||0}})}
+.seg :is(a,button){position:relative;display:grid;place-items:center;min-width:44px;height:38px;padding:0 14px;border:0;border-radius:999px;background:none;cursor:pointer;text-decoration:none;
   font:700 11px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.seg [aria-pressed=true]{color:var(--bg)}
+.seg :is([aria-pressed=true],[aria-current]),.go a{color:var(--bg)}
+.go [aria-current]{color:var(--muted)}
 
 /* buttons: solid mist leads, glass follows. --k is the colour knocked out of the icon */
 .btn{--k:var(--bg);position:relative;display:inline-flex;align-items:center;gap:.7em;min-height:58px;padding:0 30px;border-radius:999px;cursor:pointer;
@@ -142,7 +159,7 @@ h1{grid-area:2/1;font-size:clamp(2.6rem,14.2vw,9rem);line-height:.9;padding-top:
 .sp{display:inline-block;width:.3em;height:.3em;margin-left:.07em}
 .s1{background:var(--lime);clip-path:var(--bolt)}
 .s2{background:var(--pink);clip-path:var(--star)}
-.s3{width:.44em;height:.4em;background:url("/logo.svg") center/contain no-repeat}
+.s3{width:.44em;height:.4em;background:url("/img/logo-offres.svg") center/contain no-repeat}
 .sub{margin-top:26px;max-width:40ch;font-size:1.14rem;color:var(--pale)}
 .low{display:flex;flex-wrap:wrap;gap:22px 26px;align-items:center;justify-content:space-between;margin-top:clamp(34px,5vw,64px);padding-top:26px;border-top:1px solid var(--edge-2)}
 .cta{display:flex;flex-wrap:wrap;gap:14px}
@@ -177,7 +194,7 @@ h1{grid-area:2/1;font-size:clamp(2.6rem,14.2vw,9rem);line-height:.9;padding-top:
 /* the score takes the sparks' lime-to-yellow, the weight the hero's lavender */
 .band h2 i:first-child{background:linear-gradient(100deg,var(--lime) 20%,var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
 .band h2 i+i{color:var(--lav)}
-/* the gauge's card is a layer of its own under the dial: it can tremble before the hit while the dial stays still */
+/* the gauge's card is a layer of its own under the dial: it can tremble while the dial stays still */
 .dialbox{position:relative;padding:26px 26px 18px}
 .dialbox .card{position:absolute;inset:0;background:linear-gradient(150deg,rgba(255,255,255,.06),transparent 50%),linear-gradient(150deg,#6b56a6,#4f3e86 50%,#2c2153)}
 /* light on the rim of both cards: a 2px masked ring, and inside it a square of the fire's colours (violet, pink, cream,
@@ -246,12 +263,6 @@ text.num{font:700 64px var(--d);fill:var(--fg);stroke:#fff;stroke-width:1.4px;st
 .badge{position:absolute;top:28px;right:24px;padding:5px 12px;border-radius:999px;background:var(--lime);color:var(--bg);font-weight:700;letter-spacing:.1em}
 .price{display:flex;align-items:baseline;margin:.08em 0 0 -.04em;font-size:clamp(7.6rem,17.5vw,15.5rem);letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
 .price .cur{font-size:.3em;font-weight:500;letter-spacing:0;margin:0 .12em;align-self:start;padding-top:.5em;color:var(--lav)}
-.tx::after{content:"TTC"}
-[data-tax=ht] .tx::after,.xt::after{content:"HT"}
-[data-tax=ht] .xt::after{content:"TTC"}
-[lang=en] .tx::after{content:"incl. VAT"}
-[lang=en][data-tax=ht] .tx::after,[lang=en] .xt::after{content:"excl. VAT"}
-[lang=en][data-tax=ht] .xt::after{content:"incl. VAT"}
 .alt{display:block;margin-top:14px}
 .plan .alt{color:var(--pale)}
 .tag{margin-top:18px;font-size:1.14rem;min-height:3.3em;max-width:30ch}
@@ -333,13 +344,15 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   html{scroll-behavior:smooth}
   /* segment: indicator slides, labels swap colour with it; prices just change */
   .seg::before{transition:transform .16s var(--e)}
-  .seg button{transition:color .13s}
+  .seg :is(a,button){transition:color .13s}
   /* hero: each glyph lands upside down, grows, then flips upright; a spark pops to close the line */
   .ln b{animation:flip .52s calc(var(--l,0)*.15s + var(--i,0)*.03s) backwards}
   .ln+.ln{--l:1}.ln+.ln+.ln{--l:2}
   .ln :nth-child(2){--i:1}.ln :nth-child(3){--i:2}.ln :nth-child(4){--i:3}.ln :nth-child(5){--i:4}.ln :nth-child(6){--i:5}.ln :nth-child(7){--i:6}.ln :nth-child(8){--i:7}
   .ln :nth-child(9){--i:8}.ln :nth-child(10){--i:9}.ln :nth-child(11){--i:10}.ln :nth-child(12){--i:11}.ln :nth-child(13){--i:12}.ln :nth-child(14){--i:13}.ln :nth-child(15){--i:14}
   .ln .sp{animation:pop .23s ease-out calc(var(--l,0)*.15s + var(--i,0)*.03s + .42s) backwards}
+  /* off screen the hero is switched off, so the headline lands again each time it comes back (and on a click) */
+  .off .ln *{animation:none}
   @keyframes flip{0%{opacity:0;transform:translateY(.3em) rotateX(180deg) scale(.2);animation-timing-function:cubic-bezier(.16,1,.3,1)}
     1%{opacity:1}55%{transform:rotateX(180deg) scale(1);animation-timing-function:cubic-bezier(.5,0,.3,1.3)}100%{transform:none}}
   @keyframes pop{0%{transform:scale(0) rotate(-50deg)}70%{transform:scale(1.14)}}
@@ -348,14 +361,19 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   @keyframes live{50%{transform:scale(1.4);opacity:0}}
   /* gauge: driven frame by frame by script, so the needle, the arc and every 100 move together */
   .js .dialbox{cursor:pointer}
-  /* a click replays the scroll fill-in as a short timed one */
-  .rv.again{animation:refill .7s var(--e) calc(var(--c,0)*90ms) backwards;animation-timeline:auto}
   /* above 75 the rim lights up and a soft bleed builds outside the card (opacity from --f); both flare on the hit */
   .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:min(1,calc(.8*var(--f,0)));
     box-shadow:0 0 44px rgb(247 105 173/.3),0 0 110px rgb(var(--vr)/.3)}
   .hit .card::after{animation:hit 1.3s ease-out}
-  /* the tremor lets go on the hit */
-  .hit .card{transition:transform .2s var(--e)}
+  /* the card's frame trembles: it builds from 90 to the hit, eases, then shivers for as long as the needle rests at 100.
+     Script only sets .shake (from 90, gone off screen); the motion is two transform animations on the card's own layer */
+  .shake .card{animation:build .46s linear,shiver .62s linear .46s infinite}
+  @keyframes build{8%{transform:translate(.5px,-.4px)}16%{transform:translate(-.9px,.6px) rotate(.06deg)}24%{transform:translate(1.3px,.8px) rotate(-.1deg)}
+    32%{transform:translate(-1.8px,-1.1px) rotate(.15deg)}40%{transform:translate(2.4px,-1.3px) rotate(-.2deg)}48%{transform:translate(-3px,1.6px) rotate(.26deg)}
+    56%{transform:translate(3.6px,1.9px) rotate(-.32deg)}64%{transform:translate(-4.2px,-2.1px) rotate(.38deg)}72%{transform:translate(3.2px,-1.6px) rotate(-.26deg)}
+    80%{transform:translate(-2.3px,1.2px) rotate(.18deg)}90%{transform:translate(1.6px,.8px) rotate(-.12deg)}}
+  @keyframes shiver{12%{transform:translate(1.2px,-.7px) rotate(-.08deg)}25%{transform:translate(-1px,.9px) rotate(.1deg)}38%{transform:translate(1.3px,.6px) rotate(-.06deg)}
+    50%{transform:translate(-1.2px,-.9px) rotate(.09deg)}62%{transform:translate(.9px,-1px) rotate(-.1deg)}75%{transform:translate(-1.3px,.7px) rotate(.07deg)}88%{transform:translate(1px,.9px) rotate(-.09deg)}}
   @keyframes hit{0%{opacity:1;box-shadow:0 0 70px rgb(255 230 210/.6),0 0 150px rgb(247 105 173/.6)}}
   .num{transform-box:fill-box;transform-origin:50% 60%}
   .v{display:inline-block;transform-origin:0 70%;will-change:scale}
@@ -387,7 +405,6 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   @keyframes swap{0%{transform:translateY(40%);filter:blur(4px);opacity:0}}
   /* scroll: ghost glass rises and fills in, left to right, tied to the scroll */
   @keyframes fill{0%{opacity:.26;transform:translateY(44px)}}
-  @keyframes refill{0%{opacity:.26;transform:translateY(44px)}}
   @supports (animation-timeline:view()){
     .rv{animation:fill linear;animation-timeline:view();animation-range:entry 0% cover calc(24% + var(--c,0)*6%)}
   }
@@ -412,14 +429,14 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
 <body>
 <header class="shell">
   <div class="nav glass">
-    <a class="brand" href="/" aria-label="Sharpunk"><img src="/logo.svg" alt="" width="30" height="27"><span>Sharpunk</span></a>
+    <a class="brand" href="/" aria-label="Sharpunk"><img src="/img/logo-offres.svg" alt="" width="30" height="27"><span>Sharpunk</span></a>
     <nav aria-label="Sharpunk">
       <a href="/web/" aria-current="true">Web</a>
       <a href="/games/"><span lang="fr">Jeux</span><span lang="en">Games</span></a>
     </nav>
     <div class="seg" role="group" aria-label="Langue / Language" data-k="lang">
-      <button data-v="fr">FR</button>
-      <button data-v="en">EN</button>
+      <a href="/web/offres/" hreflang="fr"{{ aria-current="page"||}}>FR</a>
+      <a href="/web/offers/" hreflang="en"{{|| aria-current="page"}}>EN</a>
     </div>
   </div>
 </header>
@@ -447,7 +464,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   <section class="shell why" aria-labelledby="h-why">
     <div class="head"><h2 id="h-why"><span lang="fr">Pourquoi c'est différent</span><span lang="en">Why it's different</span></h2></div>
     <ul class="cells glass rim">
-      <li><div class="rv"><p class="mono">&lt; 1 sec</p>
+      <li><div class="rv"><p class="mono">&lt; 1 s</p>
         <h3><span lang="fr">Instantané.</span><span lang="en">Instant.</span></h3>
         <p><span lang="fr">Votre page s'ouvre en un éclair, même en 4G dans le métro. Les visiteurs ne partent pas avant de vous avoir vu.</span><span lang="en">Your page opens in a flash, even on a patchy phone signal. Visitors don't leave before they've seen you.</span></p></div></li>
       <li style="--c:1"><div class="rv"><p class="mono">100 / 100</p>
@@ -529,7 +546,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
       <article class="plan glass rim rv">
         <h3>Mini</h3>
         <p class="price big"><span class="cur" lang="en">€</span><span class="ttc">250</span><span class="ht">208</span><span class="cur" lang="fr">€</span></p>
-        <span class="mono alt"><span class="tx"></span> &middot; <span lang="fr">soit </span><span lang="en">i.e. €</span><span class="ttc">208</span><span class="ht">250</span><span lang="fr">&nbsp;€</span> <span class="xt"></span></span>
+        <span class="mono alt"><span class="ttc">{{TTC &middot; soit 208&nbsp;€ HT||incl. VAT &middot; i.e. €208 excl. VAT}}</span><span class="ht">{{HT &middot; soit 250&nbsp;€ TTC||excl. VAT &middot; i.e. €250 incl. VAT}}</span></span>
         <p class="tag" lang="fr">L'essentiel, bien fait. Un site sur mesure pour exister en ligne.</p>
         <p class="tag" lang="en">The essentials, done right. A custom site to get you online.</p>
         <ul class="ck">
@@ -546,7 +563,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
         <span class="badge mono"><span lang="fr">Le plus choisi</span><span lang="en">Most popular</span></span>
         <h3>Standard</h3>
         <p class="price big"><span class="cur" lang="en">€</span><span class="ttc">350</span><span class="ht">292</span><span class="cur" lang="fr">€</span></p>
-        <span class="mono alt"><span class="tx"></span> &middot; <span lang="fr">soit </span><span lang="en">i.e. €</span><span class="ttc">292</span><span class="ht">350</span><span lang="fr">&nbsp;€</span> <span class="xt"></span></span>
+        <span class="mono alt"><span class="ttc">{{TTC &middot; soit 292&nbsp;€ HT||incl. VAT &middot; i.e. €292 excl. VAT}}</span><span class="ht">{{HT &middot; soit 350&nbsp;€ TTC||excl. VAT &middot; i.e. €350 incl. VAT}}</span></span>
         <p class="tag" lang="fr">Pour aller plus loin&nbsp;: vos données, vos réseaux, vos outils.</p>
         <p class="tag" lang="en">Go further: your data, your socials, your tools.</p>
         <ul class="ck">
@@ -561,7 +578,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
       </article>
     </div>
     <div class="extras">
-      <div><h3><span lang="fr">En option</span><span lang="en">Extras</span></h3><p class="mono alt"><span lang="fr">Prix</span><span lang="en">Prices</span> <span class="tx"></span></p></div>
+      <div><h3><span lang="fr">En option</span><span lang="en">Extras</span></h3><p class="mono alt">{{Prix||Prices}} <span class="ttc">{{TTC||incl. VAT}}</span><span class="ht">{{HT||excl. VAT}}</span></p></div>
       <ul>
         <li><span><span lang="fr">Page supplémentaire</span><span lang="en">Extra page</span></span><b><span lang="en">€</span><span class="ttc">150</span><span class="ht">125</span><span lang="fr">&nbsp;€</span></b></li>
         <li><span><span lang="fr">Rédaction des textes</span><span lang="en">Copywriting</span></span><b><span lang="en">€</span><span class="ttc">50</span><span class="ht">42</span><span lang="fr">&nbsp;€</span></b></li>
@@ -610,7 +627,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
 
 <footer class="shell">
   <div class="glass mono">
-    <a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="27"> Sharpunk</a>
+    <a class="brand" href="/"><img src="/img/logo-offres.svg" alt="" width="30" height="27"> Sharpunk</a>
     <button class="mailcopy" data-mail="sharpunk.soft@gmail.com" aria-live="polite">sharpunk.soft@gmail.com</button>
   </div>
 </footer>
@@ -618,28 +635,26 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
 <script>
 (function(){
   const H=document.documentElement,q=s=>document.querySelectorAll(s),
-    still=matchMedia('(prefers-reduced-motion:reduce)').matches,
-    M=document.querySelector('meta[name=description]'),
-    T={fr:[document.title,M.content],en:['Fixed-price websites: €250 or €350 - Sharpunk','Your custom website, lightning fast, at a fixed price: €250 or €350. Free hosting, no subscription, nothing to update, 100/100 on Google\'s own tests.']};
+    still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   let ms;
 
-  /* the two segments: language (remembered) and TTC / HT. Also (re)writes the measured load time and its comparison to a blink. */
-  const sync=()=>{
-    q('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==(b.parentNode.dataset.k=='lang'?H.lang:H.dataset.tax||'ttc')));
-    document.title=T[H.lang][0];M.content=T[H.lang][1];
+  /* TTC / HT. Also (re)writes the measured load time and its comparison to a blink. */
+  const tax=q('[data-k=tax] button'),sync=()=>{
+    tax.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==(H.dataset.tax||'ttc')));
     if(!ms)return;
-    const fr=H.lang=='fr',dec=n=>n.toFixed(1).replace('.',fr?',':'.'),top=Math.max(ms,150);
+    const dec=n=>n.toFixed(1).replace('.','{{,||.}}'),top=Math.max(ms,150);
     q('.ms').forEach(m=>{m.textContent=ms<1000?ms+' ms':dec(ms/1000)+' s';m.classList.add('new')});
     /* the same figure against a blink (150 ms), bars on a common scale */
     q('.bars i').forEach((b,i)=>b.style.setProperty('--s',(i?150:ms)/top));
-    q('.cmpl')[0].textContent=ms<150?fr?'Plus rapide qu\'un clignement d\'œil.':'Faster than a blink.':'≈ '+dec(ms/150)+(fr?' clignements':' blinks');
+    q('.cmpl')[0].textContent=ms<150?'{{Plus rapide qu\'un clignement d\'œil.||Faster than a blink.}}':'≈ '+dec(ms/150)+'{{ clignements|| blinks}}';
   };
-  q('.seg button').forEach(b=>b.onclick=()=>{
-    if(b.parentNode.dataset.k=='lang'){H.lang=b.dataset.v;try{localStorage.setItem('lang',H.lang)}catch(e){}}
-    else H.dataset.tax=b.dataset.v;
-    sync();
-  });
+  tax.forEach(b=>b.onclick=()=>{H.dataset.tax=b.dataset.v;sync()});
   sync();
+  /* FR | EN: the other language is another page. The choice is remembered, and the pill leaves before the page does
+     (put back if this page returns from the back/forward cache) */
+  const seg=q('[data-k=lang]')[0];
+  seg.querySelector('a:not([aria-current])').onclick=()=>{try{localStorage.lang='{{en||fr}}'}catch(e){}seg.classList.add('go')};
+  addEventListener('pageshow',()=>seg.classList.remove('go'));
 
   /* click-to-copy address, with a fallback where the clipboard API is refused */
   q('[data-mail]').forEach(b=>{
@@ -648,7 +663,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
       try{await navigator.clipboard.writeText(a)}
       catch(e){const x=document.createElement('textarea');x.value=a;x.style.cssText='position:fixed;top:-99px;opacity:0';
         document.body.appendChild(x);x.select();try{document.execCommand('copy')}finally{x.remove()}}
-      b.dataset.copied='';if(plain)b.textContent=H.lang=='fr'?'Copié':'Copied';
+      b.dataset.copied='';if(plain)b.textContent='{{Copié||Copied}}';
       clearTimeout(t);t=setTimeout(()=>{delete b.dataset.copied;if(plain)b.textContent=a},2200);
     };
   });
@@ -656,24 +671,23 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   /* the gauge sweeps each time it scrolls into view and re-arms when it leaves.
      One value drives the needle, the arc, the big figure and the four scores, so they all read what the needle reads. */
   const g=document.querySelector('.gauge'),$=s=>g.querySelector(s),fil=$('.fil'),tp=$('.tp'),nd=$('.nd'),dial=$('.dial'),
-    box=$('.dialbox'),card=$('.card'),cells=$('.inst'),vs=[...g.querySelectorAll('.v')],nums=[$('.num'),...vs],heat=[$('.ng'),...vs];
+    box=$('.dialbox'),cells=$('.inst'),vs=[...g.querySelectorAll('.v')],nums=[$('.num'),...vs],heat=[$('.ng'),...vs];
   /* state: the value shown, the frame clock, winding down (dn), past the hit (hot), the figures' scale, the light's level,
      and what a wind-down starts from */
-  let cur=100,raf,now=0,shown=-1,dn=0,hot=0,sc=1,lf=0,cur0=1,f0,s0,h0;
+  let cur=100,raf,shown=-1,dn=0,hot=0,sc=1,lf=0,cur0=1,f0,s0,h0;
   /* colour follows the value, white to pink. Above 75 the arc's end and the card's rim catch light, heat rises off the
-     figures, they swell and the needle trembles; from 95 the card itself trembles. On 100 all of it lets go at once:
-     the light flares, the figures thump, then everything settles into a loop that CSS runs alone */
+     figures, they swell and the needle trembles; from 90 the card's frame trembles too (.shake, see the CSS). On 100 the light
+     flares and the figures thump, then everything settles into a loop that CSS runs alone, the card still shivering */
   const W=[236,232,251],P=[247,105,173],col=c=>'rgb('+W.map((w,j)=>Math.round(w+(P[j]-w)*c/100))+')',
     lim=(v,a,b)=>Math.max(a,Math.min(b,v));
   /* --f carries the light on the arc's end and the rim, --w the heat on the figures */
   const ignite=(f,w=f)=>{f=f<.01?0:f;lf=f;g.style.setProperty('--f',f.toFixed(3));g.style.setProperty('--w',w.toFixed(3));g.classList.toggle('burn',f>0)};
   const set=v=>{cur=v;const c=lim(v,0,100),r=Math.round(c),k=lim((c-75)/25,0,1),rise=!dn&&!hot,cl=col(c),
       /* the arc's leading cap: hidden behind the start at 0, level with the needle from the middle of the dial on */
-      lead=c-13.33*(1-c/100)**4,q=rise?lim((c-95)/5,0,1)**2:0;
+      lead=c-13.33*(1-c/100)**4;
     fil.style.strokeDashoffset=100-lead;fil.style.opacity=c>0?1:0;dial.style.setProperty('--r',1.8*c+'deg');tp.style.opacity=lim((c-90)/8,0,1);
     nd.style.transform='rotate('+(-90+1.8*v+(rise&&c>75&&c<99.5?(Math.random()-.5)*5*k:0))+'deg)';
-    /* the card's tremor: three slow sines, building; transform only, on the card's own layer */
-    card.style.transform=q?'translate('+(2*q*Math.sin(now/8)).toFixed(2)+'px,'+(1.5*q*Math.sin(now/6.3+1)).toFixed(2)+'px) rotate('+(.25*q*Math.sin(now/9.7+2)).toFixed(3)+'deg)':'';
+    box.classList.toggle('shake',!dn&&c>=90);
     if(!hot)sc=dn?1+(s0-1)*c/cur0:1+.1*k;
     nums.forEach((e,i)=>{if(!hot)e.style.scale=sc;if(i)e.style.color=cl;else e.style.fill=cl});
     /* winding down, every light fades from exactly where the click found it (each figure was at its own point of the pulse) */
@@ -681,7 +695,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
     else if(rise)ignite(k);
     if(r!==shown){shown=r;nums.forEach(e=>{e.textContent=r;e.dataset.v=r})}};
   const calm=()=>[box,cells].forEach(e=>e.classList.remove('hit')),
-    flare=()=>{[box,cells].forEach(e=>{e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')});nums.forEach(e=>e.style.scale='');sc=1;card.style.transform=''},
+    flare=()=>{[box,cells].forEach(e=>{e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')});nums.forEach(e=>e.style.scale='');sc=1},
     rest=()=>{cancelAnimationFrame(raf);dn=hot=0;heat.forEach(e=>e.style.removeProperty('--w'))};
   /* up: a long ease out that lingers in the last quarter (the build-up), a small kick past 100, settle */
   const up=t=>t<.85?102.2*(1-(1-t/.85)**3):102.2-2.2*(1-Math.cos(Math.PI*(t-.85)/.15))/2;
@@ -689,7 +703,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
      kicks past and comes back; the light then eases to its looping level over 2.4 s (script stops there; the loop is pure CSS,
      and starts from that same level) */
   const sweep=wait=>{rest();calm();let t0,th;
-    const f=t=>{now=t;t0=t0||t;const p=(t-t0-wait)/1800;
+    const f=t=>{t0=t0||t;const p=(t-t0-wait)/1800;
       if(p>=0)set(up(Math.min(1,p)));
       if(!hot&&cur>=99.5){hot=1;th=t;flare()}
       if(hot){const e=(1-Math.min(1,(t-th)/2400))**3;ignite(.85+.45*e,.75+.5*e)}
@@ -709,25 +723,23 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
        The lights' current levels are read before the CSS loop is switched off, and written inline in the same frame */
     function play(){cancelAnimationFrame(raf);g.classList.add('run');
       h0=heat.map(e=>+getComputedStyle(e).getPropertyValue('--w'));cur0=Math.min(100,cur)||1;f0=lf;s0=sc;dn=1;hot=0;set(cur0);calm();
-      let t0;const dur=Math.max(200,4*cur0),f=t=>{now=t;t0=t0||t;const p=Math.min(1,(t-t0)/dur);
+      let t0;const dur=Math.max(200,4*cur0),f=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/dur);
         set(cur0*(1+Math.cos(Math.PI*p))/2);p<1?raf=requestAnimationFrame(f):sweep(80)};
       raf=requestAnimationFrame(f)}
-    /* a click anywhere in the hero, the proof band or the offers (not on a link or a button) replays that part's animations:
-       the hero letters flip again, the gauge winds back and sweeps, the offer cards fill in again */
-    const io=!CSS.supports('animation-timeline:view()');
-    q('.hero,.gauge,#offres').forEach(sec=>{sec.addEventListener('click',ev=>{
+    /* the hero's headline lands again each time it scrolls back into view (switched off once fully off screen) */
+    const hero=q('.hero')[0];
+    new IntersectionObserver(e=>hero.classList.toggle('off',!e[0].isIntersecting)).observe(hero);
+    /* a click in the hero or the proof band (not on a link or a button) replays it: the letters flip again, the gauge winds
+       back and sweeps */
+    hero.onclick=g.onclick=function(ev){
       if(ev.target.closest('a,button'))return;
-      if(sec===g)return play();
-      sec.querySelectorAll('.ln b,.ln .sp').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});
-      sec.querySelectorAll('.rv').forEach(e=>{
-        if(io){e.classList.remove('in');void e.offsetWidth;e.classList.add('in');return}
-        e.classList.remove('again');void e.offsetWidth;e.classList.add('again');
-        e.addEventListener('animationend',()=>e.classList.remove('again'),{once:true})});
-    })});
-    /* browsers without scroll-driven animations get the same fill-in once, on entry */
-    if(io){
+      if(this===g)return play();
+      hero.classList.add('off');void hero.offsetWidth;hero.classList.remove('off')};
+    /* browsers without scroll-driven animations get the same fill-in on entry, re-armed once the block is fully off screen */
+    if(!CSS.supports('animation-timeline:view()')){
       H.classList.add('io');
-      const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.15});
+      const o=new IntersectionObserver(es=>es.forEach(e=>{
+        if(!e.isIntersecting)e.target.classList.remove('in');else if(e.intersectionRatio>=.15)e.target.classList.add('in')}),{threshold:[0,.15]});
       q('.rv').forEach(e=>o.observe(e));
     }
   }
