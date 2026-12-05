@@ -8,7 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/site.css?v=2">
+  <script>try{localStorage.motion==="off"&&document.documentElement.classList.add("still")}catch(e){}</script>
+  <link rel="stylesheet" href="/site.css?v=3">
   <style>
     /* ============================================================
        SHARPUNK - home
@@ -602,8 +603,10 @@
         <a href="/web/">Web</a>
         <a href="/games/">Games</a>
       </nav>
+      <button class="still-btn" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5.5 3.5v9M10.5 3.5v9"/><path class="i-play" d="M5 3.2v9.6L12.8 8z"/></svg></button>
     </div>
   </header>
+  <script>(function(){var H=document.documentElement,b=document.querySelector(".still-btn");b.setAttribute("aria-pressed",H.classList.contains("still"));b.onclick=function(){var s=H.classList.toggle("still");b.setAttribute("aria-pressed",s);try{localStorage.motion=s?"off":"on"}catch(e){}document.querySelectorAll("video").forEach(function(v){s?v.pause():v.autoplay&&v.play().catch(function(){})});dispatchEvent(new Event("stillchange"))}})()</script>
 
   <main>
     <!-- SCREEN ONE -->
@@ -691,7 +694,7 @@
   <script>
     (function () {
       const docEl = document.documentElement;
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduce = (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still'));
 
       /* ---- pin the screen height ----
          100dvh changes while the mobile URL bar animates, which would move
@@ -1158,7 +1161,7 @@
   
     })();
   </script>
-  <script src="/field-home.js" defer></script>
+  <script src="/field-home.js?v=2" defer></script>
   <script>
     /* variant A: the headline lands again each time the hero comes back */
     (function () {

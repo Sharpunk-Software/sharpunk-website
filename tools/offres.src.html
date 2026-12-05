@@ -41,6 +41,7 @@
 /* A first visit (nothing remembered) to the page in the wrong language for this browser goes once to the other page.
    Never for a crawler or a test tool: each URL must stay readable as it is. The choice is remembered first, so it cannot repeat */
 (function(n){document.documentElement.className='js';
+try{localStorage.motion==='off'&&document.documentElement.classList.add('still')}catch(e){}
 try{if(!localStorage.lang&&!n.webdriver&&!/bot|crawl|spider|slurp|lighthouse|headless/i.test(n.userAgent)&&/^fr/i.test((n.languages||[])[0]||n.language||'{{fr||en}}')=={{false||true}}){
 localStorage.lang='{{en||fr}}';location.replace('/web/{{offers||offres}}/'+location.hash)}}catch(e){}})(navigator)
 </script>
@@ -112,6 +113,16 @@ header{position:sticky;top:16px;z-index:9;margin-top:16px}
 .nav nav{display:flex;gap:8px;margin-right:8px}
 .nav nav a{text-decoration:none;font-size:13px;font-weight:500;color:var(--muted);padding:8px 14px;border-radius:999px}
 .nav nav a:hover,.nav nav a[aria-current]{color:var(--fg);background:var(--glass-2)}
+
+/* motion toggle, top right; html.still stops every animation and transition at its end state */
+.still-btn{flex:none;width:36px;height:36px;margin-left:8px;padding:0;display:grid;place-items:center;border-radius:999px;border:1px solid var(--edge);
+  background:var(--glass);color:var(--muted);cursor:pointer}
+.still-btn:hover,.still-btn:focus-visible{color:var(--fg);background:var(--glass-2)}
+.still-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.still-btn .i-play,.still .still-btn .i-pause{display:none}
+.still .still-btn .i-play{display:block;fill:currentColor;stroke-width:1.4;stroke-linejoin:round}
+html.still *,html.still *::before,html.still *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;
+  transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
 
 /* segment (FR|EN are links to the other page, TTC|HT buttons): the pill is the one moving part */
 .seg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:999px;background:var(--glass);border:1px solid var(--edge)}
@@ -467,6 +478,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
       <a href="/web/offres/" hreflang="fr"{{ aria-current="page"||}}>FR</a>
       <a href="/web/offers/" hreflang="en"{{|| aria-current="page"}}>EN</a>
     </div>
+    <button class="still-btn" type="button" aria-pressed="false" aria-label="{{Mettre les animations en pause||Pause animations}}" title="{{Mettre les animations en pause||Pause animations}}"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5.5 3.5v9M10.5 3.5v9"/><path class="i-play" d="M5 3.2v9.6L12.8 8z"/></svg></button>
   </div>
 </header>
 
@@ -665,7 +677,9 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
 <script>
 (function(){
   const H=document.documentElement,q=s=>document.querySelectorAll(s),
-    still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    still=matchMedia('(prefers-reduced-motion:reduce)').matches||H.classList.contains('still');
+  const sb=document.querySelector('.still-btn');sb.setAttribute('aria-pressed',H.classList.contains('still'));
+  sb.onclick=()=>{const s=H.classList.toggle('still');sb.setAttribute('aria-pressed',s);try{localStorage.motion=s?'off':'on'}catch(e){}};
   let ms;
 
   /* TTC / HT. Also (re)writes the measured load time and its comparison to a blink. */
