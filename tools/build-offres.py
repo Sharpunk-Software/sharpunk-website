@@ -8,12 +8,12 @@ Run:  python3 tools/build-offres.py        (needs: pip install fonttools brotli)
 One source, two pages: an element carrying lang="fr" / lang="en" is kept only in its page, and
 {{French||English}} picks a side anywhere. The build then expands the hero glyphs, strips comments
 and indentation, subsets the fonts, and writes each page's real weight into it: {{KB}} is everything
-the page loads (the HTML, both fonts, the logo, the icon: the bytes on disk of every file it requests,
-uncompressed), and {{WAFFLE}} a 3 000 KB phone photo as squares of that weight, in {{WC}} / {{WM}}
+the page loads (the HTML, both fonts, the logo, the icon: the bytes a visitor downloads for every file it requests,
+as the server sends them, headers included), and {{WAFFLE}} a 3 000 KB phone photo as squares of that weight, in {{WC}} / {{WM}}
 columns so the rows are full. The figures the pages quote about themselves are true by construction.
 Fails if a page states a weight it does not have, or if the total reaches 100 KB.
 """
-import hashlib, html, io, math, pathlib, re
+import hashlib, html, io, math, pathlib, re, zlib
 
 try:
     from fontTools import subset
@@ -161,6 +161,15 @@ for key, (full, cut) in FONTS.items():
     h = hashlib.sha1(buf.getvalue()).hexdigest()[:6]     # the fonts are cached for a year: a new subset gets a new URL
     pages = {lang: s.replace('{{%s}}' % key, h) for lang, s in pages.items()}
 
+HEADERS = 200
+
+def deflated(b):
+    c = zlib.compressobj(6, zlib.DEFLATED, 31)          # gzip at level 6, what Apache's mod_deflate sends
+    return len(c.compress(b) + c.flush())
+
+def sent(f):
+    return deflated(f.read_bytes()) if f.suffix in ('.svg', '.css', '.js', '.html') else f.stat().st_size
+
 def squares(kb):
     """A 3 000 KB photo as squares of kb, and their columns on a wide screen and on a phone. Rows must be full, so a
     count that will not divide (a prime, say) takes one more square: the picture never understates the photo."""
@@ -175,7 +184,10 @@ def squares(kb):
 for lang, s in pages.items():
     # every file the page requests: local urls in src, href (icon, preload) and url()
     files = sorted(set(re.findall(r'(?:src=|href=|url\()"?/([\w./-]+\.(?:woff2|svg|webp|png|jpg|js|css))', s)))
-    other = sum((root / f).stat().st_size for f in files)
+    # what a visitor actually downloads: text files as the server sends them (DEFLATE on html and svg, per .htaccess),
+    # woff2/images as they are, plus each response's HTTP headers (~200 bytes, measured on sharpunk.com 2026-12-05).
+    # Same basis as Lighthouse's "total byte weight".
+    other = sum(sent(root / f) for f in files) + HEADERS * (len(files) + 1)
 
     def stamp(kb):
         """The page with its weight written in: the figure, and a 3 000 KB photo as squares of that weight."""
@@ -184,7 +196,7 @@ for lang, s in pages.items():
                  .replace('{{WAFFLE}}', '<i class="me"></i>' + '<i></i>' * (n - 1))
                  .replace('{{WC}}', str(wide)).replace('{{WM}}', str(phone)))
 
-    size = lambda kb: math.ceil((len(stamp(kb).encode()) + other) / 1024)
+    size = lambda kb: math.ceil((deflated(stamp(kb).encode()) + other) / 1024)
     kb = 80
     for _ in range(8):                         # the waffle's own markup counts in the weight it draws
         if size(kb) == kb:
@@ -196,5 +208,5 @@ for lang, s in pages.items():
     assert kb < 100, 'the page and its files weigh %d KB, the cap is 100 KB' % kb
     (root / PAGES[lang]).parent.mkdir(exist_ok=True)
     (root / PAGES[lang]).write_text(out)
-    print('%s: %d KB = %d bytes of HTML' % (PAGES[lang], kb, len(out.encode())),
-          *('+ %d %s' % ((root / f).stat().st_size, f) for f in files), '| waffle %d in %d / %d columns' % squares(kb))
+    print('%s: %d KB sent = %d bytes of HTML deflated' % (PAGES[lang], kb, deflated(out.encode())),
+          *('+ %d %s' % (sent(root / f), f) for f in files), '+ headers', '| waffle %d in %d / %d columns' % squares(kb))
