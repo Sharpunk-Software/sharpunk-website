@@ -383,6 +383,15 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   .shake .nw{animation:wig .62s steps(1,end) .46s infinite}
   @keyframes wig{0%{rotate:3deg}12%{rotate:-2.2deg}25%{rotate:3.6deg}37%{rotate:-1.4deg}50%{rotate:2.6deg}62%{rotate:-2.8deg}75%{rotate:3.2deg}87%{rotate:-1deg}}
   @keyframes ripple{0%{opacity:0;transform:scale(.96)}15%{opacity:1}100%{opacity:0;transform:scale(1.2,1.32)}}
+  /* on a phone the card fills the width: same three ripples, but thinner, softer and closer; the shake and the aura at half strength */
+  @media (max-width:700px){
+    .rip{inset:-10px;border-radius:34px;border-width:22px;opacity:0}
+    @keyframes ripple{0%{opacity:0;transform:scale(.98)}15%{opacity:.6}100%{opacity:0;transform:scale(1.07,1.1)}}
+    .shake{animation:buildm .46s linear,shiverm .62s linear .46s infinite}
+    @keyframes buildm{25%{transform:translate(.6px,.4px)}50%{transform:translate(-1.2px,-.6px) rotate(.08deg)}75%{transform:translate(1px,.5px) rotate(-.06deg)}}
+    @keyframes shiverm{25%{transform:translate(.5px,-.3px)}50%{transform:translate(-.5px,.4px) rotate(.03deg)}75%{transform:translate(.4px,.3px)}}
+    @keyframes lick{0%,100%{transform:none}30%{transform:scale(1.01,1.05) skewX(-1deg)}60%{transform:scale(1.01,1.07) skewX(1deg)}}
+  }
   @keyframes build{8%{transform:translate(.5px,-.4px)}16%{transform:translate(-.9px,.6px) rotate(.06deg)}24%{transform:translate(1.3px,.8px) rotate(-.1deg)}
     32%{transform:translate(-1.8px,-1.1px) rotate(.15deg)}40%{transform:translate(2.4px,-1.3px) rotate(-.2deg)}48%{transform:translate(-3px,1.6px) rotate(.26deg)}
     56%{transform:translate(3.6px,1.9px) rotate(-.32deg)}64%{transform:translate(-4.2px,-2.1px) rotate(.38deg)}72%{transform:translate(3.2px,-1.6px) rotate(-.26deg)}
