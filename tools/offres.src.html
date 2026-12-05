@@ -369,9 +369,13 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
      while rings of light ripple out from its border. Script only sets .shake (from 90, gone off screen); all transform and opacity */
   .shake{animation:build .46s linear,shiver .62s linear .46s infinite}
   .rip{position:absolute;inset:-20px;border-radius:44px;border:44px solid rgb(247 105 173/.26);box-shadow:0 0 40px rgb(247 105 173/.34),inset 0 0 40px rgb(247 105 173/.34);opacity:0;pointer-events:none}
-  .shake .rip{animation:ripple 2.4s linear infinite}
-  .shake .rip:nth-child(2){animation-delay:-.8s;border-color:rgb(255 200 230/.22)}
-  .shake .rip:nth-child(3){animation-delay:-1.6s}
+  .shake .rip{animation:ripple 1.86s linear .46s infinite}
+  .shake .rip:nth-child(2){animation-delay:-.78s;border-color:rgb(255 200 230/.22)}
+  .shake .rip:nth-child(3){animation-delay:-.16s}
+  /* the needle wiggles at 100, on the same beat */
+  .nw{transform-origin:160px 160px}
+  .shake .nw{animation:wig .62s ease-in-out .46s infinite}
+  @keyframes wig{25%{rotate:1.8deg}55%{rotate:-1.1deg}80%{rotate:.9deg}}
   @keyframes ripple{0%{opacity:0;transform:scale(.96)}15%{opacity:1}100%{opacity:0;transform:scale(1.2,1.32)}}
   @keyframes build{8%{transform:translate(.5px,-.4px)}16%{transform:translate(-.9px,.6px) rotate(.06deg)}24%{transform:translate(1.3px,.8px) rotate(-.1deg)}
     32%{transform:translate(-1.8px,-1.1px) rotate(.15deg)}40%{transform:translate(2.4px,-1.3px) rotate(-.2deg)}48%{transform:translate(-3px,1.6px) rotate(.26deg)}
@@ -388,7 +392,10 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   .burn .hit li:nth-child(2) .v{animation-duration:2.3s;animation-delay:2.6s}
   .burn .hit li:nth-child(3) .v{animation-duration:1.7s;animation-delay:2.25s}
   .burn .hit li:nth-child(4) .v{animation-duration:2.1s;animation-delay:2.9s}
-  .burn .hit .ng{animation-duration:2.5s;animation-delay:2.4s}
+  .burn .hit .ng{animation:peak 2.5s ease-in-out 2.4s infinite alternate,lick 1.7s ease-in-out infinite}
+  .ng{transform-origin:50% 84%}
+  @keyframes lick{0%,100%{transform:none}18%{transform:scale(1.02,1.1) skewX(-2deg)}34%{transform:scale(.99,1.03) skewX(1.5deg)}
+    52%{transform:scale(1.03,1.14) skewX(2.5deg) translateY(-2px)}70%{transform:scale(1,1.05) skewX(-1.5deg)}86%{transform:scale(1.02,1.12) skewX(1deg) translateY(-1px)}}
   @keyframes peak{to{--w:1.25}}
   /* the waffle: the page's square lands first, then the photo fills in, column by column */
   .run .waffle i{animation:wfill .35s ease-out calc(.5s + var(--c,0)*.025s) backwards}
@@ -508,7 +515,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
           <path class="fil" pathLength="113.33" d="M59.5 204.7A110 110 0 1 1 270 160"/>
           <path class="tp" d="M53.3 186.6A110 110 0 0 1 50 160"/>
           <text x="8" y="160">0</text><text x="37" y="70.6">20</text><text x="113" y="15.4">40</text><text x="207" y="15.4">60</text><text x="283" y="70.6">80</text><text x="313" y="160">100</text>
-          <path class="nd" fill="#f1eaff" d="M160 76 166 160h-12z"/>
+          <g class="nw"><path class="nd" fill="#f1eaff" d="M160 76 166 160h-12z"/></g>
           <circle cx="160" cy="160" r="11" fill="#f1eaff"/>
           <text id="nm" class="num" x="160" y="244">100</text>
         </svg>
