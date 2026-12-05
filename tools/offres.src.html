@@ -398,13 +398,13 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
     52%{transform:scale(1.03,1.14) skewX(2.5deg) translateY(-2px)}70%{transform:scale(1,1.05) skewX(-1.5deg)}86%{transform:scale(1.02,1.12) skewX(1deg) translateY(-1px)}}
   @keyframes peak{to{--w:1.25}}
   /* the waffle: the page's square lands first, then the photo fills in, column by column */
-  .run .waffle i{animation:wfill .35s ease-out calc(.5s + var(--c,0)*.025s) backwards}
-  .run .waffle .me{animation:pop .4s cubic-bezier(.34,1.56,.64,1) .2s backwards}
+  .go .waffle i{animation:wfill .35s ease-out calc(.5s + var(--c,0)*.025s) backwards}
+  .go .waffle .me{animation:pop .4s cubic-bezier(.34,1.56,.64,1) .2s backwards}
   @keyframes wfill{0%{opacity:0;transform:scale(.3)}}
   /* the two bars grow in with the band (and glide if the time arrives while they are in view) */
   .bars i{transition:transform .6s var(--e)}
-  .run .bars i{animation:grow .7s var(--e) .5s backwards}
-  .run .bars i+i{animation-delay:.62s}
+  .go .bars i{animation:grow .7s var(--e) .5s backwards}
+  .go .bars i+i{animation-delay:.62s}
   @keyframes grow{0%{transform:scaleX(0)}}
   .burn .edge i{animation:turn 9s linear infinite}
   .burn .iw .edge i{animation-delay:-4.5s}
@@ -418,7 +418,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   /* scroll: ghost glass rises and fills in, left to right, tied to the scroll */
   @keyframes fill{0%{opacity:.26;transform:translateY(44px)}}
   @supports (animation-timeline:view()){
-    .rv{animation:fill linear;animation-timeline:view();animation-range:entry 0% cover calc(24% + var(--c,0)*6%)}
+    .rv{animation:fill linear;animation-timeline:view();animation-range:entry 25% cover calc(34% + var(--c,0)*6%)}
   }
   .io .rv{opacity:.26;transform:translateY(44px);transition:opacity .7s,transform .7s var(--e);transition-delay:calc(var(--c,0)*90ms)}
   .io .rv.in{opacity:1;transform:none}
@@ -724,13 +724,17 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
   if(still){hot=1;set(100);ignite(.6)}
   else{
     set(0);
+    /* the sweep starts once the dial card is 60% on screen; it re-arms only once the band is fully off screen,
+       so it never snaps back to 0 in view */
+    new IntersectionObserver(e=>{if(!e[0].isIntersecting){rest();calm();set(0);g.classList.remove('run')}}).observe(g);
     new IntersectionObserver(e=>{
-      const r=e[0];
-      /* re-arm only once fully off screen, so it never snaps back to 0 in view */
-      if(!r.isIntersecting){rest();calm();set(0);g.classList.remove('run');return}
-      if(r.intersectionRatio<.25||g.classList.contains('run'))return;
-      g.classList.add('run');sweep(250);
-    },{threshold:[0,.25]}).observe(g);
+      if(e[0].intersectionRatio<.6||g.classList.contains('run'))return;
+      g.classList.add('run');sweep(150);
+    },{threshold:.6}).observe(box);
+    /* the waffle and the blink bars play when their own cell is half on screen, and re-arm once it is fully off */
+    const co=new IntersectionObserver(es=>es.forEach(e=>{
+      if(!e.isIntersecting)e.target.classList.remove('go');else if(e.intersectionRatio>=.5)e.target.classList.add('go')}),{threshold:[0,.5]});
+    q('.waffle,.bars').forEach(e=>co.observe(e.closest('li')));
     /* replay: everything winds back to 0 together from where it stands, then sweeps up again.
        The lights' current levels are read before the CSS loop is switched off, and written inline in the same frame */
     function play(){cancelAnimationFrame(raf);g.classList.add('run');
@@ -751,7 +755,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
     if(!CSS.supports('animation-timeline:view()')){
       H.classList.add('io');
       const o=new IntersectionObserver(es=>es.forEach(e=>{
-        if(!e.isIntersecting)e.target.classList.remove('in');else if(e.intersectionRatio>=.15)e.target.classList.add('in')}),{threshold:[0,.15]});
+        if(!e.isIntersecting)e.target.classList.remove('in');else if(e.intersectionRatio>=.3)e.target.classList.add('in')}),{threshold:[0,.3]});
       q('.rv').forEach(e=>o.observe(e));
     }
   }
