@@ -226,7 +226,7 @@ text.num{font:700 64px var(--d);fill:var(--fg);stroke:#fff;stroke-width:1.4px;st
    start instead of sitting there as a round dot (its round caps drawn on nothing). The clip is half a pixel wider
    than the track, so the arc keeps its own smooth edges */
 .fil{stroke:url(#g);stroke-dasharray:113.33 113.33;clip-path:url(#tc)}
-.nd{transform-origin:160px 160px;transform:rotate(90deg);filter:drop-shadow(0 3px 4px rgba(9,6,21,.55))}
+.nd{transform-origin:160px 160px;transform:rotate(90deg);filter:drop-shadow(0 2px 3px rgba(9,6,21,.35))}
 .pk{color:var(--pink)}
 .inst{grid-template-columns:1fr 1fr;background:linear-gradient(150deg,rgba(9,6,21,.5),rgba(9,6,21,.28))}
 .inst .big{display:block;margin-top:20px;font-size:clamp(2.6rem,5vw,4.4rem);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -528,9 +528,10 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
         <svg class="ng" viewBox="-10 0 340 252" aria-hidden="true"><filter id="nf" filterUnits="userSpaceOnUse" x="-90" y="10" width="500" height="340" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .75 0 0 0 .7 0" result="a"/><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feColorMatrix values="0 0 0 0 .97 0 0 0 0 .41 0 0 0 0 .68 0 0 0 .9 0" result="b"/><feGaussianBlur in="SourceAlpha" stdDeviation="22"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 .55 0 0 0 0 .26 0 0 0 1.1 0" result="c"/><feGaussianBlur in="SourceAlpha" stdDeviation="46"/><feColorMatrix values="0 0 0 0 .97 0 0 0 0 .41 0 0 0 0 .68 0 0 0 1.2 0"/><feMerge><feMergeNode/><feMergeNode in="c"/><feMergeNode in="b"/><feMergeNode in="a"/></feMerge></filter><use href="#nm" filter="url(#nf)"/></svg>
         <svg class="dial" viewBox="-10 0 340 252" role="img" aria-label="100 / 100">
           <defs><clipPath id="tc"><path d="M26.5 160A133.5 133.5 0 0 1 293.5 160 23.5 23.5 0 0 1 246.5 160 86.5 86.5 0 0 0 73.5 160 23.5 23.5 0 0 1 26.5 160"/></clipPath><linearGradient id="g" gradientUnits="userSpaceOnUse" gradientTransform="matrix(220 0 0 110 50 50)" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6d4ad6"/><stop offset=".55" stop-color="#9b7bff"/><stop offset="1" stop-color="#f1eaff"/></linearGradient><linearGradient id="tg" gradientUnits="userSpaceOnUse" x2="0" y1="188" y2="163"><stop stop-color="#f769ad" stop-opacity="0"/><stop offset="1" stop-color="#f769ad"/></linearGradient></defs>
-          <path class="trk" d="M50 160A110 110 0 0 1 270 160"/>
+          <filter id="ins" filterUnits="userSpaceOnUse" x="15" y="15" width="290" height="200"><feFlood flood-color="#090615" flood-opacity=".5"/><feComposite in2="SourceAlpha" operator="out"/><feOffset dy="2.5"/><feGaussianBlur stdDeviation="2.5"/><feComposite in2="SourceAlpha" operator="in"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode/></feMerge></filter>
+          <g filter="url(#ins)"><path class="trk" d="M50 160A110 110 0 0 1 270 160"/>
           <path class="fil" pathLength="113.33" d="M59.5 204.7A110 110 0 1 1 270 160"/>
-          <path class="tp" d="M53.3 186.6A110 110 0 0 1 50 160"/>
+          <path class="tp" d="M53.3 186.6A110 110 0 0 1 50 160"/></g>
           <text x="8" y="160">0</text><text x="37" y="70.6">20</text><text x="113" y="15.4">40</text><text x="207" y="15.4">60</text><text x="283" y="70.6">80</text><text x="313" y="160">100</text>
           <g class="nw"><path class="nd" fill="#f1eaff" d="M160 76 166 160h-12z"/></g>
           <circle cx="160" cy="160" r="11" fill="#f1eaff"/>
