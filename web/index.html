@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Web - Sharpunk</title>
-  <meta name="description" content="Websites built by Sharpunk: Maison Duroc, the NO KINGS Codex and Color Pie, plus UI/UX work on Hikyo.">
+  <meta name="description" content="Websites built by Sharpunk: Maison Duroc and the NO KINGS Codex, plus UI/UX work on Hikyo.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,7 +12,7 @@
   <style>
     /* ============================================================
        SHARPUNK - web
-       The three live sites. Same language as the home page, different
+       The live sites. Same language as the home page, different
        layout families: page header, sticky stack, footer.
        Shared tokens, nav, glass, footer and link pill live in /site.css.
        Dials: DESIGN_VARIANCE 8 - MOTION_INTENSITY 7 - VISUAL_DENSITY 3
@@ -37,7 +37,7 @@
       z-index: 1; pointer-events: none; opacity: .6;
     }
 
-    /* ---------------- sticky stack: the three live sites ----------------
+    /* ---------------- sticky stack: the live sites ----------------
        A real stack: each panel pins under the one before it with a growing
        top offset, so the deck builds as you scroll. */
     .stack { display: grid; gap: 26px; }
@@ -195,16 +195,6 @@
           <div class="shot"><img src="/shots/no-kings.webp" alt="The NO-KINGS Codex, a filterable piece reference" loading="lazy"></div>
         </article>
 
-        <article class="stack-item glass spot" style="--i:2">
-          <span class="wip">Under construction</span>
-          <div class="txt">
-            <h2><span class="mark" aria-hidden="true">🥧</span>Color Pie</h2>
-            <span class="host">sharpmox.github.io/color-pie</span>
-            <p>Magic's five-colour philosophy laid out side by side, filterable by effect, so you can see what each colour is actually allowed to do.</p>
-            <a class="go" href="https://sharpmox.github.io/color-pie/" target="_blank" rel="noopener">Visit <span class="arw">&rarr;</span></a>
-          </div>
-          <div class="shot"><img src="/shots/color-pie.webp" alt="Color Pie, a Magic colour philosophy breakdown" loading="lazy"></div>
-        </article>
         <div class="stack-tail" aria-hidden="true"></div>
       </div>
     </div>
