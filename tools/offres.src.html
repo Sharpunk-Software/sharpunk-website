@@ -348,8 +348,8 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
 @media (max-width:560px){
   .brand span{display:none}
   .nav{padding-left:14px}
-  .nav nav{gap:2px}
-  .nav nav a{padding:8px 10px;font-size:12px}
+  .nav nav{gap:0;margin-right:2px}
+  .nav nav a{padding:8px 6px;font-size:12px}
   .btn{padding:0 24px}
   .addr{text-align:left}
   .ghost{width:92vw;right:-22%;top:6%}
@@ -475,6 +475,7 @@ footer .brand{color:var(--fg);font:inherit;letter-spacing:inherit;margin:0}
     <a class="brand" href="/" aria-label="Sharpunk"><img src="/img/logo-offres.svg" alt="" width="30" height="27"><span>Sharpunk</span></a>
     <nav aria-label="Sharpunk">
       <a href="/web/" aria-current="true">Web</a>
+      <a href="{{/web/offres/||/web/offers/}}" aria-current="page"><span lang="fr">Offres</span><span lang="en">Offers</span></a>
       <a href="/games/"><span lang="fr">Jeux</span><span lang="en">Games</span></a>
     </nav>
     <div class="seg" role="group" aria-label="Langue / Language" data-k="lang">
